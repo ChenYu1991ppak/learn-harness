@@ -18,5 +18,5 @@
 - 升级上游 = 换 `PINNED_COMMIT` 并重新核对片段断言。
 - **画图不进教程代码**：机制动画由 `tools/make_figures.py` 在构建时从真实轨迹烘成 SMIL SVG
   （`images/anim/sNN.svg`），notebook 只用 markdown 引用。环境/加载/记录等脚手架同理移到
-  `runtime.py`，notebook 首格只有三行 `import runtime / PRERUN / from runtime import *`。
+  `runtime.py`，实验体移到 `experiments.py`，notebook 首格四行、其余代码格只剩调用与打印。
   这样代码格里剩下的全是 harness 原理本身。

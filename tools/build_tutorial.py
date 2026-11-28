@@ -7,6 +7,7 @@
 import ast
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor" / "learn-claude-code"
@@ -58,7 +59,7 @@ def unit(tag, title, minutes, track, mechanism, names, image, demo, ablation,
 # ---- s01 -----------------------------------------------------------------
 unit(
     tag="s01", title="循环：有 tool_use 就继续，没有就停", minutes=6, track="主线",
-    mechanism="模型只会输出文本。harness 替它执行命令、把结果作为新消息喂回去，直到它不再调工具。",
+    mechanism="harness 替模型执行命令、把结果作为新消息喂回去，直到它不再调 tool_use。",
     names=["TOOLS", "run_bash", "agent_loop"], image="agent-loop.svg",
     fig_map={"bash": "t"},
     layout=dict(
@@ -392,7 +393,7 @@ for k, v in A.items():
     print(f"{k:14} {v['模型被拉回计划的次数']:>20}")
 print("\nstub 模型看到 reminder 才会去建计划——量的是下游行为，不是注入本身。")
 ''',
-    takeaway="长任务里，计划不是给人看的，是给模型自己反复看的。",
+    takeaway="长任务里，计划是写给模型自己反复看的——它每轮都会重新读到。",
 )
 
 # ---- s06 -----------------------------------------------------------------
@@ -519,7 +520,7 @@ def _run():
     catalog = len(m.SKILL_LOADER.catalog())
     full = sum(len(p.read_text()) for p in sorted(m.SKILLS_DIR.glob("*/SKILL.md")))
     return {"目录 + 按需加载": {"system prompt 字符数": len(m.build_system_prompt())},
-            "全部技能内联": {"system prompt 字符数": len(m.build_system_prompt()) - catalog + full}}
+            "全部技能内联（反事实估算）": {"system prompt 字符数": len(m.build_system_prompt()) - catalog + full}}
 A = demo("s07.ab", _run)
 print(f"{'方案':18} {'system prompt 字符数':>20}")
 for k, v in A.items():
@@ -773,7 +774,7 @@ for k, v in A.items():
     print(f"{k:12} {v['主循环被阻塞秒数']:>16}")
 print("\n（零 API：同一条 sleep 2，两种执行方式）")
 ''',
-    takeaway="后台不是让命令更快，是让主循环不必等它。",
+    takeaway="命令还是那么慢，但主循环不必等它。",
 )
 
 # ---- s12 -----------------------------------------------------------------
@@ -834,7 +835,7 @@ for k, v in A.items():
     print(f"{k:12} {v['无需用户重述而送达的 prompt 数']:>18}")
 print("\n（零 API：注入时刻，跳过分钟级等待）")
 ''',
-    takeaway="定时不是 sleep，是持久化的意图 + 空闲时的交付。",
+    takeaway="定时 = 落盘的意图 + 空闲时交付。进程重启，意图还在。",
 )
 
 # ---- s13 -----------------------------------------------------------------
@@ -909,7 +910,7 @@ for k, v in A.items():
     print(f"{k:10} {v['重复认领次数（20 轮）']:>20}")
 print("\n双线程竞态 20 轮；无锁时的重复次数每轮在 15–20 之间波动，有锁恒为 0。")
 ''',
-    takeaway="多 agent 协作的地基不是提示词，是原子认领和上下文之外的通信。",
+    takeaway="多 agent 协作靠两件事：原子认领，以及绕开模型上下文的通信。",
 )
 
 # ---- s14 -----------------------------------------------------------------
@@ -1043,7 +1044,7 @@ for k, v in A.items():
     print(f"{k:16} {v['送入 call_llm 的字符数']:>22}")
 print("\n只关掉集成循环里的压缩挂载点，其余 subsystem 不动。（零 API，stub 模型）")
 ''',
-    takeaway="前面十六章不是十六个系统，是同一个循环上的十六个挂载点。",
+    takeaway="前面十四章的机制，全都挂在这同一个循环上。",
 )
 
 # ---- s16 -----------------------------------------------------------------
@@ -1412,7 +1413,7 @@ def build(prerun: bool):
 - 消融表下方标注「零 API」的单元不调模型，可现场重复任意次
 - 术语见 `GLOSSARY.md`，架构决定见 `docs/adr/0001`
 """)
-    code(f"""import runtime\nruntime.PRERUN = {prerun!r}   # 真跑版 False / 预跑版 True\nfrom runtime import *""")
+    code(f"""import runtime\nruntime.PRERUN = {prerun!r}   # 真跑版 False / 预跑版 True\nfrom runtime import *\nimport experiments""")
 
     md("""
 ## 开场 · 模型 ≠ Agent
@@ -1454,8 +1455,8 @@ print("目录真的被读出来了吗:", R["really_listed"])
 {u['extra_md']}
 """)
         code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
-        code(u["demo"])
-        code(u["ablation"])
+        code(cell_call(u["demo"], tag, "demo"))
+        code(cell_call(u["ablation"], tag, "ab"))
         md(f"**{u['takeaway']}**")
 
     md("""
@@ -1500,6 +1501,41 @@ print("注意 s03 的闸门到 s15 已经叫 permission_hook——权限本身�
     print("written", out.name, len(cells), "cells")
 
 
+def split_experiment(src, tag, kind):
+    """把 `def _run(): ...` 与后面的调用/打印拆开。"""
+    fname = f"{kind}_{tag}"
+    m = re.search(r"^(R|A) = demo\(", src, re.M)
+    assert m, f"{tag}.{kind}: 找不到 demo() 调用行"
+    body, tail = src[:m.start()], src[m.start():]
+    body = body.replace("def _run():", f"def {fname}():", 1)
+    tail = tail.replace(f"demo(\"{tag}\", _run)", f"demo(\"{tag}\", experiments.{fname})")
+    tail = tail.replace(f"demo(\"{tag}.ab\", _run)", f"demo(\"{tag}.ab\", experiments.{fname})")
+    tail = tail.replace("lambda: run_async(_run)", f"lambda: run_async(experiments.{fname})")
+    return body.rstrip() + "\n", tail.strip()
+
+
+def cell_call(src, tag, kind):
+    _, tail = split_experiment(src, tag, kind)
+    return tail
+
+
+def write_experiments():
+    parts = ['"""实验体：每个单元的演示与消融。',
+             '',
+             '这些是测量代码，不是 harness 原理，所以不放进 notebook 的代码格。',
+             'notebook 里只留 `R = demo("sNN", experiments.demo_sNN)` 加几行结果打印。',
+             '"""',
+             'from runtime import *',
+             'import runtime',
+             '']
+    for u in UNITS:
+        for kind, key in (("demo", "demo"), ("ab", "ablation")):
+            body, _ = split_experiment(u[key], u["tag"], kind)
+            parts.append(body)
+    (ROOT / "experiments.py").write_text("\n".join(parts))
+    print("written experiments.py")
+
+
 def build_script():
     """从同一份 UNITS 生成讲者稿件。节拍只写一次，避免 17 遍重复。"""
     total = sum(u["minutes"] for u in UNITS) + 8
@@ -1539,6 +1575,7 @@ def build_script():
 
 
 if __name__ == "__main__":
+    write_experiments()
     build(False)
     build(True)
     build_script()
