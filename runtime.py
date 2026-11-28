@@ -103,12 +103,17 @@ def record(mod):
     if client:
         def create(*a, **kw):
             turn["n"] += 1
+            msgs = kw.get("messages") or (a[0] if a and isinstance(a[0], list) else [])
+            # 模型这一轮「看到」的状态：条数与字符数，图示右侧的文本变化面板要用
+            seen = [len(msgs), sum(len(str(m.get("content", ""))) for m in msgs)]
+            system_chars = len(str(kw.get("system", "")))
             r = orig_create(*a, **kw)
             blocks = getattr(r, "content", [])
             trace.append({"kind": "turn", "n": turn["n"],
                           "tools": [b.name for b in blocks if getattr(b, "type", None) == "tool_use"],
                           "text": "".join(getattr(b, "text", "") for b in blocks
-                                          if getattr(b, "type", None) == "text")})
+                                          if getattr(b, "type", None) == "text"),
+                          "seen": seen, "system_chars": system_chars})
             return r
         client.messages.create = create
 
@@ -121,7 +126,9 @@ def record(mod):
             def wrap(*a, _k=k, _fn=fn, **kw):
                 out = _fn(*a, **kw)
                 trace.append({"kind": "tool", "name": _k,
-                              "args": str(kw) if kw else str(a), "out": str(out)})
+                              "args": str(kw) if kw else str(a), "out": str(out),
+                              "args_len": len(str(kw) if kw else str(a)),
+                              "out_len": len(str(out))})
                 return out
             d[k] = wrap
 
@@ -132,7 +139,9 @@ def record(mod):
         def bash_wrap(*a, **kw):
             out = bash_direct(*a, **kw)
             trace.append({"kind": "tool", "name": "bash",
-                          "args": str(kw) if kw else str(a), "out": str(out)})
+                          "args": str(kw) if kw else str(a), "out": str(out),
+                          "args_len": len(str(kw) if kw else str(a)),
+                          "out_len": len(str(out))})
             return out
         mod.run_bash = bash_wrap
     try:
@@ -224,6 +233,8 @@ def show_figure(tag, scale=1.0):
     import re as _re
     from IPython.display import HTML
     p = ROOT / "images" / "od" / f"{tag}.svg"
+    if not p.exists():
+        raise FileNotFoundError(f"缺少机制图 {p}")
     svg = p.read_text()
     vb = _re.search(r'viewBox="([^"]+)"', svg).group(1).split()
     w, h = float(vb[2]), float(vb[3]) + 40      # +40 是控件条

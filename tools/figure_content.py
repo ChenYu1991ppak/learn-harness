@@ -1,0 +1,204 @@
+"""内容型机制图：左＝机制在循环中的位置，右＝该机制真正改变的具体内容。
+
+与旧的"计数器面板"不同，这里显示真实 messages 的正文（按教学目标裁剪），
+逐帧累积，最新一条高亮。数据来自 tools/micro.py 的受控微例——
+模型回复是脚本，messages 由 vendored 上游循环真实产生。
+"""
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "images" / "od"
+STEP = 2.0
+
+INK, MUTED, FAINT = "#0f172a", "#64748b", "#94a3b8"
+LINE, CARD, PAPER = "#e2e8f0", "#ffffff", "#f8fafc"
+ACCENT, ACCENT_SOFT = "#2563eb", "#dbeafe"
+WARM, WARM_SOFT = "#d97706", "#fffbeb"
+FONT = "system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif"
+MONO = "'SF Mono','JetBrains Mono',ui-monospace,monospace"
+
+W, CANVAS = 1180, 640
+PX, PW = CANVAS + 26, 1180 - (CANVAS + 26) - 28
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def width_of(text, size=12.5):
+    return sum(size if ord(c) > 0x2E80 else size * 0.56 for c in text)
+
+
+def clip(text, limit):
+    """按显示宽度截断，超出补省略号与剩余量。"""
+    text = " ".join(str(text).split())
+    if width_of(text) <= limit:
+        return text, 0
+    used, out = 0, []
+    for ch in text:
+        w = 12.5 if ord(ch) > 0x2E80 else 7.0
+        if used + w > limit - 30:
+            break
+        out.append(ch)
+        used += w
+    return "".join(out) + "…", len(text) - len(out)
+
+
+def rows_s01(micro):
+    """教学目标：看循环每轮的产出。前面是工具结果，最后是回复。"""
+    rows = []
+    for m in micro["final"]:
+        if m["kind"] == "tool_result":
+            rows.append(("tool", m["text"]))
+        elif m["role"] == "assistant" and m["kind"] == "text":
+            rows.append(("reply", m["text"]))
+    return rows
+
+
+def frames_s01(unit, micro):
+    seen = [len(s) for s in micro["seen"]]
+    total = len(micro["final"])
+    rows = rows_s01(micro)
+    fr = [{"active": ["u", "m"], "title": "用户提问",
+           "note": "循环的起点：messages 里只有这一条",
+           "count": seen[0], "rows": []}]
+    labels = ["第 1 轮", "第 2 轮", "第 3 轮", "第 4 轮"]
+    for i in range(len(rows)):
+        last = i == len(rows) - 1
+        fr.append({
+            "active": ["l", "d", "e"] if last else ["t", "r"],
+            "title": f"{labels[i]} · " + ("模型作答，循环结束" if last else "工具结果写回"),
+            "note": ("没有 tool_use → 退出循环" if last
+                     else "结果作为 user 消息追加，回到循环顶部"),
+            "count": total if last else seen[i + 1],
+            "rows": rows[:i + 1],
+        })
+    return fr
+
+
+def build(tag, unit, frames, panel_title):
+    nodes, edges = unit["layout"]["nodes"], unit["layout"]["edges"]
+    maxx = max(x + w for _, _, x, _, w, _ in nodes)
+    maxy = max(y + h for _, _, _, y, _, h in nodes)
+    k = min((CANVAS - 44) / maxx, 1.0)
+    pos = {}
+    for nid, label, x, y, w, h in nodes:
+        pos[nid] = (nid, label, 22 + x * k, 92 + (y - 60) * k, w * k, h * k)
+    diag_h = 92 + (maxy - 60) * k
+    rows_max = max(len(f["rows"]) for f in frames)
+    panel_h = 96 + rows_max * 46 + 46
+    H = int(max(diag_h + 132, panel_h + 132))
+    n = len(frames)
+    dur = n * STEP
+
+    def anim(hit):
+        key = ";".join(f"{i/n:.4f}" for i in range(n + 1))
+        val = ";".join("1" if i in hit else "0" for i in range(n + 1))
+        return (f'<animate attributeName="opacity" calcMode="discrete" dur="{dur:.2f}s" '
+                f'repeatCount="indefinite" keyTimes="{key}" values="{val}"/>')
+
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONT}">',
+         '<defs>',
+         '<filter id="sh" x="-14%" y="-14%" width="128%" height="136%">'
+         '<feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>',
+         f'<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{FAINT}"/></marker>',
+         f'<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{ACCENT}"/></marker>',
+         '<linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>',
+         '</defs>',
+         f'<rect width="{W}" height="{H}" fill="{PAPER}"/>',
+         f'<text x="28" y="36" font-size="17.5" font-weight="650" fill="{INK}">{esc(tag)} · {esc(unit["title"])}</text>',
+         f'<text x="28" y="57" font-size="11.5" fill="{MUTED}">受控模型 · 真实上游循环 · 每帧一步 · 共 {n} 步</text>',
+         f'<line x1="28" y1="72" x2="{W-28}" y2="72" stroke="{LINE}"/>']
+
+    # 右侧内容卡
+    s.append(f'<rect x="{PX}" y="88" width="{PW}" height="{H-88-96}" rx="12" fill="{CARD}" stroke="{LINE}" filter="url(#sh)"/>')
+    s.append(f'<text x="{PX+18}" y="114" font-size="12" font-weight="600" fill="{INK}">{esc(panel_title)}</text>')
+    s.append(f'<line x1="{PX+18}" y1="126" x2="{PX+PW-18}" y2="126" stroke="{LINE}"/>')
+
+    # 机制图
+    for a, b in edges:
+        _, _, ax, ay, aw, ah = pos[a]
+        _, _, bx, by, bw, bh = pos[b]
+        if bx < ax:
+            x1, y1, x2, y2 = ax + aw / 2, ay + ah, bx + bw / 2, by + bh
+        else:
+            x1, y1, x2, y2 = ax + aw, ay + ah / 2, bx, by + bh / 2
+        s.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke="{LINE}" stroke-width="1.5" fill="none" marker-end="url(#a)"/>')
+        hit = {i for i, f in enumerate(frames) if a in f["active"] and b in f["active"]}
+        if hit:
+            s.append(f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke="{ACCENT}" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0">{anim(hit)}</path>')
+    for nid, label, x, y, w, h in pos.values():
+        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="9" fill="{CARD}" stroke="{LINE}" stroke-width="1.4" filter="url(#sh)"/>')
+        s.append(f'<text x="{x+w/2:.1f}" y="{y+h/2+4:.1f}" text-anchor="middle" font-size="12" fill="#334155">{esc(label)}</text>')
+        hit = {i for i, f in enumerate(frames) if nid in f["active"]}
+        if hit:
+            s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="9" fill="{ACCENT}" fill-opacity="0.10" stroke="{ACCENT}" stroke-width="2" opacity="0">{anim(hit)}</rect>')
+
+    # 内容行：逐帧累积，最新一条高亮
+    for i, f in enumerate(frames):
+        s.append(f'<g opacity="0">{anim({i})}')
+        yy = 150
+        for j, (kind, text) in enumerate(f["rows"]):
+            newest = j == len(f["rows"]) - 1
+            body, rest = clip(text, PW - 76)
+            bar = WARM if newest else LINE
+            fill = WARM_SOFT if newest else PAPER
+            s.append(f'<rect x="{PX+18}" y="{yy-15}" width="{PW-36}" height="38" rx="7" fill="{fill}"/>')
+            s.append(f'<rect x="{PX+18}" y="{yy-15}" width="3" height="38" rx="1.5" fill="{bar}"/>')
+            tag_txt = "回复" if kind == "reply" else f"工具 {j+1}"
+            s.append(f'<text x="{PX+30}" y="{yy-2}" font-size="10" fill="{WARM if newest else FAINT}">{esc(tag_txt)}</text>')
+            s.append(f'<text x="{PX+30}" y="{yy+14}" font-size="12" font-family="{MONO}" fill="{INK if newest else MUTED}">{esc(body)}</text>')
+            if rest:
+                s.append(f'<text x="{PX+PW-24}" y="{yy-2}" text-anchor="end" font-size="9.5" fill="{FAINT}">+{rest} 字符</text>')
+            yy += 46
+        # 真实 messages 计数
+        cy = H - 96 - 26
+        prev = frames[i - 1]["count"] if i else None
+        delta = "" if prev is None or f["count"] == prev else f"  +{f['count']-prev}"
+        s.append(f'<line x1="{PX+18}" y1="{cy-16}" x2="{PX+PW-18}" y2="{cy-16}" stroke="{LINE}"/>')
+        s.append(f'<text x="{PX+18}" y="{cy+4}" font-size="11" fill="{MUTED}">messages 实际条数</text>')
+        s.append(f'<text x="{PX+PW-18}" y="{cy+4}" text-anchor="end" font-size="14" font-family="{MONO}" fill="{INK}">{f["count"]}<tspan fill="{WARM}" font-size="11">{esc(delta)}</tspan></text>')
+        s.append("</g>")
+
+    # 底部字幕
+    by = H - 66
+    s.append(f'<line x1="28" y1="{by-16}" x2="{W-28}" y2="{by-16}" stroke="{LINE}"/>')
+    for i, f in enumerate(frames):
+        s.append(f'<g opacity="0">{anim({i})}')
+        s.append(f'<rect x="28" y="{by-7}" width="3" height="17" rx="1.5" fill="{ACCENT}"/>')
+        s.append(f'<text x="42" y="{by+6}" font-size="13.5" font-weight="600" fill="{INK}">{esc(f["title"])}</text>')
+        s.append(f'<text x="42" y="{by+27}" font-size="12" fill="{MUTED}">{esc(f["note"])}</text>')
+        s.append(f'<text x="{W-28}" y="{by+6}" text-anchor="end" font-size="11.5" font-family="{MONO}" fill="{FAINT}">{i+1:02d} / {n:02d}</text>')
+        s.append("</g>")
+    s.append(f'<rect x="28" y="{H-16}" width="{W-56}" height="3" rx="1.5" fill="{LINE}"/>')
+    for i in range(n):
+        seg = (W - 56) / n
+        s.append(f'<rect x="{28+i*seg:.1f}" y="{H-16}" width="{max(seg-2,1):.1f}" height="3" rx="1.5" fill="url(#pg)" opacity="0">{anim({i})}</rect>')
+    s.append("</svg>")
+    return "\n".join(s)
+
+
+def main(tags):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("bt", ROOT / "tools" / "build_tutorial.py")
+    bt = importlib.util.module_from_spec(spec)
+    sys.modules["bt"] = bt
+    spec.loader.exec_module(bt)
+    micro = json.loads((ROOT / "prerun" / "micro.json").read_text())
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import add_figure_controls
+    for u in bt.UNITS:
+        if u["tag"] not in micro or (tags and u["tag"] not in tags):
+            continue
+        fr = frames_s01(u, micro[u["tag"]])
+        p = OUT / f"{u['tag']}.svg"
+        p.write_text(build(u["tag"], u, fr, "每轮输出"))
+        add_figure_controls.inject(p)
+        print(f"{u['tag']}: {len(fr)} 帧, {len(fr[-1]['rows'])} 行内容")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -45,6 +45,7 @@ def excerpt(tag, *names):
 # ---------------------------------------------------------------- 单元规格
 # demo / ablation 是会在 notebook 里执行的源码字符串，须返回 JSON 可序列化 dict。
 UNITS = []
+LOOP_UNITS = {"s01", "s02", "s03", "s05", "s15"}
 
 
 def unit(tag, title, minutes, track, mechanism, names, image, demo, ablation,
@@ -1455,10 +1456,17 @@ print("目录真的被读出来了吗:", R["really_listed"])
 
 ![{tag} 上游原图](images/{u['image']})
 
-**机制动画**（open-design 绘制，帧序来自本单元的真实运行）
+**机制动画**（单步帧，右侧状态面板随帧变化；可暂停后单步）
 {u['extra_md']}
 """)
         code(f"show_figure({tag!r})")
+        if tag in LOOP_UNITS:
+            md(f"""
+**messages 逐条增长**
+
+同一段运行，把每轮真正追加进 `messages` 的消息逐条摊开：前面是工具往返，最后是回答。
+""")
+            code(f"show_figure({tag + '-messages'!r})")
         code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
         code(cell_call(u["demo"], tag, "demo"))
         code(cell_call(u["ablation"], tag, "ab"))

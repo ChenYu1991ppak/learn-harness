@@ -14,11 +14,16 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OD = ROOT / "images" / "od"
-STEP_SECONDS = 1.6
+# 从帧生成器读步长，避免两边各写一个数字而错位
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+try:
+    from make_figures import STEP as STEP_SECONDS
+except Exception:
+    STEP_SECONDS = 1.7
 
 CONTROLS = """<script type="text/javascript">
 (function(){
-  // srcdoc 按 HTML 解析，documentElement 是 <html> 不是 <svg>
+  // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
   var STEP = __STEP__;

@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1390" font-family="system-ui,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="760" height="1390" fill="#f8fafc"/>
+<defs><filter id="sh" x="-10%" y="-15%" width="120%" height="140%"><feDropShadow dx="0" dy="1.4" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/></filter><linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+<text x="28" y="34" font-size="17" font-weight="650" fill="#0f172a">s15 · 循环一次，messages 长一条</text>
+<text x="28" y="55" font-size="11.5" fill="#64748b">十个子系统共用同一个 messages —— 真实运行，22 条消息</text>
+<line x1="28" y1="70" x2="732" y2="70" stroke="#e2e8f0"/>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="92" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="92" width="4" height="46" rx="2" fill="#2563eb"/>
+<rect x="44" y="105" width="39" height="19" rx="4" fill="#dbeafe"/>
+<text x="52" y="118.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#2563eb">user</text>
+<text x="44" y="134" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">Create note.txt containing the word integrated, then read it back…</text>
+<text x="716" y="118" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#1</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="148" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="148" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="161" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="174.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="190" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="174" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#2</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="204" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="204" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="217" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="230.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="246" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">bash: **/*.md</text>
+<text x="716" y="230" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#3</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="260" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="260" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="273" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="286.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="302" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">glob</text>
+<text x="716" y="286" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#4</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="316" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="316" width="4" height="46" rx="2" fill="#059669"/>
+<rect x="44" y="329" width="119" height="19" rx="4" fill="#d1fae5"/>
+<text x="52" y="342.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#059669">user · tool_result</text>
+<text x="44" y="358" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">CLAUDE.md skills/agent-builder/SKILL.md skills/agent-builder/refe…</text>
+<text x="716" y="342" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#5</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="372" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="372" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="385" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="398.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="414" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="398" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#6</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="428" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="428" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="441" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="454.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="470" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">write_file: note.txt</text>
+<text x="716" y="454" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#7</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="484" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="484" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="497" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="510.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="526" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">bash</text>
+<text x="716" y="510" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#8</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="540" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="540" width="4" height="46" rx="2" fill="#059669"/>
+<rect x="44" y="553" width="119" height="19" rx="4" fill="#d1fae5"/>
+<text x="52" y="566.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#059669">user · tool_result</text>
+<text x="44" y="582" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">Wrote 11 bytes to note.txt</text>
+<text x="716" y="566" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#9</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="596" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="596" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="609" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="622.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="638" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="622" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#10</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="652" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="652" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="665" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="678.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="694" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">read_file: note.txt</text>
+<text x="716" y="678" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#11</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="708" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="708" width="4" height="46" rx="2" fill="#059669"/>
+<rect x="44" y="721" width="119" height="19" rx="4" fill="#d1fae5"/>
+<text x="52" y="734.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#059669">user · tool_result</text>
+<text x="44" y="750" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">integrated</text>
+<text x="716" y="734" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#12</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="764" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="764" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="777" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="790.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="806" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="790" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#13</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="820" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="820" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="833" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="846.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="862" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">bash</text>
+<text x="716" y="846" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#14</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="876" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="876" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="889" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="902.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="918" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="902" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#15</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;1;0"/>
+<rect x="28" y="932" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="932" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="945" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="958.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="974" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">glob: **/memor*/**</text>
+<text x="716" y="958" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#16</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;1;0"/>
+<rect x="28" y="988" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="988" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="1001" width="131" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="1014.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · tool_use</text>
+<text x="44" y="1030" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">read_file: CLAUDE.md</text>
+<text x="716" y="1014" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#17</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;1;0"/>
+<rect x="28" y="1044" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="1044" width="4" height="46" rx="2" fill="#059669"/>
+<rect x="44" y="1057" width="119" height="19" rx="4" fill="#d1fae5"/>
+<text x="52" y="1070.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#059669">user · tool_result</text>
+<text x="44" y="1086" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">(no matches)</text>
+<text x="716" y="1070" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#18</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;1;0"/>
+<rect x="28" y="1100" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="1100" width="4" height="46" rx="2" fill="#059669"/>
+<rect x="44" y="1113" width="119" height="19" rx="4" fill="#d1fae5"/>
+<text x="52" y="1126.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#059669">user · tool_result</text>
+<text x="44" y="1142" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace"># Project Notes ## Deployment - This project deploys to **staging…</text>
+<text x="716" y="1126" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#19</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;1;0"/>
+<rect x="28" y="1156" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="1156" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="1169" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="1182.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="1198" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[0]</text>
+<text x="716" y="1182" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#20</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;1;0"/>
+<rect x="28" y="1212" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="1212" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="1225" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="1238.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="1254" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">Done. - **note.txt** created with content `integrated` (11 bytes)…</text>
+<text x="716" y="1238" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#21</text>
+</g>
+<g opacity="0">
+<animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="1268" width="704" height="46" rx="9" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="28" y="1268" width="4" height="46" rx="2" fill="#7c3aed"/>
+<rect x="44" y="1281" width="108" height="19" rx="4" fill="#ede9fe"/>
+<text x="52" y="1294.5" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#7c3aed">assistant · text</text>
+<text x="44" y="1310" font-size="12.5" fill="#334155" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace">[]</text>
+<text x="716" y="1294" text-anchor="end" font-size="10" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">#22</text>
+</g>
+<line x1="28" y1="1340" x2="732" y2="1340" stroke="#e2e8f0"/>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">1 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">2 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">3 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">4 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">5 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">05 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">6 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">06 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">7 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">07 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">8 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">08 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">9 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">09 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">10 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">10 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">11 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">11 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">12 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">12 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">13 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">13 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">14 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">14 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">15 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">15 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">16 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">16 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">17 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">17 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">18 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">18 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">19 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">19 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">20 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">20 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">21 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">21 / 22</text></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/><text x="28" y="1360" font-size="12" fill="#64748b">messages = </text><text x="104" y="1360" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" font-weight="600" fill="#0f172a">22 条</text><text x="732" y="1360" text-anchor="end" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">22 / 22</text></g>
+<rect x="28" y="1374" width="704" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="60.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="92.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="124.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="156.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="188.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="220.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="252.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="284.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="316.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="348.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="380.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="412.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="444.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="476.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="508.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="540.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="572.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="604.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="636.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="668.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="700.0" y="1374" width="30.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="33.00s" repeatCount="indefinite" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
+<script type="text/javascript">
+(function(){
+  // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
+  var STEP = 1.7;
+  var n = 22;
+  var total = n * STEP;
+  var playing = true;
+  var ns = "http://www.w3.org/2000/svg";
+
+  var bar = document.createElementNS(ns, "g");
+  bar.setAttribute("id", "od-controls");
+  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
+  var W = vb[2], H = vb[3];
+  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
+  var bg = document.createElementNS(ns, "rect");
+  bg.setAttribute("x", 0); bg.setAttribute("y", H);
+  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("fill", "#f8fafc");
+  bar.appendChild(bg);
+
+  function mk(x, label, act){
+    var g = document.createElementNS(ns, "g");
+    g.setAttribute("style", "cursor:pointer");
+    var r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("width", 62); r.setAttribute("height", 24);
+    r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
+    r.setAttribute("stroke", "#cbd5e1");
+    var t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
+    t.textContent = label;
+    g.appendChild(r); g.appendChild(t);
+    g.addEventListener("click", act);
+    bar.appendChild(g);
+    return t;
+  }
+
+  function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
+  function jump(d){
+    var i = (idx() + d + n) % n;
+    svg.setCurrentTime(i * STEP + 0.01);
+  }
+  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
+  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
+  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
+    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
+    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  });
+  var pos = document.createElementNS(ns, "text");
+  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
+  pos.setAttribute("text-anchor", "end");
+  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+  bar.appendChild(pos);
+  svg.appendChild(bar);
+  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+})();
+</script>
+</svg>

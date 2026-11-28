@@ -93,3 +93,15 @@ notebook 里 `show_figure("sNN")` 以 iframe 文档加载，脚本生效，可 �
    拿不到 SMIL 时钟 → 改用 `document.querySelector('svg')`，并把 SVG 包进 html/body。
 2. `<script>` 里的 `<![CDATA[...]]>` 在 HTML 解析下是字面文本，会导致 JS 语法错误 →
    去掉 CDATA（脚本内无 `<` 与 `&`，两种解析都安全）。
+
+## 刷新顺序（重要）
+
+图是从**真实轨迹**生成的，而轨迹由 notebook 运行时写入 `prerun/results.json`。
+顺序错了，notebook 里会嵌着上一轮的图：
+
+```bash
+./tools/refresh.sh          # 1 真跑 → 2 重画 → 3 执行 prerun → 4 导出
+```
+
+真跑版 notebook 嵌的是**本次运行之前**的图；对外分发的 `tutorial-prerun.ipynb`
+与 `out/*.html` 始终与图一致（它们不产生新轨迹）。
