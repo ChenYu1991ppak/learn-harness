@@ -211,3 +211,23 @@ def show_code(tag, *names):
         print(f"# {rel}:{start}-{end}")
         print(code)
         print()
+
+
+def show_figure(tag, scale=1.0):
+    """把机制动画作为可交互文档显示：◀ 上一步 / 下一步 ▶ / 暂停。
+
+    画图与控件都在 SVG 文件里（tools/add_figure_controls.py 注入），
+    这里只负责把它作为 iframe 文档加载——脚本才会执行。
+    同一文件用 <img> 引用时脚本被忽略，仍是自动循环。
+    """
+    import html as _html
+    import re as _re
+    from IPython.display import HTML
+    p = ROOT / "images" / "od" / f"{tag}.svg"
+    svg = p.read_text()
+    vb = _re.search(r'viewBox="([^"]+)"', svg).group(1).split()
+    w, h = float(vb[2]), float(vb[3]) + 40      # +40 是控件条
+    return HTML(
+        f'<iframe srcdoc="{_html.escape(svg, quote=True)}" '
+        f'style="width:100%;max-width:{int(w*scale)}px;height:{int(h*scale)}px;'
+        f'border:1px solid #e2e8f0;border-radius:8px;background:#fff"></iframe>')

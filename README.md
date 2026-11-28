@@ -71,5 +71,10 @@ MCP 桥接 `:3335`（`open-design-companion.service`）。模型 `qwen4-max`，
 配在 `/app/open-design/.od/app-config.json` 的 `agentModels.claude.model`。
 上游代码在 `/app/open-design`（v0.27.3，Node 24 工具链在 `/opt/node24`）。
 
-校验：每张图都要满足零 JS、零 CSS 动画、`keyTimes`/`values` 长度 = 步数+1、
+**手动翻页**：`tools/add_figure_controls.py` 往 SVG 里注入控件脚本。
+同一文件两种用法——`<img>` 引用时脚本被忽略、自动循环（导出/打印）；
+notebook 里 `show_figure("sNN")` 以 iframe 文档加载，脚本生效，可 ◀ ▶ 单步与暂停。
+控件驱动的是 SVG 自己的 SMIL 时钟，不改动画数据。
+
+校验：每张图都要满足零 CSS 动画、`keyTimes`/`values` 长度 = 步数+1、
 全部 `repeatCount="indefinite"`、节点标签与字幕齐全。

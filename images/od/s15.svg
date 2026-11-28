@@ -137,4 +137,63 @@
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">12/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">13/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">14/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
+<script type="application/ecmascript"><![CDATA[
+(function(){
+  var svg = document.documentElement;
+  var STEP = 1.6;
+  var n = 14;
+  var total = n * STEP;
+  var playing = true;
+  var ns = "http://www.w3.org/2000/svg";
+
+  var bar = document.createElementNS(ns, "g");
+  bar.setAttribute("id", "od-controls");
+  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
+  var W = vb[2], H = vb[3];
+  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
+  var bg = document.createElementNS(ns, "rect");
+  bg.setAttribute("x", 0); bg.setAttribute("y", H);
+  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("fill", "#f8fafc");
+  bar.appendChild(bg);
+
+  function mk(x, label, act){
+    var g = document.createElementNS(ns, "g");
+    g.setAttribute("style", "cursor:pointer");
+    var r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("width", 62); r.setAttribute("height", 24);
+    r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
+    r.setAttribute("stroke", "#cbd5e1");
+    var t = document.createElementNS(ns, "text");
+    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("text-anchor", "middle");
+    t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
+    t.textContent = label;
+    g.appendChild(r); g.appendChild(t);
+    g.addEventListener("click", act);
+    bar.appendChild(g);
+    return t;
+  }
+
+  function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
+  function jump(d){
+    var i = (idx() + d + n) % n;
+    svg.setCurrentTime(i * STEP + 0.01);
+  }
+  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
+  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
+  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
+    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
+    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  });
+  var pos = document.createElementNS(ns, "text");
+  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
+  pos.setAttribute("text-anchor", "end");
+  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+  bar.appendChild(pos);
+  svg.appendChild(bar);
+  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+})();
+]]></script>
 </svg>
