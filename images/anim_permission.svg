@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="'Noto Sans CJK SC',system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="720" height="400" fill="#fff"/>
+  <text x="360" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">s03 · 权限：执行前的三道闸门</text>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker></defs>
+  <g font-size="15" fill="#1e293b" text-anchor="middle">
+    <rect x="20" y="150" width="90" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/><text x="65" y="185">tool_use</text>
+    <rect x="150" y="150" width="120" height="60" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/><text x="210" y="178">闸门1</text><text x="210" y="198" font-size="12" fill="#475569">拒绝列表</text>
+    <rect x="310" y="150" width="120" height="60" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/><text x="370" y="178">闸门2</text><text x="370" y="198" font-size="12" fill="#475569">规则匹配</text>
+    <rect x="470" y="150" width="120" height="60" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2"/><text x="530" y="178">闸门3</text><text x="530" y="198" font-size="12" fill="#475569">用户 y/N</text>
+    <rect x="620" y="150" width="80" height="60" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/><text x="660" y="185">执行</text>
+    <rect x="310" y="300" width="280" height="50" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/><text x="450" y="330">拒绝 → tool_result: denied</text>
+  </g>
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M110 180H148"/><path d="M270 180H308"/><path d="M430 180H468"/><path d="M590 180H618"/>
+    <path d="M210 210V325H308" stroke="#ef4444"/><path d="M530 210V325H592" stroke="#ef4444"/>
+  </g>
+  <g font-size="12" fill="#475569"><text x="220" y="270">命中→拒</text><text x="540" y="270">说N→拒</text><text x="600" y="170">全过</text></g>
+  <circle r="8" fill="#22c55e"><animateMotion dur="6s" repeatCount="indefinite" path="M65 180H210H370H530H660"/></circle>
+  <text x="360" y="384" text-anchor="middle" font-size="14" fill="#94a3b8">绿点 = 放行路径；任一闸门拦截即返回 denied，模型据此调整</text>
+</svg>

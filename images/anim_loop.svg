@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="'Noto Sans CJK SC',system-ui,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="360" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1e293b">s01 · 循环：有 tool_use 就继续，没有就停</text>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+  </defs>
+  <!-- boxes -->
+  <g font-size="17" fill="#1e293b" text-anchor="middle">
+    <rect x="40" y="150" width="120" height="60" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="100" y="186">messages[]</text>
+    <rect x="230" y="150" width="110" height="60" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+    <text x="285" y="186">LLM</text>
+    <rect x="410" y="150" width="130" height="60" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
+    <text x="475" y="180">有 tool_use?</text>
+    <rect x="410" y="290" width="130" height="56" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+    <text x="475" y="324">执行工具</text>
+    <rect x="600" y="150" width="90" height="60" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="645" y="186">结束</text>
+  </g>
+  <!-- arrows -->
+  <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M160 180H228"/>
+    <path d="M340 180H408"/>
+    <path d="M540 180H598"/>
+    <path d="M475 210V288"/>
+    <path d="M410 318H100V212"/>
+  </g>
+  <g font-size="14" fill="#475569">
+    <text x="560" y="170">否</text>
+    <text x="486" y="255">是</text>
+    <text x="200" y="338">tool_result 喂回</text>
+  </g>
+  <!-- traveling token -->
+  <circle r="8" fill="#ef4444">
+    <animateMotion dur="6s" repeatCount="indefinite" path="M100 180H285H475V318H100V180"/>
+  </circle>
+  <!-- pulse on decision -->
+  <rect x="410" y="150" width="130" height="60" rx="10" fill="#eab308" opacity="0">
+    <animate attributeName="opacity" values="0;0.25;0" dur="6s" repeatCount="indefinite" begin="2s"/>
+  </rect>
+  <text x="360" y="384" text-anchor="middle" font-size="14" fill="#94a3b8">红点 = 一次请求的旅程；循环唯一的出口是"模型不再调工具"</text>
+</svg>

@@ -1,0 +1,6 @@
+# 真实凭据，绝不入库
+.env
+sandbox/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
