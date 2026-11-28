@@ -16,3 +16,7 @@
 - 显示的片段与运行的模块是两处对象，靠"片段 ⊂ 上游源码"的断言保证一致；升级上游时断言会先失败，这是有意的。
 - 真跑版与预跑版由同一份源生成，只差一个开关与一份结果数据，避免两份内容漂移。
 - 升级上游 = 换 `PINNED_COMMIT` 并重新核对片段断言。
+- **画图不进教程代码**：机制动画由 `tools/make_figures.py` 在构建时从真实轨迹烘成 SMIL SVG
+  （`images/anim/sNN.svg`），notebook 只用 markdown 引用。环境/加载/记录等脚手架同理移到
+  `runtime.py`，notebook 首格只有三行 `import runtime / PRERUN / from runtime import *`。
+  这样代码格里剩下的全是 harness 原理本身。

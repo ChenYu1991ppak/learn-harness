@@ -18,7 +18,9 @@
 
 ## 每个单元的节拍
 
-机制一句话 → 关键代码（逐字取自上游，标了文件与行号）→ 现场演示 → **机制图**（帧序来自真实运行的轨迹）→ **消融实验**（关掉这一个机制，用代码算出指标差异）→ 一行结论。
+机制一句话 → **机制动画**（构建时从真实轨迹烘成的 SVG，自动循环）→ 关键代码（逐字取自上游，标了文件与行号）→ 现场演示 → **消融实验**（关掉这一个机制，用代码算出指标差异）→ 一行结论。
+
+教程的代码格里**没有任何画图或脚手架代码**：动画在 `tools/make_figures.py` 里生成，环境/加载/记录在 `runtime.py` 里，notebook 首格只有三行。
 
 ## 目录
 
@@ -29,7 +31,8 @@ GLOSSARY.md          术语表：章节/单元/机制/轨迹/机制图/消融实
 docs/adr/            架构决定记录
 vendor/learn-claude-code/   上游固定 commit（见 PINNED_COMMIT），只读参照
 refs/                上游各章 README.zh.md；pilot/ 是归档的旧版分章 notebook
-images/              上游 SVG
+images/              上游 SVG；anim/ 是从真实轨迹生成的机制动画
+runtime.py           运行时脚手架（不是 harness 原理，故不进 notebook）
 prerun/results.json  预跑结果
 sandbox/             每单元运行目录（gitignore）
 out/                 导出的 HTML

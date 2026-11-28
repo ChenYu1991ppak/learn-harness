@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 302" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<rect width="760" height="302" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs>
+<text x="20" y="28" font-size="16" font-weight="600" fill="#0f172a">s08 · 压缩：先整理，再总结</text>
+<text x="740" y="28" font-size="11" fill="#94a3b8" text-anchor="end">帧序来自真实运行 · 2 步循环</text>
+<line x1="130" y1="92.0" x2="160" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="130" y1="92.0" x2="160" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></line>
+<line x1="280" y1="92.0" x2="310" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="280" y1="92.0" x2="310" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
+<line x1="410" y1="92.0" x2="440" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="410" y1="92.0" x2="440" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="550" y1="92.0" x2="580" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="550" y1="92.0" x2="580" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="680" y1="92.0" x2="580" y2="202.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="680" y1="92.0" x2="580" y2="202.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
+<line x1="550" y1="92.0" x2="580" y2="202.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="550" y1="92.0" x2="580" y2="202.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
+<rect x="20" y="70" width="110" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="20" y="70" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<text x="75.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">messages</text>
+<rect x="160" y="70" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="160" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<text x="220.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">1 结果预算</text>
+<rect x="310" y="70" width="100" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="310" y="70" width="100" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<text x="360.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">2 裁剪</text>
+<rect x="440" y="70" width="110" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="440" y="70" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<text x="495.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">3 微压缩</text>
+<rect x="580" y="70" width="100" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="580" y="70" width="100" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<text x="630.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">4 摘要</text>
+<rect x="580" y="180" width="100" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<rect x="580" y="180" width="100" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
+<text x="630.0" y="207.0" text-anchor="middle" font-size="13" fill="#334155">可发送</text>
+<line x1="20" y1="254" x2="740" y2="254" stroke="#e2e8f0"/>
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">第 1 轮：模型返回 prepare<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
+<text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">1/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">执行 compact → 7981 字符<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
+<text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">2/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
+</svg>

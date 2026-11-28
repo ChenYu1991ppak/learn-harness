@@ -1313,69 +1313,6 @@ def show_code(tag, *names):
         print()
 '''
 
-CELL_FIGURE = r'''
-def figure(title, nodes, edges, steps, height=300):
-    """机制图：版式手绘，帧序来自真实轨迹。iframe 内自包含播放器，可单步/自动播放。"""
-    pos = {n[0]: n for n in nodes}
-    svg = [f'<svg viewBox="0 0 760 {height}" xmlns="http://www.w3.org/2000/svg" '
-           f'font-family="system-ui,\'Noto Sans CJK SC\',sans-serif">',
-           '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
-           'markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/>'
-           '</marker></defs>']
-    for a, b in edges:
-        _, _, ax, ay, aw, ah = pos[a]
-        _, _, bx, by, bw, bh = pos[b]
-        x1, y1, x2, y2 = ax + aw, ay + ah / 2, bx, by + bh / 2
-        if bx < ax:                                   # 回边
-            x1, y1, x2, y2 = ax + aw / 2, ay + ah, bx + bw / 2, by + bh
-        svg.append(f'<line class="e" data-a="{a}" data-b="{b}" x1="{x1}" y1="{y1}" '
-                   f'x2="{x2}" y2="{y2}" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#a)"/>')
-    for nid, label, x, y, w, h in nodes:
-        svg.append(f'<g class="n" id="n-{nid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" '
-                   f'rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>'
-                   f'<text x="{x+w/2}" y="{y+h/2+5}" text-anchor="middle" font-size="14" '
-                   f'fill="#334155">{html.escape(label)}</text></g>')
-    svg.append('</svg>')
-    doc = f"""<!doctype html><meta charset="utf-8"><style>
-body{{margin:0;font:14px system-ui,'Noto Sans CJK SC',sans-serif;color:#0f172a;background:#fff}}
-.n rect{{transition:fill .25s,stroke .25s}} .n.on rect{{fill:#dbeafe;stroke:#2563eb;stroke-width:2.4}}
-.e.on{{stroke:#2563eb;stroke-width:2.6}}
-#bar{{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid #e2e8f0}}
-button{{font:13px system-ui;padding:3px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;cursor:pointer}}
-#note{{flex:1;color:#475569;font-size:13px}} #i{{color:#94a3b8;font-size:12px;min-width:52px}}
-</style>{''.join(svg)}
-<div id="bar"><button id="p">◀</button><button id="n">▶</button>
-<button id="a">自动播放</button><span id="i"></span><span id="note"></span></div>
-<script>
-const S={json.dumps(steps, ensure_ascii=False)};let i=0,t=null;
-function draw(){{const s=S[i]||{{}};const on=new Set(s.active||[]);
-document.querySelectorAll('.n').forEach(g=>g.classList.toggle('on',on.has(g.id.slice(2))));
-document.querySelectorAll('.e').forEach(l=>l.classList.toggle('on',on.has(l.dataset.a)&&on.has(l.dataset.b)));
-document.getElementById('note').textContent=s.note||'';
-document.getElementById('i').textContent=(i+1)+' / '+S.length;}}
-function go(d){{i=(i+d+S.length)%S.length;draw();}}
-document.getElementById('p').onclick=()=>go(-1);
-document.getElementById('n').onclick=()=>go(1);
-document.getElementById('a').onclick=e=>{{if(t){{clearInterval(t);t=null;e.target.textContent='自动播放';}}
-else{{t=setInterval(()=>go(1),1400);e.target.textContent='暂停';}}}};
-draw();
-</script>"""
-    from IPython.display import HTML
-    return HTML(f'<iframe srcdoc="{html.escape(doc, quote=True)}" '
-                f'style="width:100%;height:{height+52}px;border:1px solid #e2e8f0;border-radius:8px"></iframe>')
-
-
-def steps_from_trace(trace, turn_nodes, tool_nodes):
-    """把真实轨迹翻成图的帧序：每轮点亮 LLM→判断→工具→结果。"""
-    steps = []
-    for e in trace:
-        if e["kind"] == "turn":
-            steps.append({"active": turn_nodes, "note": f"第 {e['n']} 轮：模型返回 "
-                          + (", ".join(e["tools"]) if e["tools"] else "纯文本（无 tool_use）")})
-        else:
-            steps.append({"active": tool_nodes, "note": f"执行 {e['name']} → {e['out'][:60]}"})
-    return steps or [{"active": [], "note": "（无轨迹）"}]
-'''
 
 
 # ---------------------------------------------------------------- 组装
@@ -1398,13 +1335,11 @@ def build(prerun: bool):
 另一份在 `{'tutorial.ipynb' if prerun else 'tutorial-prerun.ipynb'}`。
 
 - 全讲 **{total} 分钟**；只讲主线 **{main} 分钟**
-- 每单元：机制一句话 → 关键代码（逐字上游）→ 现场演示 → 机制图 → 消融实验 → 一行结论
+- 每单元：机制一句话 → 机制动画 → 关键代码（逐字上游）→ 现场演示 → 消融实验 → 一行结论
 - 代码正常显示，讲不讲由主讲人决定；时间紧就跳过代码格，直接看图和消融
 - 术语见 `GLOSSARY.md`，架构决定见 `docs/adr/0001`
 """)
-    code(CELL_ENV.replace("__PRERUN__", "True" if prerun else "False"))
-    code(CELL_RUNTIME)
-    code(CELL_FIGURE)
+    code(f"""import runtime\nruntime.PRERUN = {prerun!r}   # 真跑版 False / 预跑版 True\nfrom runtime import *""")
 
     md("""
 ## 开场 · 模型 ≠ Agent
@@ -1441,13 +1376,11 @@ print("\n目录真的被读出来了吗:", R["really_listed"])
 
 {u['mechanism']}
 
-![{tag}](images/{u['image']})
+![{tag} 机制动画](images/anim/{tag}.svg)
 {u['extra_md']}
 """)
         code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
         code(u["demo"])
-        code(f"figure({u['title']!r}, **{u['layout']!r}, steps=steps_from_trace(R['trace'], {u['fig_turn']!r}, {u['fig_tool']!r}))"
-             if "trace" in u["demo"] else f"# {tag}: 该单元用静态图 + 指标表")
         code(u["ablation"])
         md(f"**{u['takeaway']}**")
 
