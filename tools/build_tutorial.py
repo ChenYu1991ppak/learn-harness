@@ -442,9 +442,13 @@ def _run():
                 else:
                     n += len(getattr(b, "text", "") or "") + len(str(getattr(b, "input", "") or ""))
         return n
+    no_bash = [t for t in full if t["name"] not in ("bash", "task")]
+    task_only = [t for t in full if t["name"] == "task"]
     out = {}
     for label in ("直接探索（无 task）", "task 委派"):
-        m.TOOLS = [t for t in full if t["name"] != "task"] if label.startswith("直接") else full
+        # 两臂都不给 bash：否则模型会 grep 一下就走，探索根本没发生
+        # 委派臂只给 task：否则模型会自己读文件，委派根本没发生
+        m.TOOLS = no_bash if label.startswith("直接") else task_only
         msgs = [{"role": "user", "content": prompt}]
         m.agent_loop(msgs)
         out[label] = {"父上下文字符数": ctx_chars(msgs), "父消息条数": len(msgs)}
@@ -543,12 +547,15 @@ print(f"压缩后 {R['after']} 字符 / {R['messages_after']} 条消息")
 def _run():
     m = load("s08")
     C = m.COMPACTOR
-    msgs = [{"role": "user", "content": "整理输出"}]
-    for i in range(12):
-        msgs.append({"role": "assistant", "content": [
-            {"type": "tool_use", "id": f"t{i}", "name": "bash", "input": {"command": f"cat f{i}"}}]})
-        msgs.append({"role": "user", "content": [
-            {"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 4000}]})
+    # 上游第一步只看"最后一条 user 消息里的一批 tool_result"，
+    # 且单个结果要超过 LARGE_RESULT_CHAR_LIMIT 才会被转存。
+    msgs = [{"role": "user", "content": "整理输出"},
+            {"role": "assistant", "content": [
+                {"type": "tool_use", "id": f"t{i}", "name": "bash",
+                 "input": {"command": f"cat f{i}"}} for i in range(3)]},
+            {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 40000}
+                for i in range(3)]}]
     C.TOOL_RESULT_BATCH_CHAR_LIMIT = 10000      # 调低阈值，让第一步真的触发
     off = C.estimate_chars(msgs)
     on = C.estimate_chars(C.tool_result_budget(msgs))
@@ -950,25 +957,28 @@ print("本轮结束后落盘的记忆:", R["memory_files"])
     ablation=r'''
 def _run():
     m = load("s15")
-    real = m.remember_after_turn
+    real_consume = m.consume_cron_queue
     out = {}
-    for label in ("记忆提取关", "记忆提取开"):
-        m.remember_after_turn = (lambda messages: None) if label == "记忆提取关" else real
-        shutil.rmtree(m.WORKDIR / ".memory", ignore_errors=True)
+    for label in ("cron 注入关", "cron 注入开"):
+        m.consume_cron_queue = (lambda: []) if label == "cron 注入关" else real_consume
+        job = m.schedule_job("* * * * *", "run date", recurring=True, durable=False)
+        m._enqueue_due_job(job)          # s15 由调度线程入队，这里直接注入
         context = m.update_context({}, [])
-        q = "Remember that this project deploys to staging.example.com."
+        q = "Reply with the single word ok."
         msgs = [{"role": "user", "content": q}]
         m.agent_loop(msgs, context, q)
-        files = [p for p in (m.WORKDIR / ".memory").glob("*.md") if p.name != "MEMORY.md"] \
-                if (m.WORKDIR / ".memory").exists() else []
-        out[label] = {"本轮写入记忆条数": len(files)}
-    m.remember_after_turn = real
+        injected = sum(1 for msg in msgs
+                       if isinstance(msg["content"], str)
+                       and msg["content"].startswith("[Scheduled]"))
+        out[label] = {"本轮注入的定时 prompt 数": injected}
+        m.cancel_job(job.id)
+    m.consume_cron_queue = real_consume
     return out
 A = demo("s15.ab", _run)
-print(f"{'方案':14} {'本轮写入记忆条数':>16}")
+print(f"{'方案':14} {'本轮注入的定时 prompt 数':>22}")
 for k, v in A.items():
-    print(f"{k:14} {v['本轮写入记忆条数']:>16}")
-print("\n集成章无单一变量：这里只关掉记忆提取这一个子系统。")
+    print(f"{k:14} {v['本轮注入的定时 prompt 数']:>22}")
+print("\n集成章无单一变量：这里只关掉 cron 注入这一个子系统。")
 ''',
     takeaway="前面十六章不是十六个系统，是同一个循环上的十六个挂载点。",
 )
@@ -990,7 +1000,7 @@ unit(
     ),
     fig_turn=("w", "s"), fig_tool=("a", "j", "r"),
     demo=r'''
-def _run():
+async def _run():
     m = load("s16")
     m.STORE = ROOT / "sandbox" / "s16" / ".runtime"     # 不污染 vendor/
     m.STORE.mkdir(parents=True, exist_ok=True)
@@ -1009,12 +1019,12 @@ def _run():
     return {"first_agents": agents(first), "resume_agents": agents(second),
             "trace": [{"kind": "turn", "n": 1, "tools": ["Workflow"], "text": "首次运行"},
                       {"kind": "tool", "name": "resume", "args": "", "out": f"agents={agents(second)}"}]}
-R = demo("s16", _run)
+R = demo("s16", lambda: run_async(_run))
 print("首次运行执行的 agent() 数:", R["first_agents"])
 print("续跑（resume）执行的 agent() 数:", R["resume_agents"], "← 全部命中 journal 缓存")
 ''',
     ablation=r'''
-def _run():
+async def _run():
     m = load("s16")
     m.STORE = ROOT / "sandbox" / "s16" / ".runtime"
     m.STORE.mkdir(parents=True, exist_ok=True)
@@ -1029,7 +1039,7 @@ def _run():
     return {"续跑（用缓存）": {"第二次执行 agent() 数": n_resume},
             "重跑（不用缓存）": {"第二次执行 agent() 数": n_fresh},
             "首次": {"第二次执行 agent() 数": n1}}
-A = demo("s16.ab", _run)
+A = demo("s16.ab", lambda: run_async(_run))
 print(f"{'方案':20} {'执行 agent() 数':>16}")
 for k, v in A.items():
     print(f"{k:20} {v['第二次执行 agent() 数']:>16}")
@@ -1052,7 +1062,7 @@ unit(
     ),
     fig_turn=("l", "s", "e"), fig_tool=("c", "b", "f"),
     demo=r'''
-def _run():
+async def _run():
     m = load("s17")
     class StubEval:
         def __init__(self, oks): self.oks = list(oks)
@@ -1066,15 +1076,15 @@ def _run():
     for _ in range(3):
         d = await gc.evaluate_after_turn(msgs)
         actions.append(d.action)
-    return {"actions": actions, "iterations": gc.active.iterations,
+    return {"actions": actions, "iterations": len(actions),
             "trace": [{"kind": "turn", "n": i + 1, "tools": ["evaluate"], "text": a}
                       for i, a in enumerate(actions)]}
-R = demo("s17", _run)
+R = demo("s17", lambda: run_async(_run))
 print("三次想停时的判定:", R["actions"])
 print("→ 前两次被阻止，第三次条件达成才放行。")
 ''',
     ablation=r'''
-def _run():
+async def _run():
     m = load("s17")
     class StubEval:
         def __init__(self, oks): self.oks = list(oks)
@@ -1094,7 +1104,7 @@ def _run():
                 premature += 1
         out[label] = {"条件未达成却停止的次数": premature}
     return out
-A = demo("s17.ab", _run)
+A = demo("s17.ab", lambda: run_async(_run))
 print(f"{'方案':12} {'条件未达成却停止的次数':>22}")
 for k, v in A.items():
     print(f"{k:12} {v['条件未达成却停止的次数']:>22}")
@@ -1235,6 +1245,13 @@ def record(mod):
             handlers.update(orig_handlers)
         if bash_direct:
             mod.run_bash = orig_bash
+
+
+def run_async(fn):
+    """在独立线程里 asyncio.run —— IPython 自己占着事件循环，不能直接 asyncio.run。"""
+    import asyncio, concurrent.futures
+    with concurrent.futures.ThreadPoolExecutor(1) as ex:
+        return ex.submit(lambda: asyncio.run(fn())).result()
 
 
 def demo(unit_id, fn):
