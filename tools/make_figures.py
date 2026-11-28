@@ -32,7 +32,10 @@ def steps_for(unit):
             label = ", ".join(e["tools"]) if e["tools"] else "纯文本（无 tool_use）"
             steps.append((turn, f"第 {e['n']} 轮：模型返回 {label}"))
         elif e["kind"] == "tool":
-            steps.append((tool, f"执行 {e['name']} → {str(e['out'])[:48]}"))
+            # 高亮跟着实际执行的工具走，而不是点亮一堆无关节点
+            mapped = unit.get("fig_map", {}).get(e["name"])
+            ids = [mapped] if mapped else tool
+            steps.append((ids, f"执行 {e['name']} → {str(e['out'])[:48]}"))
         else:  # step：确定性演示，没有模型参与，不能谎称"模型返回"
             note = e.get("text") or f"{e.get('name','')} {str(e.get('out',''))[:40]}"
             steps.append((tool, f"步骤 {e.get('n', len(steps)+1)}：{note[:56]}"))

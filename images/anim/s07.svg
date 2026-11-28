@@ -10,7 +10,7 @@
 <line x1="550" y1="92.0" x2="590" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="550" y1="92.0" x2="590" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;0;0"/></line>
 <line x1="660.0" y1="114" x2="470.0" y2="224" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="660.0" y1="114" x2="470.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></line>
+<line x1="660.0" y1="114" x2="470.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;0;0"/></line>
 <line x1="470.0" y1="224" x2="305.0" y2="114" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="470.0" y1="224" x2="305.0" y2="114" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;0;0"/></line>
 <rect x="30" y="70" width="190" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
@@ -26,7 +26,7 @@
 <rect x="590" y="70" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
 <text x="660.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">SKILL.md 全文</text>
 <rect x="390" y="180" width="160" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="390" y="180" width="160" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
+<rect x="390" y="180" width="160" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;0;0"/></rect>
 <text x="470.0" y="207.0" text-anchor="middle" font-size="13" fill="#334155">回到对话</text>
 <line x1="20" y1="254" x2="740" y2="254" stroke="#e2e8f0"/>
 <text x="20" y="276" font-size="13" fill="#475569" opacity="0">第 1 轮：模型返回 load_skill<animate attributeName="opacity" calcMode="discrete" dur="4.80s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></text>

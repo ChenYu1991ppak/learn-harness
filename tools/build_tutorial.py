@@ -47,11 +47,12 @@ UNITS = []
 
 
 def unit(tag, title, minutes, track, mechanism, names, image, demo, ablation,
-         takeaway, layout, extra_md="", fig_turn=("l", "d"), fig_tool=("t", "r")):
+         takeaway, layout, extra_md="", fig_turn=("l", "d"), fig_tool=("t", "r"), fig_map=None):
     UNITS.append(dict(tag=tag, title=title, minutes=minutes, track=track,
                       mechanism=mechanism, names=names, image=image, demo=demo,
                       ablation=ablation, takeaway=takeaway, layout=layout,
-                      extra_md=extra_md, fig_turn=list(fig_turn), fig_tool=list(fig_tool)))
+                      extra_md=extra_md, fig_turn=list(fig_turn), fig_tool=list(fig_tool),
+                      fig_map=fig_map or {}))
 
 
 # ---- s01 -----------------------------------------------------------------
@@ -59,6 +60,7 @@ unit(
     tag="s01", title="循环：有 tool_use 就继续，没有就停", minutes=6, track="主线",
     mechanism="模型只会输出文本。harness 替它执行命令、把结果作为新消息喂回去，直到它不再调工具。",
     names=["TOOLS", "run_bash", "agent_loop"], image="agent-loop.svg",
+    fig_map={"bash": "t"},
     layout=dict(
         nodes=[("u", "用户提问", 20, 90, 110, 46), ("m", "messages[]", 165, 90, 120, 46),
                ("l", "LLM", 320, 90, 90, 46), ("d", "有 tool_use?", 445, 90, 120, 46),
@@ -96,7 +98,7 @@ def _run():
         (sb / "hello.py").unlink(missing_ok=True)
         if label.startswith("单次"):
             m.client.messages.create(model=m.MODEL, system=m.SYSTEM, tools=m.TOOLS,
-                                     max_tokens=2000,
+                                     max_tokens=8000,
                                      messages=[{"role": "user", "content": prompt}])
             created, ran = (sb / "hello.py").exists(), False
         else:
@@ -120,6 +122,9 @@ unit(
     tag="s02", title="分发表：加一个工具只加一行", minutes=7, track="主线",
     mechanism="工具不是新能力，是新接口。具名操作 + 结构化参数，让模型不必把意图翻译成 shell 语法。",
     names=["safe_path", "run_read", "run_edit", "TOOL_HANDLERS"], image="tool-dispatch.svg",
+    fig_turn=("l", "d"), fig_tool=("b", "r", "w", "e", "g", "o"),
+    fig_map={"bash": "b", "read_file": "r", "write_file": "w",
+                                   "edit_file": "e", "glob": "g"},
     layout=dict(
         nodes=[("l", "LLM", 30, 100, 90, 46), ("d", "TOOL_HANDLERS", 170, 100, 150, 46),
                ("b", "bash", 380, 20, 110, 36), ("r", "read_file", 380, 66, 110, 36),
@@ -184,6 +189,7 @@ unit(
     mechanism="硬拒绝 → 规则匹配 → 用户审批。判断发生在工具执行之前，被拒也要回一条 tool_result。",
     names=["DENY_LIST", "check_deny_list", "PERMISSION_RULES", "check_permission"],
     image="permission-pipeline.svg",
+    fig_turn=("c", "g1", "g2", "g3"), fig_tool=("x",), fig_map={"bash": "x"},
     layout=dict(
         nodes=[("c", "工具调用", 20, 100, 110, 46), ("g1", "闸门1 拒绝表", 170, 100, 130, 46),
                ("g2", "闸门2 规则", 340, 100, 120, 46), ("g3", "闸门3 审批", 500, 100, 120, 46),
@@ -243,8 +249,6 @@ print("\n（零 API：直接喂一个工具调用块给闸门，可重复任意�
 ''',
     takeaway="闸门由代码负责，不由模型的自觉负责。但注意：模型会换写法绕过字符串规则——这不是真沙箱。",
     extra_md="""
-> 演示里 `rm` 会被拦下，但模型可能改用 `unlink` 等不在规则表里的写法。
-> 这不是演示失败，而是这一课最该记住的一点：**按字符串匹配的权限 ≠ 安全边界**。
 > 下面的消融是零 API 的确定性对照，直接喂工具调用块给闸门，不受模型行为影响。
 """,
 )
@@ -288,6 +292,7 @@ def _run():
     assert anchor in base
     hardcoded = base.replace(anchor,
         "            tool_counts[block.name] = tool_counts.get(block.name, 0) + 1\n" + anchor)
+    hardcoded = "tool_counts = {}\n" + hardcoded   # 反事实还得初始化，否则 NameError
     added = sum(1 for l in difflib.ndiff(base.splitlines(), hardcoded.splitlines())
                 if l.startswith("+ "))
     return {"硬编码进循环": {"需改动 agent_loop 行数": added, "新增注册行数": 0},
@@ -395,6 +400,7 @@ unit(
     tag="s06", title="子 agent：给子任务一段独立上下文", minutes=8, track="主线",
     mechanism="task 工具启动一个全新 messages[] 的嵌套循环，只把最终文本交回父上下文。",
     names=["execute_tool", "run_subagent", "TASK_TOOL"], image="subagent-overview.svg",
+    fig_map={"task": "k"},
     layout=dict(
         nodes=[("p", "父 messages", 30, 60, 130, 44), ("l", "父 LLM", 200, 60, 100, 44),
                ("k", "task", 340, 60, 90, 44), ("s", "子 messages（全新）", 470, 60, 170, 44),
@@ -485,6 +491,7 @@ unit(
     tag="s07", title="技能：用到时再加载", minutes=6, track="支线",
     mechanism="system prompt 只放技能目录；模型按名称 load_skill 才拿到完整正文。",
     names=['SkillLoader.catalog', 'SkillLoader.load', 'build_system_prompt'], image="skill-overview.svg",
+    fig_map={"load_skill": "f"},
     layout=dict(
         nodes=[("s", "system prompt（目录）", 30, 70, 190, 44), ("l", "LLM", 260, 70, 90, 44),
                ("k", "load_skill(name)", 390, 70, 160, 44), ("f", "SKILL.md 全文", 590, 70, 140, 44),
@@ -813,6 +820,13 @@ def _run():
         m.acknowledge_cron_jobs(got)
         out[label] = {"无需用户重述而送达的 prompt 数": len(got)}
         m.cancel_job(job.id)
+    # 持久化：落盘后清空内存再加载，模拟进程重启
+    j = m.schedule_job("*/5 * * * *", "persisted task", recurring=True, durable=True)
+    m.save_durable_jobs()
+    m.scheduled_jobs.clear()
+    m.load_durable_jobs()
+    out["重启后仍在（durable=True）"] = {"无需用户重述而送达的 prompt 数": len(m.scheduled_jobs)}
+    m.cancel_job(j.id)
     return out
 A = demo("s12.ab", _run)
 print(f"{'方案':12} {'自动送达 prompt 数':>18}")
@@ -962,8 +976,8 @@ unit(
     extra_md="""
 > 这一章运行的是 **vendored 上游本体**（3346 行），不是重写。它在 import 时会加载
 > `../s09_memory/code.py`，所以必须有完整的上游目录布局——这正是 `vendor/` 存在的理由。
-> 集成章没有单一消融变量，下面只关掉**一个**子系统来量它的贡献。
 """,
+    fig_map={"bash": "t", "read_file": "t", "write_file": "t"},
     layout=dict(
         nodes=[("u", "用户/定时/后台", 20, 70, 150, 44), ("p", "prepare_context", 210, 70, 150, 44),
                ("l", "call_llm", 400, 70, 110, 44), ("t", "工具池（含 MCP）", 550, 70, 160, 44),
@@ -1152,12 +1166,20 @@ async def _run():
             d = await gc.evaluate_after_turn(msgs)
             if d.action == "allow" and i < 2:
                 premature += 1
-        out[label] = {"条件未达成却停止的次数": premature}
+        out[label] = {"条件未达成却停止的次数": premature, "达上限后给出出口": 0}
+    # block_cap=2：判断器一直说没达成，控制器必须在第 3 次给出口，不能无限继续
+    gc = m.GoalController(evaluator=StubEval([False] * 6), block_cap=2)
+    gc.set_goal("永远达不成的条件")
+    acts = []
+    for _ in range(4):
+        acts.append((await gc.evaluate_after_turn([{"role": "user", "content": "x"}])).action)
+    out["连续阻止到上限"] = {"条件未达成却停止的次数": 0,
+                              "达上限后给出出口": int("limit" in acts)}
     return out
 A = demo("s17.ab", lambda: run_async(_run))
-print(f"{'方案':12} {'条件未达成却停止的次数':>22}")
+print(f"{'方案':18} {'提前停止次数':>12} {'达上限后给出出口':>16}")
 for k, v in A.items():
-    print(f"{k:12} {v['条件未达成却停止的次数']:>22}")
+    print(f"{k:18} {v['条件未达成却停止的次数']:>12} {v['达上限后给出出口']:>16}")
 print("\n（零 API：注入判断器，隔离 Stop hook 本身）")
 ''',
     takeaway="模型不再调工具只代表这一轮想停；目标是否完成，交给另一个模型判断。",
@@ -1499,8 +1521,7 @@ def build_script():
     ]
     for u in UNITS:
         live = "调模型" if u["tag"] in ("s01","s02","s03","s04","s05","s06","s07","s09","s15") else "零 API"
-        abl = "零 API" if u["tag"] not in ("s01","s02","s06","s12","s15") else "调模型"
-        if u["tag"] in ("s05","s06","s14","s15"): abl = "零 API"
+        abl = "调模型" if u["tag"] in ("s01","s02","s09") else "零 API"
         L.append(f"| {u['tag']} | {u['title']} | {u['minutes']} | {u['track']} | {live} | {abl} |")
     L += ["| 收尾 | 挂载点普查 | 4 | 主线 | — | 零 API |", "", "---", "",
           "## 开场（4 分钟，主线）", "",
