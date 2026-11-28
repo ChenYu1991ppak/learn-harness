@@ -227,7 +227,13 @@ def show_figure(tag, scale=1.0):
     svg = p.read_text()
     vb = _re.search(r'viewBox="([^"]+)"', svg).group(1).split()
     w, h = float(vb[2]), float(vb[3]) + 40      # +40 是控件条
+    # srcdoc 是 HTML 文档：必须包一层 html/body，否则 SVG 被当成内联元素，
+    # 脚本里的 documentElement 会是 <html>，拿不到 SMIL 时钟。
+    doc = ('<!doctype html><html><head><meta charset="utf-8">'
+           '<style>html,body{margin:0;padding:0;background:#fff}'
+           'svg{display:block;width:100%;height:auto}</style></head><body>'
+           + svg + '</body></html>')
     return HTML(
-        f'<iframe srcdoc="{_html.escape(svg, quote=True)}" '
+        f'<iframe srcdoc="{_html.escape(doc, quote=True)}" '
         f'style="width:100%;max-width:{int(w*scale)}px;height:{int(h*scale)}px;'
         f'border:1px solid #e2e8f0;border-radius:8px;background:#fff"></iframe>')

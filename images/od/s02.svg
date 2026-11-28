@@ -132,9 +132,10 @@
   <text x="740" y="284" font-size="13" fill="#64748b" text-anchor="end" opacity="0">4/6<animate attributeName="opacity" values="0;0;0;1;0;0;0" keyTimes="0;0.166667;0.333333;0.5;0.666667;0.833333;1" dur="9.6s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="284" font-size="13" fill="#64748b" text-anchor="end" opacity="0">5/6<animate attributeName="opacity" values="0;0;0;0;1;0;0" keyTimes="0;0.166667;0.333333;0.5;0.666667;0.833333;1" dur="9.6s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="284" font-size="13" fill="#64748b" text-anchor="end" opacity="0">6/6<animate attributeName="opacity" values="0;0;0;0;0;1;0" keyTimes="0;0.166667;0.333333;0.5;0.666667;0.833333;1" dur="9.6s" calcMode="discrete" repeatCount="indefinite"/></text>
-<script type="application/ecmascript"><![CDATA[
+<script type="text/javascript">
 (function(){
-  var svg = document.documentElement;
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.6;
   var n = 6;
   var total = n * STEP;
@@ -190,5 +191,5 @@
   svg.appendChild(bar);
   setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
-]]></script>
+</script>
 </svg>

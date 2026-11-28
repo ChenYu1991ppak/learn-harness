@@ -78,3 +78,18 @@ notebook 里 `show_figure("sNN")` 以 iframe 文档加载，脚本生效，可 �
 
 校验：每张图都要满足零 CSS 动画、`keyTimes`/`values` 长度 = 步数+1、
 全部 `repeatCount="indefinite"`、节点标签与字幕齐全。
+
+### 控件真的能用吗——浏览器实测
+
+```bash
+/opt/node24/bin/node tools/test_figures.mjs s01
+```
+
+用 Playwright + 本机 Chromium 加载图，断言控件存在、无 pageerror，
+并模拟点击"下一步"检查 SMIL 时钟是否跳到该步起点且进入暂停。
+
+踩过的两个坑（都已修）：
+1. `iframe srcdoc` 按 **HTML** 解析，`document.documentElement` 是 `<html>` 不是 `<svg>`，
+   拿不到 SMIL 时钟 → 改用 `document.querySelector('svg')`，并把 SVG 包进 html/body。
+2. `<script>` 里的 `<![CDATA[...]]>` 在 HTML 解析下是字面文本，会导致 JS 语法错误 →
+   去掉 CDATA（脚本内无 `<` 与 `&`，两种解析都安全）。

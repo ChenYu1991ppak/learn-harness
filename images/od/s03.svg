@@ -124,9 +124,10 @@
   <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">7/9<animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0" keyTimes="0;0.111111;0.222222;0.333333;0.444444;0.555556;0.666667;0.777778;0.888889;1" dur="14.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">8/9<animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0" keyTimes="0;0.111111;0.222222;0.333333;0.444444;0.555556;0.666667;0.777778;0.888889;1" dur="14.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">9/9<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0" keyTimes="0;0.111111;0.222222;0.333333;0.444444;0.555556;0.666667;0.777778;0.888889;1" dur="14.4s" calcMode="discrete" repeatCount="indefinite"/></text>
-<script type="application/ecmascript"><![CDATA[
+<script type="text/javascript">
 (function(){
-  var svg = document.documentElement;
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.6;
   var n = 9;
   var total = n * STEP;
@@ -182,5 +183,5 @@
   svg.appendChild(bar);
   setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
-]]></script>
+</script>
 </svg>

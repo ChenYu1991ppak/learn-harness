@@ -16,9 +16,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 OD = ROOT / "images" / "od"
 STEP_SECONDS = 1.6
 
-CONTROLS = """<script type="application/ecmascript"><![CDATA[
+CONTROLS = """<script type="text/javascript">
 (function(){
-  var svg = document.documentElement;
+  // srcdoc 按 HTML 解析，documentElement 是 <html> 不是 <svg>
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
   var STEP = __STEP__;
   var n = __N__;
   var total = n * STEP;
@@ -74,7 +76,7 @@ CONTROLS = """<script type="application/ecmascript"><![CDATA[
   svg.appendChild(bar);
   setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
-]]></script>"""
+</script>"""
 
 
 def inject(path: pathlib.Path) -> bool:

@@ -137,9 +137,10 @@
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">12/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">13/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="278" font-size="13" fill="#64748b" text-anchor="end" opacity="0">14/14<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0" keyTimes="0;0.071429;0.142857;0.214286;0.285714;0.357143;0.428571;0.5;0.571429;0.642857;0.714286;0.785714;0.857143;0.928571;1" dur="22.4s" calcMode="discrete" repeatCount="indefinite"/></text>
-<script type="application/ecmascript"><![CDATA[
+<script type="text/javascript">
 (function(){
-  var svg = document.documentElement;
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.6;
   var n = 14;
   var total = n * STEP;
@@ -195,5 +196,5 @@
   svg.appendChild(bar);
   setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
-]]></script>
+</script>
 </svg>

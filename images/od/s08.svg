@@ -99,9 +99,10 @@
   <!-- 右下角步数 i/n -->
   <text x="740" y="272" font-size="13" fill="#64748b" text-anchor="end" opacity="1">1/2<animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;1" dur="3.2s" calcMode="discrete" repeatCount="indefinite"/></text>
   <text x="740" y="272" font-size="13" fill="#64748b" text-anchor="end" opacity="0">2/2<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="3.2s" calcMode="discrete" repeatCount="indefinite"/></text>
-<script type="application/ecmascript"><![CDATA[
+<script type="text/javascript">
 (function(){
-  var svg = document.documentElement;
+  var svg = document.querySelector('svg');
+  if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.6;
   var n = 2;
   var total = n * STEP;
@@ -157,5 +158,5 @@
   svg.appendChild(bar);
   setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
-]]></script>
+</script>
 </svg>
