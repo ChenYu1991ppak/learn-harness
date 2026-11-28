@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 412" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 492" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="412" fill="#f8fafc"/>
+<rect width="1180" height="492" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s15 · 集成：多种机制，一个循环</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 4 步</text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 11 步</text>
 <line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">每轮选中的工具</text>
+<rect x="666" y="88" width="486" height="308" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">messages 逐条增长</text>
 <line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
 <path d="M164.7 118.9 L198.3 118.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <path d="M324.2 118.9 L357.8 118.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
@@ -20,99 +20,329 @@
 <path d="M450.1 118.9 L357.8 211.2" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <rect x="38.8" y="100.4" width="125.9" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="101.7" y="122.9" text-anchor="middle" font-size="12" fill="#334155">用户/定时/后台</text>
+<rect x="38.8" y="100.4" width="125.9" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
 <rect x="198.3" y="100.4" width="125.9" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="261.2" y="122.9" text-anchor="middle" font-size="12" fill="#334155">prepare_context</text>
+<rect x="198.3" y="100.4" width="125.9" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;1;0;0;0;1;0;0"/></rect>
 <rect x="357.8" y="100.4" width="92.3" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="403.9" y="122.9" text-anchor="middle" font-size="12" fill="#334155">call_llm</text>
-<rect x="357.8" y="100.4" width="92.3" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/></rect>
+<rect x="357.8" y="100.4" width="92.3" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;1;0;0;0;1;0"/></rect>
 <rect x="483.7" y="100.4" width="134.3" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="550.8" y="122.9" text-anchor="middle" font-size="12" fill="#334155">工具池（含 MCP）</text>
-<rect x="483.7" y="100.4" width="134.3" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;1;0;0"/></rect>
+<rect x="483.7" y="100.4" width="134.3" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;1;0;0;0;0"/></rect>
 <rect x="357.8" y="192.7" width="100.7" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="408.1" y="215.2" text-anchor="middle" font-size="12" fill="#334155">记忆提取</text>
+<rect x="357.8" y="192.7" width="100.7" height="36.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;1;0;0;0;1;0;0;0"/></rect>
 <rect x="198.3" y="192.7" width="109.1" height="36.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="252.8" y="215.2" text-anchor="middle" font-size="12" fill="#334155">tool_result</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="149" font-size="9.5" fill="#d97706">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="148" font-size="10" fill="#d97706">第 1 轮</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">write_file</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +2</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="183" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">write_file {"path": "note.txt", "content": "integrated"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 轮</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file</text>
-<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="194" font-size="10" fill="#d97706">第 2 轮</text>
-<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">5<tspan fill="#d97706" font-size="11">  +2</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="183" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">write_file {"path": "note.txt", "content": "integrated"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 轮</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file</text>
-<rect x="684" y="181" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="194" font-size="10" fill="#94a3b8">第 2 轮</text>
-<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file</text>
-<rect x="684" y="227" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="227" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="240" font-size="10" fill="#d97706">第 3 轮</text>
-<text x="696" y="256" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">（作答）</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="183" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">write_file {"path": "note.txt", "content": "integrated"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="330" x2="1152" y2="330" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
-<text x="42" y="373" font-size="12" fill="#64748b">工具池里有 5 个具名工具</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 04</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="217" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Wrote 10 bytes to note.txt</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 查表分发</text>
-<text x="42" y="373" font-size="12" fill="#64748b">TOOL_HANDLERS[name] 取到处理函数</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 04</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="251" font-size="9.5" fill="#d97706">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file {"path": "note.txt"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 查表分发</text>
-<text x="42" y="373" font-size="12" fill="#64748b">TOOL_HANDLERS[name] 取到处理函数</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 04</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="251" font-size="9.5" fill="#d97706">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file {"path": "note.txt"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · 作答，循环结束</text>
-<text x="42" y="373" font-size="12" fill="#64748b">没有 tool_use → 退出</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 04</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="251" font-size="9.5" fill="#d97706">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file {"path": "note.txt"}</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<rect x="28" y="396" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/></rect>
-<rect x="309.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/></rect>
-<rect x="590.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/></rect>
-<rect x="871.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="251" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "note.txt"}</text>
+<rect x="684" y="273" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="273" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="285" font-size="9.5" fill="#d97706">message 05 · tool_result</text>
+<text x="696" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">integrated</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">5<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="251" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "note.txt"}</text>
+<rect x="684" y="273" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="285" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="696" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">integrated</text>
+<rect x="684" y="307" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="307" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="319" font-size="9.5" fill="#d97706">message 06 · text</text>
+<text x="696" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">已写入并读回 integrated；部署目标已记下。</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">建 note.txt 写入 integrated，再读回来；并记住本项目部署…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+22 字符</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">write_file {"path": "note.txt", "content": "integrated"}</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="217" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Wrote 10 bytes to note.txt</text>
+<rect x="684" y="239" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="251" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="696" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "note.txt"}</text>
+<rect x="684" y="273" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="285" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="696" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">integrated</text>
+<rect x="684" y="307" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="307" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="319" font-size="9.5" fill="#d97706">message 06 · text</text>
+<text x="696" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">已写入并读回 integrated；部署目标已记下。</text>
+<line x1="684" y1="354" x2="1134" y2="354" stroke="#e2e8f0"/>
+<text x="684" y="374" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="374" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<line x1="28" y1="410" x2="1152" y2="410" stroke="#e2e8f0"/>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="453" font-size="12" fill="#64748b">messages 里只有这一条</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 模型生成</text>
+<text x="42" y="453" font-size="12" fill="#64748b">提出一次工具调用</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">判断 / 分发</text>
+<text x="42" y="453" font-size="12" fill="#64748b">有 tool_use → 继续</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">执行 write_file</text>
+<text x="42" y="453" font-size="12" fill="#64748b">{"path": "note.txt", "content": "integrated"}</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="453" font-size="12" fill="#64748b">作为 user 消息追加</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">05 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 模型生成</text>
+<text x="42" y="453" font-size="12" fill="#64748b">提出一次工具调用</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">06 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">判断 / 分发</text>
+<text x="42" y="453" font-size="12" fill="#64748b">有 tool_use → 继续</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">07 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">执行 read_file</text>
+<text x="42" y="453" font-size="12" fill="#64748b">{"path": "note.txt"}</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">08 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="453" font-size="12" fill="#64748b">作为 user 消息追加</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">09 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · 模型生成</text>
+<text x="42" y="453" font-size="12" fill="#64748b">这次没有工具调用</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">10 / 11</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="419" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="432" font-size="13.5" font-weight="600" fill="#0f172a">判断：无 tool_use</text>
+<text x="42" y="453" font-size="12" fill="#64748b">退出循环</text>
+<text x="1152" y="432" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">11 / 11</text>
+</g>
+<rect x="28" y="476" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="130.2" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="232.4" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="334.5" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="436.7" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="538.9" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="641.1" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="743.3" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="845.5" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="947.6" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="1049.8" y="476" width="100.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.7;
-  var n = 4;
+  var n = 11;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";

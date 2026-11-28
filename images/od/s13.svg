@@ -34,11 +34,11 @@
 <text x="564.9" y="158.9" text-anchor="middle" font-size="12" fill="#334155">MessageBus</text>
 <rect x="511.9" y="136.9" width="106.1" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="2.00s" repeatCount="indefinite" keyTimes="0.0000;1.0000" values="1;0"/></rect>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="2.00s" repeatCount="indefinite" keyTimes="0.0000;1.0000" values="1;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="148" font-size="10" fill="#d97706">第 1 步</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">队友2: Claimed task_63629308 (共享任务) · 队友1: Task ta…</text>
-<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+37 字符</text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="149" font-size="9.5" fill="#d97706">认领 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">队友2: Claimed task_63629308 (共享任务) · 队友1: Task…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+40 字符</text>
 <line x1="684" y1="211" x2="1134" y2="211" stroke="#e2e8f0"/>
 <text x="684" y="231" font-size="11" fill="#64748b">认领尝试</text>
 <text x="1134" y="231" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>

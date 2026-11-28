@@ -58,26 +58,70 @@ def rows_s01(micro):
     return rows
 
 
+def _mrow(m):
+    """一条真实消息 → 面板一行：类型 + 内容。"""
+    k = m["kind"]
+    if k == "tool_use":
+        return ("tool_use", f'{m.get("name","")} {m["text"]}')
+    if k == "tool_result":
+        return ("tool_result", m["text"])
+    return ("text", m["text"])
+
+
 def frames_s01(unit, micro):
-    seen = [len(s) for s in micro["seen"]]
-    total = len(micro["final"])
-    rows = rows_s01(micro)
-    fr = [{"active": ["u", "m"], "title": "用户提问",
-           "note": "循环的起点：messages 里只有这一条",
-           "count": seen[0], "rows": []}]
-    labels = ["第 1 轮", "第 2 轮", "第 3 轮", "第 4 轮"]
-    for i in range(len(rows)):
-        last = i == len(rows) - 1
-        fr.append({
-            "active": ["l", "d", "e"] if last else ["t", "r"],
-            "title": f"{labels[i]} · " + ("模型作答，循环结束" if last else "工具结果写回"),
-            "note": ("没有 tool_use → 退出循环" if last
-                     else "结果作为 user 消息追加，回到循环顶部"),
-            "count": total if last else seen[i + 1],
-            "rows": rows[:i + 1],
-        })
+    """一动一页：左边每到一个节点就是一页，右边 messages 只在真正追加时多一条。"""
+    msgs = micro["final"]
+    # 按上游循环的真实顺序，把节点访问与消息追加对齐
+    plan = [(["u", "m"], 1, "用户提问", "messages 里只有这一条")]
+    i = 1
+    rnd = 0
+    while i < len(msgs):
+        m = msgs[i]
+        rnd += 1
+        if m["kind"] == "tool_use":
+            plan.append((["l"], i + 1, f"第 {rnd} 轮 · LLM 生成", "模型提出一次工具调用"))
+            plan.append((["d"], i + 1, "判断：有 tool_use？", "有 → 继续循环"))
+            plan.append((["t"], i + 1, "执行 bash", m["text"][:60]))
+            plan.append((["r"], i + 2, "结果写回 messages", "作为 user 消息追加，回到循环顶部"))
+            i += 2
+        else:
+            plan.append((["l"], i + 1, f"第 {rnd} 轮 · LLM 生成", "这次没有工具调用"))
+            plan.append((["d"], i + 1, "判断：有 tool_use？", "没有 → 退出循环"))
+            plan.append((["e"], i + 1, "结束", "循环停止，给出回复"))
+            i += 1
+    fr = []
+    for active, upto, title, note in plan:
+        fr.append({"active": active, "title": title, "note": note,
+                   "count": upto, "rows": [_mrow(m) for m in msgs[:upto]]})
     return fr
 
+
+
+def frames_msgs(unit, micro):
+    """一动一页的通用版：节点取自该单元配置，消息只在追加那页多一条。"""
+    msgs = micro["final"]
+    turn, tool = unit["fig_turn"], unit["fig_tool"]
+    fmap = unit.get("fig_map", {})
+    llm, dec = turn[0], turn[-1]
+    res = tool[-1]
+    first = ["u", "m"] if "u" in {n[0] for n in unit["layout"]["nodes"]} else [llm]
+    plan = [(first, 1, "用户提问", "messages 里只有这一条")]
+    i, rnd = 1, 0
+    while i < len(msgs):
+        m = msgs[i]; rnd += 1
+        if m["kind"] == "tool_use":
+            node = fmap.get(m.get("name"), tool[0])
+            plan.append(([llm], i + 1, f"第 {rnd} 轮 · 模型生成", "提出一次工具调用"))
+            plan.append(([dec], i + 1, "判断 / 分发", "有 tool_use → 继续"))
+            plan.append(([node], i + 1, f'执行 {m.get("name","")}', m["text"][:56]))
+            plan.append(([res], i + 2, "结果写回 messages", "作为 user 消息追加"))
+            i += 2
+        else:
+            plan.append(([llm], i + 1, f"第 {rnd} 轮 · 模型生成", "这次没有工具调用"))
+            plan.append(([dec], i + 1, "判断：无 tool_use", "退出循环"))
+            i += 1
+    return [{"active": a, "title": ti, "note": no, "count": u,
+             "rows": [_mrow(m) for m in msgs[:u]]} for a, u, ti, no in plan]
 
 
 def frames_s02(unit, micro):
@@ -156,7 +200,7 @@ def build(tag, unit, frames, panel_title, row_label="工具 {}", count_label="me
         pos[nid] = (nid, label, 22 + x * k, 92 + (y - 60) * k, w * k, h * k)
     diag_h = 92 + (maxy - 60) * k
     rows_max = max(len(f["rows"]) for f in frames)
-    panel_h = 96 + rows_max * 46 + 46
+    panel_h = 96 + rows_max * 34 + 60
     H = int(max(diag_h + 132, panel_h + 132))
     n = len(frames)
     dur = n * STEP
@@ -210,17 +254,18 @@ def build(tag, unit, frames, panel_title, row_label="工具 {}", count_label="me
         yy = 150
         for j, (kind, text) in enumerate(f["rows"]):
             newest = j == len(f["rows"]) - 1
-            body, rest = clip(text, PW - 76)
+            body, rest = clip(text, PW - 92)
             bar = WARM if newest else LINE
             fill = WARM_SOFT if newest else PAPER
-            s.append(f'<rect x="{PX+18}" y="{yy-15}" width="{PW-36}" height="38" rx="7" fill="{fill}"/>')
-            s.append(f'<rect x="{PX+18}" y="{yy-15}" width="3" height="38" rx="1.5" fill="{bar}"/>')
-            tag_txt = "回复" if kind == "reply" else row_label.format(j+1)
-            s.append(f'<text x="{PX+30}" y="{yy-2}" font-size="10" fill="{WARM if newest else FAINT}">{esc(tag_txt)}</text>')
-            s.append(f'<text x="{PX+30}" y="{yy+14}" font-size="12" font-family="{MONO}" fill="{INK if newest else MUTED}">{esc(body)}</text>')
+            s.append(f'<rect x="{PX+18}" y="{yy-13}" width="{PW-36}" height="28" rx="6" fill="{fill}"/>')
+            s.append(f'<rect x="{PX+18}" y="{yy-13}" width="3" height="28" rx="1.5" fill="{bar}"/>')
+            tag_txt = (f"message {j+1:02d} · {kind}" if kind in ("tool_use","tool_result","text")
+                       else f"{row_label} {j+1:02d}")
+            s.append(f'<text x="{PX+30}" y="{yy-1}" font-size="9.5" fill="{WARM if newest else FAINT}">{esc(tag_txt)}</text>')
+            s.append(f'<text x="{PX+30}" y="{yy+11}" font-size="11" font-family="{MONO}" fill="{INK if newest else MUTED}">{esc(body)}</text>')
             if rest:
                 s.append(f'<text x="{PX+PW-24}" y="{yy-2}" text-anchor="end" font-size="9.5" fill="{FAINT}">+{rest} 字符</text>')
-            yy += 46
+            yy += 34
         # 真实 messages 计数
         cy = H - 96 - 26
         prev = frames[i - 1]["count"] if i else None
@@ -262,23 +307,23 @@ def main(tags):
             continue
         tag = u["tag"]
         CFG = {
-            "s01": (frames_s01, "每轮输出", "工具 {}", "messages 实际条数"),
-            "s02": (frames_s02, "每轮选中的工具", "第 {} 轮", "messages 实际条数"),
+            "s01": (frames_msgs, "每轮输出", "工具 {}", "messages 实际条数"),
+            "s02": (frames_msgs, "messages 逐条增长", "第", "messages 实际条数"),
             "s03": (frames_s03, "闸门判定", "命令 {}", "已判定命令数"),
-            "s04": (frames_steps, "Hook 触发顺序", "第 {} 个", "已触发 hook"),
-            "s06": (frames_s02, "父上下文每轮动作", "第 {} 轮", "messages 实际条数"),
-            "s15": (frames_s02, "每轮选中的工具", "第 {} 轮", "messages 实际条数"),
-            "s05": (frames_steps, "计划清单", "第 {} 次", "已更新计划次数"),
-            "s07": (frames_steps, "技能加载", "第 {} 步", "已加载技能数"),
-            "s08": (frames_steps, "上下文条目", "第 {} 步", "压缩步骤"),
-            "s09": (frames_steps, "记忆文件", "第 {} 步", "记忆条数"),
-            "s10": (frames_steps, "任务状态", "第 {} 步", "已处理任务"),
-            "s11": (frames_steps, "后台任务", "第 {} 步", "后台任务数"),
-            "s12": (frames_steps, "定时 job", "第 {} 步", "已交付 prompt"),
-            "s13": (frames_steps, "认领结果", "第 {} 步", "认领尝试"),
-            "s14": (frames_steps, "工具池", "第 {} 步", "并入工具数"),
-            "s16": (frames_steps, "journal 与续跑", "第 {} 步", "运行次数"),
-            "s17": (frames_steps, "判断器判定", "第 {} 次", "判定次数"),
+            "s04": (frames_steps, "Hook 触发顺序", "hook", "已触发 hook"),
+            "s06": (frames_msgs, "父上下文 messages", "第", "messages 实际条数"),
+            "s15": (frames_msgs, "messages 逐条增长", "第", "messages 实际条数"),
+            "s05": (frames_steps, "计划清单", "更新", "已更新计划次数"),
+            "s07": (frames_steps, "技能加载", "步", "已加载技能数"),
+            "s08": (frames_steps, "上下文条目", "步", "压缩步骤"),
+            "s09": (frames_steps, "记忆文件", "步", "记忆条数"),
+            "s10": (frames_steps, "任务状态", "步", "已处理任务"),
+            "s11": (frames_steps, "后台任务", "步", "后台任务数"),
+            "s12": (frames_steps, "定时 job", "步", "已交付 prompt"),
+            "s13": (frames_steps, "认领结果", "认领", "认领尝试"),
+            "s14": (frames_steps, "工具池", "步", "并入工具数"),
+            "s16": (frames_steps, "journal 与续跑", "步", "运行次数"),
+            "s17": (frames_steps, "判断器判定", "判定", "判定次数"),
         }
         if tag not in CFG:
             continue

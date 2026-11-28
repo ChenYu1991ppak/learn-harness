@@ -34,23 +34,23 @@
 <text x="430.0" y="226.2" text-anchor="middle" font-size="12" fill="#334155">resume 用缓存</text>
 <rect x="361.3" y="202.0" width="137.5" height="40.3" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="148" font-size="10" fill="#d97706">第 1 步</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">执行 11 个 agent() · journal 已落盘</text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">执行 11 个 agent() · journal 已落盘</text>
 <line x1="684" y1="236" x2="1134" y2="236" stroke="#e2e8f0"/>
 <text x="684" y="256" font-size="11" fill="#64748b">运行次数</text>
 <text x="1134" y="256" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 步</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">执行 11 个 agent() · journal 已落盘</text>
-<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="194" font-size="10" fill="#d97706">第 2 步</text>
-<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">执行 0 个 agent() · 其余命中缓存</text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">执行 11 个 agent() · journal 已落盘</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">执行 0 个 agent() · 其余命中缓存</text>
 <line x1="684" y1="236" x2="1134" y2="236" stroke="#e2e8f0"/>
 <text x="684" y="256" font-size="11" fill="#64748b">运行次数</text>
 <text x="1134" y="256" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>

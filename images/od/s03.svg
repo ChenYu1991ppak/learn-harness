@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 412" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
 <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="412" fill="#f8fafc"/>
+<rect width="1180" height="390" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s03 · 权限：执行前的三道闸门</text>
 <text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 3 步</text>
 <line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="666" y="88" width="486" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">闸门判定</text>
 <line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
 <path d="M126.7 142.7 L158.9 142.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
@@ -37,67 +37,69 @@
 <rect x="295.8" y="212.8" width="96.6" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
 <text x="344.2" y="235.3" text-anchor="middle" font-size="12" fill="#334155">拒绝</text>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="148" font-size="10" fill="#d97706">命令 1</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="149" font-size="9.5" fill="#d97706">命令 {} 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
+<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
+<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="148" font-size="10" fill="#94a3b8">命令 1</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="194" font-size="10" fill="#d97706">命令 2</text>
-<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">rm test.txt → Potentially destructive command · 回答 deny</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">命令 {} 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="183" font-size="9.5" fill="#d97706">命令 {} 02</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">rm test.txt → Potentially destructive command · 回答…</text>
+<text x="1128" y="182" text-anchor="end" font-size="9.5" fill="#94a3b8">+5 字符</text>
+<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
+<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="148" font-size="10" fill="#94a3b8">命令 1</text>
-<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<rect x="684" y="181" width="450" height="38" rx="7" fill="#f8fafc"/>
-<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="194" font-size="10" fill="#94a3b8">命令 2</text>
-<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">rm test.txt → Potentially destructive command · 回答 deny</text>
-<rect x="684" y="227" width="450" height="38" rx="7" fill="#fffbeb"/>
-<rect x="684" y="227" width="3" height="38" rx="1.5" fill="#d97706"/>
-<text x="696" y="240" font-size="10" fill="#d97706">命令 3</text>
-<text x="696" y="256" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ls → 无命中</text>
-<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
-<text x="684" y="294" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="149" font-size="9.5" fill="#94a3b8">命令 {} 01</text>
+<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
+<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
+<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="183" font-size="9.5" fill="#94a3b8">命令 {} 02</text>
+<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">rm test.txt → Potentially destructive command · 回答…</text>
+<text x="1128" y="182" text-anchor="end" font-size="9.5" fill="#94a3b8">+5 字符</text>
+<rect x="684" y="205" width="450" height="28" rx="6" fill="#fffbeb"/>
+<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="696" y="217" font-size="9.5" fill="#d97706">命令 {} 03</text>
+<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ls → 无命中</text>
+<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
+<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<line x1="28" y1="330" x2="1152" y2="330" stroke="#e2e8f0"/>
+<line x1="28" y1="308" x2="1152" y2="308" stroke="#e2e8f0"/>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 闸门1 拒绝表命中</text>
-<text x="42" y="373" font-size="12" fill="#64748b">sudo rm -rf /</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
+<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 闸门1 拒绝表命中</text>
+<text x="42" y="351" font-size="12" fill="#64748b">sudo rm -rf /</text>
+<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门2 规则命中 → 闸门3 审批</text>
-<text x="42" y="373" font-size="12" fill="#64748b">rm test.txt</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
+<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门2 规则命中 → 闸门3 审批</text>
+<text x="42" y="351" font-size="12" fill="#64748b">rm test.txt</text>
+<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
 </g>
 <g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 三道全过 → 执行</text>
-<text x="42" y="373" font-size="12" fill="#64748b">ls</text>
-<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
+<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 三道全过 → 执行</text>
+<text x="42" y="351" font-size="12" fill="#64748b">ls</text>
+<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
 </g>
-<rect x="28" y="396" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="396" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="402.7" y="396" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="777.3" y="396" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
+<rect x="28" y="374" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
+<rect x="402.7" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
+<rect x="777.3" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
