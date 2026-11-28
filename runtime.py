@@ -89,6 +89,14 @@ def record(mod):
     trace, turn = [], {"n": 0}
     client = getattr(mod, "client", None)
     orig_create = client.messages.create if client else None
+    # 不同章节把 handler 放在不同的全局里：
+    #   s02-s14 TOOL_HANDLERS；s06 子 agent 用 SUB_HANDLERS（import 时的副本）；
+    #   s15 每次调用现组 dict(BUILTIN_HANDLERS)。只包 TOOL_HANDLERS 会漏掉后两者。
+    handler_dicts = []
+    for attr in ("TOOL_HANDLERS", "BASE_HANDLERS", "SUB_HANDLERS", "BUILTIN_HANDLERS"):
+        d = getattr(mod, attr, None)
+        if isinstance(d, dict) and d:
+            handler_dicts.append((d, dict(d)))
     handlers = getattr(mod, "TOOL_HANDLERS", None)
     orig_handlers = dict(handlers) if handlers else {}
 
@@ -104,18 +112,22 @@ def record(mod):
             return r
         client.messages.create = create
 
-    if handlers:
-        for k, fn in orig_handlers.items():
+    seen = set()
+    for d, orig in handler_dicts:
+        for k, fn in orig.items():
+            if id(fn) in seen:
+                continue
+            seen.add(id(fn))
             def wrap(*a, _k=k, _fn=fn, **kw):
                 out = _fn(*a, **kw)
                 trace.append({"kind": "tool", "name": _k,
-                              "args": str(kw), "out": str(out)})
+                              "args": str(kw) if kw else str(a), "out": str(out)})
                 return out
-            handlers[k] = wrap
+            d[k] = wrap
 
     # s01 没有分发表，agent_loop 直接调 run_bash —— 也要录
     orig_bash = getattr(mod, "run_bash", None)
-    bash_direct = orig_bash if (orig_bash and not (handlers and "bash" in handlers)) else None
+    bash_direct = orig_bash if (orig_bash and not handler_dicts) else None
     if bash_direct:
         def bash_wrap(*a, **kw):
             out = bash_direct(*a, **kw)
@@ -128,9 +140,9 @@ def record(mod):
     finally:
         if client:
             client.messages.create = orig_create
-        if handlers:
-            handlers.clear()
-            handlers.update(orig_handlers)
+        for d, orig in handler_dicts:
+            d.clear()
+            d.update(orig)
         if bash_direct:
             mod.run_bash = orig_bash
 

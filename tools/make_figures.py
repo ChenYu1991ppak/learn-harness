@@ -31,8 +31,11 @@ def steps_for(unit):
         if e["kind"] == "turn":
             label = ", ".join(e["tools"]) if e["tools"] else "纯文本（无 tool_use）"
             steps.append((turn, f"第 {e['n']} 轮：模型返回 {label}"))
-        else:
+        elif e["kind"] == "tool":
             steps.append((tool, f"执行 {e['name']} → {str(e['out'])[:48]}"))
+        else:  # step：确定性演示，没有模型参与，不能谎称"模型返回"
+            note = e.get("text") or f"{e.get('name','')} {str(e.get('out',''))[:40]}"
+            steps.append((tool, f"步骤 {e.get('n', len(steps)+1)}：{note[:56]}"))
     return steps or [([], "（无轨迹）")]
 
 

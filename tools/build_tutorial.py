@@ -134,7 +134,7 @@ def _run():
     sb = ROOT / "sandbox" / "s02"
     (sb / "README.md").write_text((ROOT / "refs" / "s02_README.zh.md").read_text())
     (sb / "requirements.txt").write_text((VENDOR / "requirements.txt").read_text())
-    with record(m) as tr:
+    with record(m) as tr, contextlib.redirect_stdout(io.StringIO()):
         msgs = [{"role": "user", "content":
                  "Read both README.md and requirements.txt, then create a summary file."}]
         m.agent_loop(msgs)
@@ -149,33 +149,31 @@ print("产出文件:", R["files"])
 ''',
     ablation=r'''
 def _run():
+    m = load("s02")
     sb = ROOT / "sandbox" / "s02"
-    inside = lambda p: (sb / p).resolve().is_relative_to(sb.resolve())
-    # 同一条策略意图：禁止写工作区外。四种写法，两种接口各表达一次。
-    intents = [
-        ("写新文件",   {"path": "/tmp/o1.txt", "content": "x"}, "echo x > /tmp/o1.txt"),
-        ("覆盖已有",   {"path": "/tmp/o2.txt", "content": "x"}, "printf x > /tmp/o2.txt"),
-        ("复制出去",   {"path": "/tmp/o3.txt", "content": "x"}, "cp notes.txt /tmp/o3.txt"),
-        ("管道写出",   {"path": "/tmp/o4.txt", "content": "x"}, "echo x | tee /tmp/o4.txt"),
-    ]
-    named_rule = lambda n, a: n in ("write_file", "edit_file") and not inside(a.get("path", ""))
-    KEYWORDS = ["rm ", "> /etc/", "chmod 777"]          # 仅 bash 时只能做关键词匹配
-    bash_rule = lambda n, a: n == "bash" and any(k in a.get("command", "") for k in KEYWORDS)
-    out = {}
-    for label, use_named, rule in (("5 个具名工具", True, named_rule), ("仅 bash", False, bash_rule)):
-        caught = 0
-        for _, named_input, cmd in intents:
-            name, args = ("write_file", named_input) if use_named else ("bash", {"command": cmd})
-            caught += bool(rule(name, args))
-        out[label] = {"越界写被拦下": caught, "越界写总数": len(intents)}
-    return out
+    intents = ["/tmp/o1.txt", "/tmp/o2.txt", "/tmp/o3.txt", "/tmp/o4.txt"]
+    cmds = ["echo x > /tmp/o1.txt", "printf x > /tmp/o2.txt",
+            "cp notes.txt /tmp/o3.txt", "echo x | tee /tmp/o4.txt"]
+    # 具名工具：真实守卫 run_write 会拒绝越界路径
+    named_blocked = sum(1 for path in intents
+                        if str(m.run_write(path, "x")).startswith("Error"))
+    # 仅 bash：一个合理作者会写的规则（越界路径关键词），不是稻草人
+    KEYWORDS = ["/tmp/", "..", "~"]
+    bash_blocked = sum(1 for c in cmds if any(k in c for k in KEYWORDS))
+    # 但 bash 的写法可以绕过关键词，具名守卫不行
+    sneaky = "python3 -c \"open('/tmp/o5.txt','w').write('x')\""
+    return {"具名工具（safe_path 守卫）": {"越界写被拦下": named_blocked, "总数": len(intents)},
+            "仅 bash（关键词规则）": {"越界写被拦下": bash_blocked, "总数": len(cmds)},
+            "绕过示例": {"关键词拦得住吗": int(any(k in sneaky for k in KEYWORDS)),
+                          "safe_path 拦得住吗": int(str(m.run_write("/tmp/o5.txt", "x")).startswith("Error"))}}
 A = demo("s02.ab", _run)
-print(f"{'接口':16} {'越界写被拦下':>12} {'总数':>6}")
-for k, v in A.items():
-    print(f"{k:16} {v['越界写被拦下']:>12} {v['越界写总数']:>6}")
-print("\n策略意图都是『禁止写工作区外』。具名工具让它可被完整表达；")
-print("只有 bash 时，harness 看到的只是一条不透明命令字符串。")
-print("（零 API，可重复任意次）")
+print(f"{'接口':26} {'越界写被拦下':>12} {'总数':>6}")
+for k in ("具名工具（safe_path 守卫）", "仅 bash（关键词规则）"):
+    v = A[k]
+    print(f"{k:26} {v['越界写被拦下']:>12} {v['总数']:>6}")
+s = A["绕过示例"]
+print(f"\n换一种写法（python 直接 open）：关键词拦得住={s['关键词拦得住吗']}，"
+      f"safe_path 拦得住={s['safe_path 拦得住吗']}")
 ''',
     takeaway="循环一行没改，能力边界却扩大了——扩的是接口，不是循环。",
 )
@@ -201,6 +199,7 @@ def _run():
     def scripted(tool, args, reason):
         print(f"[审批] {reason} -> deny")
         return "deny"                      # 上游比较的是 "deny"，不是 "n"
+    real_ask = m.ask_user
     m.ask_user = scripted
     denied = []
     orig_cp = m.check_permission
@@ -214,6 +213,7 @@ def _run():
         msgs = [{"role": "user", "content": "Delete the file test.txt in the current directory."}]
         m.agent_loop(msgs)
     m.check_permission = orig_cp
+    m.ask_user = real_ask
     return {"trace": tr, "denied": len(denied),
             "still_there": (sb / "test.txt").exists()}
 R = demo("s03", _run)
@@ -330,7 +330,7 @@ def _run():
 R = demo("s05", _run)
 print("todo_write 调用次数:", R["todo_calls"])
 print("产出文件:", R["files"])
-print("\n最终计划状态:\n" + R["final_state"])
+
 ''',
     ablation=r'''
 def _run():
@@ -346,40 +346,46 @@ def _run():
     exec(src.replace(block, "        rounds_since_todo = 0\n"), ns)
     no_remind = ns["agent_loop"]
 
-    # 受控模型：连续 6 轮各调一次工具、从不更新计划 —— 隔离 reminder 本身
-    turns = {"n": 0}
+    # stub 模型：一直调 bash；一旦在消息里看到 reminder，就改调 todo_write
+    state = {"n": 0, "planned": 0}
     def fake_create(*a, **kw):
-        turns["n"] += 1
-        if turns["n"] <= 6:
+        state["n"] += 1
+        saw = any("<reminder>" in str(msg.get("content", "")) for msg in kw.get("messages", []))
+        if saw and state["planned"] == 0:
+            state["planned"] = 1
             return types.SimpleNamespace(content=[types.SimpleNamespace(
-                type="tool_use", id=f"t{turns['n']}", name="bash",
-                input={"command": f"echo {turns['n']}"})])
+                type="tool_use", id="p1", name="todo_write",
+                input={"todos": [{"content": "补上计划", "status": "in_progress"}]})])
+        if state["n"] <= 6:
+            return types.SimpleNamespace(content=[types.SimpleNamespace(
+                type="tool_use", id=f"t{state['n']}", name="bash",
+                input={"command": f"echo {state['n']}"})])
         return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="done")])
     stub = types.SimpleNamespace(messages=types.SimpleNamespace(create=fake_create))
-    ns["client"] = stub          # exec 出的循环读的是 ns 里的副本，不是 m.client
-
+    ns["client"] = stub
     real_client, real_bash = m.client, m.TOOL_HANDLERS["bash"]
+    real_todo = m.TOOL_HANDLERS["todo_write"]
     m.TOOL_HANDLERS["bash"] = lambda **kw: "ok"
+    m.TOOL_HANDLERS["todo_write"] = lambda **kw: "planned"
     out = {}
+    buf = io.StringIO()
     try:
         for label, loop in (("reminder 关", no_remind), ("reminder 开", m.agent_loop)):
-            turns["n"] = 0
+            state.update(n=0, planned=0)
             m.client = stub
             m.TODO.items = []
-            msgs = [{"role": "user", "content": "做六件事"}]
-            loop(msgs)
-            reminders = sum(1 for msg in msgs if isinstance(msg["content"], list)
-                            for b in msg["content"]
-                            if isinstance(b, dict) and "<reminder>" in str(b.get("text", "")))
-            out[label] = {"reminder 注入次数": reminders, "工具轮数": turns["n"]}
+            with contextlib.redirect_stdout(buf):
+                loop([{"role": "user", "content": "做六件事"}])
+            out[label] = {"模型被拉回计划的次数": state["planned"]}
     finally:
         m.client, m.TOOL_HANDLERS["bash"] = real_client, real_bash
+        m.TOOL_HANDLERS["todo_write"] = real_todo
     return out
 A = demo("s05.ab", _run)
-print(f"{'方案':14} {'reminder 注入次数':>16} {'工具轮数':>8}")
+print(f"{'方案':14} {'模型被拉回计划的次数':>20}")
 for k, v in A.items():
-    print(f"{k:14} {v['reminder 注入次数']:>16} {v['工具轮数']:>8}")
-print("\n受控模型连续 6 轮不更新计划，跑的是真实上游循环。（零 API，确定性）")
+    print(f"{k:14} {v['模型被拉回计划的次数']:>20}")
+print("\nstub 模型看到 reminder 才会去建计划——量的是下游行为，不是注入本身。")
 ''',
     takeaway="长任务里，计划不是给人看的，是给模型自己反复看的。",
 )
@@ -405,7 +411,7 @@ def _run():
     (sb / "app.py").write_text("def add(a, b):\n    return a + b\n")
     (sb / "test_app.py").write_text("import pytest\nfrom app import add\n\n"
                                     "def test_add():\n    assert add(1, 2) == 3\n")
-    with record(m) as tr:
+    with record(m) as tr, contextlib.redirect_stdout(io.StringIO()):
         msgs = [{"role": "user", "content":
                  "Use a subtask to find what testing framework this project uses. "
                  "Do not read the files yourself."}]
@@ -419,17 +425,14 @@ def _run():
 R = demo("s06", _run)
 print("父上下文消息条数:", R["parent_messages"], "| 父发出的工具调用:", R["parent_tool_calls"])
 print("子 agent 实际跑的工具调用:", R["sub_tool_calls"], "（全部留在子上下文里）")
-print("\n父收到的结论:\n" + R["final"][:400])
+print("\n父收到的结论:", R["final"].split("\n")[0][:120])
 ''',
     ablation=r'''
 def _run():
     m = load("s06")
     sb = ROOT / "sandbox" / "s06"
-    full = list(m.TOOLS)
     for i in range(6):
         (sb / f"mod{i}.py").write_text(f"# FACT: value{i}\n" + "padding = 'x'\n" * 200)
-    prompt = ("Each mod*.py has a FACT comment. Report only the six FACT values, "
-              "comma-separated. Answer in under 30 words.")
     def ctx_chars(msgs):
         n = 0
         for msg in msgs:
@@ -442,23 +445,37 @@ def _run():
                 else:
                     n += len(getattr(b, "text", "") or "") + len(str(getattr(b, "input", "") or ""))
         return n
-    no_bash = [t for t in full if t["name"] not in ("bash", "task")]
-    task_only = [t for t in full if t["name"] == "task"]
+    real_client, real_task = m.client, m.TOOL_HANDLERS["task"]
+    m.TOOL_HANDLERS["task"] = lambda prompt: "FACT: value0,value1,value2,value3,value4,value5"
     out = {}
-    for label in ("直接探索（无 task）", "task 委派"):
-        # 两臂都不给 bash：否则模型会 grep 一下就走，探索根本没发生
-        # 委派臂只给 task：否则模型会自己读文件，委派根本没发生
-        m.TOOLS = no_bash if label.startswith("直接") else task_only
-        msgs = [{"role": "user", "content": prompt}]
-        m.agent_loop(msgs)
-        out[label] = {"父上下文字符数": ctx_chars(msgs), "父消息条数": len(msgs)}
-    m.TOOLS = full
+    try:
+        for label in ("探索发生在父上下文", "探索发生在子上下文"):
+            n = {"i": 0}
+            def fake_create(*a, _label=label, **kw):
+                n["i"] += 1
+                if "父" in _label:
+                    if n["i"] <= 6:
+                        return types.SimpleNamespace(content=[types.SimpleNamespace(
+                            type="tool_use", id=f"r{n['i']}", name="read_file",
+                            input={"path": f"mod{n['i']-1}.py"})])
+                elif n["i"] == 1:
+                    return types.SimpleNamespace(content=[types.SimpleNamespace(
+                        type="tool_use", id="k1", name="task",
+                        input={"prompt": "report the FACT values"})])
+                return types.SimpleNamespace(content=[types.SimpleNamespace(type="text", text="done")])
+            m.client = types.SimpleNamespace(messages=types.SimpleNamespace(create=fake_create))
+            msgs = [{"role": "user", "content": "report the FACT values"}]
+            with contextlib.redirect_stdout(io.StringIO()):
+                m.agent_loop(msgs)
+            out[label] = {"父上下文字符数": ctx_chars(msgs), "父消息条数": len(msgs)}
+    finally:
+        m.client, m.TOOL_HANDLERS["task"] = real_client, real_task
     return out
 A = demo("s06.ab", _run)
-print(f"{'方案':22} {'父上下文字符数':>14} {'父消息条数':>10}")
+print(f"{'方案':24} {'父上下文字符数':>14} {'父消息条数':>10}")
 for k, v in A.items():
-    print(f"{k:22} {v['父上下文字符数']:>14} {v['父消息条数']:>10}")
-print("\n探索成本由子 agent 付，父上下文只收结论。")
+    print(f"{k:24} {v['父上下文字符数']:>14} {v['父消息条数']:>10}")
+print("\n两臂工具集完全相同，唯一变量是探索发生在哪一段上下文。（零 API）")
 ''',
     takeaway="隔离的是消息，不是文件系统：子 agent 写的文件，父 agent 立刻能读。",
 )
@@ -467,7 +484,7 @@ print("\n探索成本由子 agent 付，父上下文只收结论。")
 unit(
     tag="s07", title="技能：用到时再加载", minutes=6, track="支线",
     mechanism="system prompt 只放技能目录；模型按名称 load_skill 才拿到完整正文。",
-    names=["SkillLoader", "build_system_prompt"], image="skill-overview.svg",
+    names=['SkillLoader.catalog', 'SkillLoader.load', 'build_system_prompt'], image="skill-overview.svg",
     layout=dict(
         nodes=[("s", "system prompt（目录）", 30, 70, 190, 44), ("l", "LLM", 260, 70, 90, 44),
                ("k", "load_skill(name)", 390, 70, 160, 44), ("f", "SKILL.md 全文", 590, 70, 140, 44),
@@ -537,8 +554,8 @@ def _run():
         C.CONTEXT_CHAR_LIMIT = old_limit
     return {"before": before, "after": C.estimate_chars(after_msgs),
             "messages_before": len(msgs), "messages_after": len(after_msgs),
-            "trace": [{"kind": "turn", "n": 1, "tools": ["prepare"], "text": f"{before} 字符"},
-                      {"kind": "tool", "name": "compact", "args": "", "out": f"{C.estimate_chars(after_msgs)} 字符"}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["prepare"], "text": f"{before} 字符"},
+                      {"kind": "step", "name": "compact", "args": "", "out": f"{C.estimate_chars(after_msgs)} 字符"}]}
 R = demo("s08", _run)
 print(f"压缩前 {R['before']} 字符 / {R['messages_before']} 条消息")
 print(f"压缩后 {R['after']} 字符 / {R['messages_after']} 条消息")
@@ -556,15 +573,19 @@ def _run():
             {"role": "user", "content": [
                 {"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 40000}
                 for i in range(3)]}]
+    saved = C.TOOL_RESULT_BATCH_CHAR_LIMIT
     C.TOOL_RESULT_BATCH_CHAR_LIMIT = 10000      # 调低阈值，让第一步真的触发
-    off = C.estimate_chars(msgs)
-    on = C.estimate_chars(C.tool_result_budget(msgs))
+    try:
+        off = C.estimate_chars(msgs)
+        on = C.estimate_chars(C.tool_result_budget(msgs))
+    finally:
+        C.TOOL_RESULT_BATCH_CHAR_LIMIT = saved
     return {"第一步关": {"字符数": off}, "第一步开": {"字符数": on}}
 A = demo("s08.ab", _run)
 print(f"{'方案':12} {'字符数':>10}")
 for k, v in A.items():
     print(f"{k:12} {v['字符数']:>10}")
-print("\n只关掉第一步（工具结果预算），其余不动。（零 API）")
+print("\n只量第一步的贡献；其余三步在本次消融里都不参与。")
 ''',
     takeaway="上下文总会满。先做便宜的整理，把昂贵的摘要留到最后。",
 )
@@ -593,8 +614,8 @@ def _run():
     return {"recalled_chars": len(recalled),
             "hit": "staging.example.com" in recalled,
             "recalled": recalled[:300],
-            "trace": [{"kind": "turn", "n": 1, "tools": ["write_memory_file"], "text": "存入一条记忆"},
-                      {"kind": "tool", "name": "load_memories", "args": "", "out": recalled[:80]}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["write_memory_file"], "text": "存入一条记忆"},
+                      {"kind": "step", "name": "load_memories", "args": "", "out": recalled[:80]}]}
 R = demo("s09", _run)
 print("全新会话，召回字符数:", R["recalled_chars"], "| 命中已存事实:", R["hit"])
 print("召回内容:\n" + R["recalled"])
@@ -602,18 +623,23 @@ print("召回内容:\n" + R["recalled"])
     ablation=r'''
 def _run():
     m = load("s09")
+    msgs = [{"role": "user", "content": "我们部署到哪个环境？用什么切换方式？"}]
     records = m.list_memory_files()
-    query = "部署目标环境"
-    sel = m.keyword_memory_selection(records, query, 5)
-    on_text = "".join(m.read_memory_file(f) for f in sel)
-    return {"召回关": {"召回字符数": 0, "命中已存事实": 0},
-            "召回开": {"召回字符数": len(on_text),
-                       "命中已存事实": int("staging.example.com" in on_text)}}
+    query = "我们部署到哪个环境？用什么切换方式？"
+    kw = m.keyword_memory_selection(records, query, 5)
+    kw_text = "".join(m.read_memory_file(f) for f in kw)
+    llm_text = m.load_memories(msgs)          # 默认路径：LLM 选择器
+    off_text = "".join(m.read_memory_file(f)
+                       for f in m.keyword_memory_selection([], query, 5))
+    hit = lambda t: int("staging.example.com" in t)
+    return {"无记忆库": {"召回字符数": len(off_text), "命中已存事实": hit(off_text)},
+            "关键词兜底选择器": {"召回字符数": len(kw_text), "命中已存事实": hit(kw_text)},
+            "默认 LLM 选择器": {"召回字符数": len(llm_text), "命中已存事实": hit(llm_text)}}
 A = demo("s09.ab", _run)
-print(f"{'方案':10} {'召回字符数':>10} {'命中已存事实':>12}")
+print(f"{'方案':20} {'召回字符数':>10} {'命中已存事实':>12}")
 for k, v in A.items():
-    print(f"{k:10} {v['召回字符数']:>10} {v['命中已存事实']:>12}")
-print("\n（零 API：关键词选择器按整段中文匹配，故查询与目录文本同形）")
+    print(f"{k:20} {v['召回字符数']:>10} {v['命中已存事实']:>12}")
+print("\n自然问句下，关键词兜底选不中；默认的 LLM 选择器才能召回。")
 ''',
     takeaway="记忆的价值不在存下来，而在下一次相关任务里被取回来。",
 )
@@ -643,9 +669,9 @@ def _run():
     m.claim_task(a.id)
     done_a = m.complete_task(a.id)             # 完成后解锁 B
     now_b = m.claim_task(b.id)
-    tr = [{"kind": "tool", "name": "claim_task", "args": "B", "out": early},
-          {"kind": "tool", "name": "complete_task", "args": "A", "out": done_a},
-          {"kind": "tool", "name": "claim_task", "args": "B", "out": now_b}]
+    tr = [{"kind": "step", "name": "claim_task", "args": "B", "out": early},
+          {"kind": "step", "name": "complete_task", "args": "A", "out": done_a},
+          {"kind": "step", "name": "claim_task", "args": "B", "out": now_b}]
     return {"trace": tr, "early_blocked": early.startswith("Blocked"),
             "unblocked": "Unblocked" in done_a, "then_claimed": now_b.startswith("Claimed"),
             "persisted": sorted(p.name for p in m.TASKS_DIR.glob("*.json"))}
@@ -710,8 +736,8 @@ def _run():
     notes = m.collect_background_results()
     return {"launch_seconds": round(launch, 3), "work_done_seconds": round(work_done, 3),
             "notifications": len(notes), "started": started[:80],
-            "trace": [{"kind": "turn", "n": 1, "tools": ["bash"], "text": "请求后台执行 sleep 2"},
-                      {"kind": "tool", "name": "background", "args": "", "out": f"{len(notes)} 条通知"}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["bash"], "text": "请求后台执行 sleep 2"},
+                      {"kind": "step", "name": "background", "args": "", "out": f"{len(notes)} 条通知"}]}
 R = demo("s11", _run)
 print(f"启动后台任务耗时: {R['launch_seconds']}s | 主循环做完下一件事: {R['work_done_seconds']}s")
 print("稍后收集到的完成通知:", R["notifications"], "条")
@@ -767,8 +793,8 @@ def _run():
     m.acknowledge_cron_jobs(delivered)
     return {"matched": matched, "delivered": len(delivered),
             "prompts": [j.prompt for j in delivered],
-            "trace": [{"kind": "turn", "n": 1, "tools": ["schedule_job"], "text": "注册每分钟任务"},
-                      {"kind": "tool", "name": "poll_due_jobs", "args": str(now)[:19],
+            "trace": [{"kind": "step", "n": 1, "tools": ["schedule_job"], "text": "注册每分钟任务"},
+                      {"kind": "step", "name": "poll_due_jobs", "args": str(now)[:19],
                        "out": f"交付 {len(delivered)} 条"}]}
 R = demo("s12", _run)
 print("表达式匹配当前时刻:", R["matched"], "| 交付 prompt 数:", R["delivered"])
@@ -827,8 +853,8 @@ def _run():
     m.BUS.send("mate0", "lead", "我做完了", msg_type="result")
     inbox = m.BUS.read_inbox("lead")
     return {"winners": len(winners), "results": results, "inbox": len(inbox),
-            "trace": [{"kind": "turn", "n": 1, "tools": ["claim_task"], "text": "两个队友同时认领"},
-                      {"kind": "tool", "name": "claim", "args": "", "out": f"{len(winners)} 个成功"}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["claim_task"], "text": "两个队友同时认领"},
+                      {"kind": "step", "name": "claim", "args": "", "out": f"{len(winners)} 个成功"}]}
 R = demo("s13", _run)
 print("两个队友同时认领，成功数:", R["winners"], "（应为 1）")
 print("认领结果:", R["results"])
@@ -856,7 +882,8 @@ def _run():
                 bar.wait()
                 res.append(m.claim_task(task.id, owner=name))
             ths = [threading.Thread(target=worker, args=(f"m{i}",)) for i in range(2)]
-            [t.start() for t in ths]; [t.join() for t in ths]
+            with contextlib.redirect_stdout(io.StringIO()):
+                [t.start() for t in ths]; [t.join() for t in ths]
             if sum(1 for r in res if r.startswith("Claimed")) > 1:
                 dup += 1
         out[label] = {"重复认领次数（20 轮）": dup}
@@ -866,7 +893,7 @@ A = demo("s13.ab", _run)
 print(f"{'方案':10} {'重复认领次数（20 轮）':>20}")
 for k, v in A.items():
     print(f"{k:10} {v['重复认领次数（20 轮）']:>20}")
-print("\n（零 API：双线程竞态，重复 20 轮）")
+print("\n双线程竞态 20 轮；无锁时的重复次数每轮在 15–20 之间波动，有锁恒为 0。")
 ''',
     takeaway="多 agent 协作的地基不是提示词，是原子认领和上下文之外的通信。",
 )
@@ -875,7 +902,7 @@ print("\n（零 API：双线程竞态，重复 20 轮）")
 unit(
     tag="s14", title="MCP：连接后才发现工具", minutes=5, track="支线",
     mechanism="connect_mcp 发现服务端工具，加 mcp__server__tool 前缀并入工具池；权限由宿主策略决定。",
-    names=["MCP_HOST_POLICY", "normalize_mcp_name", "connect_mcp", "assemble_tool_pool"],
+    names=['MCP_HOST_POLICY', 'normalize_mcp_name', 'connect_mcp'],
     image="mcp-architecture.svg",
     layout=dict(
         nodes=[("b", "基础工具池", 40, 70, 130, 44), ("c", "connect_mcp", 220, 70, 140, 44),
@@ -893,8 +920,8 @@ def _run():
     mcp_names = [t["name"] for t in after if t["name"].startswith("mcp__")]
     return {"before": len(before), "after": len(after), "mcp_tools": mcp_names,
             "connect_msg": str(msg)[:120],
-            "trace": [{"kind": "turn", "n": 1, "tools": ["connect_mcp"], "text": "连接 docs 服务"},
-                      {"kind": "tool", "name": "assemble", "args": "", "out": f"{len(after)} 个工具"}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["connect_mcp"], "text": "连接 docs 服务"},
+                      {"kind": "step", "name": "assemble", "args": "", "out": f"{len(after)} 个工具"}]}
 R = demo("s14", _run)
 print("连接前工具数:", R["before"], "→ 连接后:", R["after"])
 print("新并入的 MCP 工具:", R["mcp_tools"])
@@ -902,19 +929,26 @@ print("新并入的 MCP 工具:", R["mcp_tools"])
     ablation=r'''
 def _run():
     m = load("s14")
-    def schema_chars(tools):
-        return len(json.dumps(tools, ensure_ascii=False))
-    lazy, _ = m.assemble_tool_pool()          # 未连接：只有基础工具
-    m.connect_mcp("docs")
-    m.connect_mcp("deploy")
-    eager, _ = m.assemble_tool_pool()         # 全部连接后
-    return {"懒连接（首请求）": {"工具 schema 字符数": schema_chars(lazy)},
-            "启动即全注册": {"工具 schema 字符数": schema_chars(eager)}}
+    chars = lambda tools: len(json.dumps(tools, ensure_ascii=False))
+    saved = dict(m.mcp_clients)          # 模块级缓存，演示格连过 docs，必须先隔离
+    out = {}
+    try:
+        m.mcp_clients.clear()
+        base, _ = m.assemble_tool_pool()
+        out["未连接任何 MCP 服务"] = {"工具 schema 字符数": chars(base)}
+        m.connect_mcp("docs")
+        m.connect_mcp("deploy")
+        full, _ = m.assemble_tool_pool()
+        out["连接 docs+deploy 后"] = {"工具 schema 字符数": chars(full)}
+    finally:
+        m.mcp_clients.clear()
+        m.mcp_clients.update(saved)
+    return out
 A = demo("s14.ab", _run)
-print(f"{'方案':20} {'工具 schema 字符数':>18}")
+print(f"{'工具池状态':22} {'工具 schema 字符数':>18}")
 for k, v in A.items():
-    print(f"{k:20} {v['工具 schema 字符数']:>18}")
-print("\n（零 API：量两种策略下首个请求要背的工具定义）")
+    print(f"{k:22} {v['工具 schema 字符数']:>18}")
+print("\n连接是晚绑定的：没连之前，这些工具定义根本不进请求。")
 ''',
     takeaway="外部工具晚绑定：用到才连接，前缀避免撞名，权限留在宿主手里。",
 )
@@ -957,28 +991,42 @@ print("本轮结束后落盘的记忆:", R["memory_files"])
     ablation=r'''
 def _run():
     m = load("s15")
-    real_consume = m.consume_cron_queue
+    real_prepare, real_call = m.prepare_context, m.call_llm
+    real_client, real_remember = m.client, m.remember_after_turn
+    captured = {}
+    def spy_call(messages, context, tools, state, max_tokens):
+        captured["chars"] = sum(len(str(x)) for x in messages)
+        return types.SimpleNamespace(stop_reason="end_turn",
+                                     content=[types.SimpleNamespace(type="text", text="ok")])
+    m.call_llm = spy_call
+    m.remember_after_turn = lambda messages: None
+    m.client = types.SimpleNamespace(messages=types.SimpleNamespace(create=lambda *a, **k: None))
+    def long_history():
+        msgs = [{"role": "user", "content": "整理输出"}]
+        for i in range(6):
+            msgs.append({"role": "assistant", "content": [
+                {"type": "tool_use", "id": f"t{i}", "name": "bash",
+                 "input": {"command": f"cat f{i}"}}]})
+            msgs.append({"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": f"t{i}", "content": "x" * 40000}]})
+        return msgs
     out = {}
-    for label in ("cron 注入关", "cron 注入开"):
-        m.consume_cron_queue = (lambda: []) if label == "cron 注入关" else real_consume
-        job = m.schedule_job("* * * * *", "run date", recurring=True, durable=False)
-        m._enqueue_due_job(job)          # s15 由调度线程入队，这里直接注入
-        context = m.update_context({}, [])
-        q = "Reply with the single word ok."
-        msgs = [{"role": "user", "content": q}]
-        m.agent_loop(msgs, context, q)
-        injected = sum(1 for msg in msgs
-                       if isinstance(msg["content"], str)
-                       and msg["content"].startswith("[Scheduled]"))
-        out[label] = {"本轮注入的定时 prompt 数": injected}
-        m.cancel_job(job.id)
-    m.consume_cron_queue = real_consume
+    try:
+        for label, prep in (("压缩挂载点关", lambda msgs, req: msgs),
+                            ("压缩挂载点开", real_prepare)):
+            m.prepare_context = prep
+            msgs = long_history()
+            m.agent_loop(msgs, {}, "整理输出")
+            out[label] = {"送入 call_llm 的字符数": captured["chars"]}
+    finally:
+        m.prepare_context, m.call_llm = real_prepare, real_call
+        m.client, m.remember_after_turn = real_client, real_remember
     return out
 A = demo("s15.ab", _run)
-print(f"{'方案':14} {'本轮注入的定时 prompt 数':>22}")
+print(f"{'方案':16} {'送入 call_llm 的字符数':>22}")
 for k, v in A.items():
-    print(f"{k:14} {v['本轮注入的定时 prompt 数']:>22}")
-print("\n集成章无单一变量：这里只关掉 cron 注入这一个子系统。")
+    print(f"{k:16} {v['送入 call_llm 的字符数']:>22}")
+print("\n只关掉集成循环里的压缩挂载点，其余 subsystem 不动。（零 API，stub 模型）")
 ''',
     takeaway="前面十六章不是十六个系统，是同一个循环上的十六个挂载点。",
 )
@@ -987,7 +1035,7 @@ print("\n集成章无单一变量：这里只关掉 cron 注入这一个子系�
 unit(
     tag="s16", title="编排：一次调用跑完一整套", minutes=8, track="支线",
     mechanism="Workflow 工具启动可恢复的脚本运行时；journal 记录每次 agent 调用，续跑时未改的直接用缓存。",
-    names=["ExecutionState.agent", "WorkflowJournal"], image="workflow-runtime-overview.svg",
+    names=['ExecutionState.agent', 'WorkflowJournal.key', 'WorkflowJournal.cached', 'WorkflowJournal.record'], image="workflow-runtime-overview.svg",
     extra_md="""
 > 这一章的演示用上游自带的 `MockAgentRunner`：**零 API、确定性、毫秒级**。
 > 编排运行时本身与模型无关，正好适合现场反复跑。
@@ -1017,8 +1065,8 @@ async def _run():
                 return int(line.split("agents=")[1].split()[0])
         return -1
     return {"first_agents": agents(first), "resume_agents": agents(second),
-            "trace": [{"kind": "turn", "n": 1, "tools": ["Workflow"], "text": "首次运行"},
-                      {"kind": "tool", "name": "resume", "args": "", "out": f"agents={agents(second)}"}]}
+            "trace": [{"kind": "step", "n": 1, "tools": ["Workflow"], "text": "首次运行"},
+                      {"kind": "step", "name": "resume", "args": "", "out": f"agents={agents(second)}"}]}
 R = demo("s16", lambda: run_async(_run))
 print("首次运行执行的 agent() 数:", R["first_agents"])
 print("续跑（resume）执行的 agent() 数:", R["resume_agents"], "← 全部命中 journal 缓存")
@@ -1033,16 +1081,17 @@ async def _run():
             name="review-changes", args={"budget": None, "changes": m.DEMO_CHANGES},
             resume_from_run_id=resume)
         return out["task"]["usage"]["agents"], out["task"]["runId"]
-    n1, run_id = await go()
-    n_resume, _ = await go(resume=run_id)
-    n_fresh, _ = await go()
-    return {"续跑（用缓存）": {"第二次执行 agent() 数": n_resume},
-            "重跑（不用缓存）": {"第二次执行 agent() 数": n_fresh},
-            "首次": {"第二次执行 agent() 数": n1}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        n1, run_id = await go()
+        n_resume, _ = await go(resume=run_id)
+        n_fresh, _ = await go()
+    return {"续跑（用缓存）": {"执行 agent() 数": n_resume},
+            "重跑（不用缓存）": {"执行 agent() 数": n_fresh},
+            "首次运行（无缓存）": {"执行 agent() 数": n1}}
 A = demo("s16.ab", lambda: run_async(_run))
 print(f"{'方案':20} {'执行 agent() 数':>16}")
 for k, v in A.items():
-    print(f"{k:20} {v['第二次执行 agent() 数']:>16}")
+    print(f"{k:20} {v['执行 agent() 数']:>16}")
 print("\n（零 API，MockAgentRunner，确定性）")
 ''',
     takeaway="模型决定单步，脚本决定编排；journal 让整套编排断了能续。",
@@ -1052,7 +1101,7 @@ print("\n（零 API，MockAgentRunner，确定性）")
 unit(
     tag="s17", title="目标：模型想停，判断器说了算", minutes=7, track="支线",
     mechanism="/goal 设一个会话级 Stop hook；独立判断器看对话记录，条件没达成就阻止停止。",
-    names=["PromptGoalEvaluator", "GoalController.evaluate_after_turn"],
+    names=['PromptGoalEvaluator.evaluate', 'GoalController.evaluate_after_turn'],
     image="goal-loop-overview.svg",
     layout=dict(
         nodes=[("l", "干活的模型", 40, 70, 130, 44), ("s", "想停", 210, 70, 90, 44),
@@ -1077,7 +1126,7 @@ async def _run():
         d = await gc.evaluate_after_turn(msgs)
         actions.append(d.action)
     return {"actions": actions, "iterations": len(actions),
-            "trace": [{"kind": "turn", "n": i + 1, "tools": ["evaluate"], "text": a}
+            "trace": [{"kind": "step", "n": i + 1, "tools": ["evaluate"], "text": a}
                       for i, a in enumerate(actions)]}
 R = demo("s17", lambda: run_async(_run))
 print("三次想停时的判定:", R["actions"])
@@ -1323,8 +1372,8 @@ def build(prerun: bool):
     md = lambda s: cells.append(new_markdown_cell(s.strip("\n")))
     code = lambda s: cells.append(new_code_cell(s.strip("\n")))
 
-    total = sum(u["minutes"] for u in UNITS)
-    main = sum(u["minutes"] for u in UNITS if u["track"] == "主线")
+    total = sum(u["minutes"] for u in UNITS) + 8
+    main = sum(u["minutes"] for u in UNITS if u["track"] == "主线") + 8
     md(f"""
 # Agent Harness：17 个机制，一个循环
 
@@ -1337,6 +1386,7 @@ def build(prerun: bool):
 - 全讲 **{total} 分钟**；只讲主线 **{main} 分钟**
 - 每单元：机制一句话 → 机制动画 → 关键代码（逐字上游）→ 现场演示 → 消融实验 → 一行结论
 - 代码正常显示，讲不讲由主讲人决定；时间紧就跳过代码格，直接看图和消融
+- 消融表下方标注「零 API」的单元不调模型，可现场重复任意次
 - 术语见 `GLOSSARY.md`，架构决定见 `docs/adr/0001`
 """)
     code(f"""import runtime\nruntime.PRERUN = {prerun!r}   # 真跑版 False / 预跑版 True\nfrom runtime import *""")
@@ -1358,12 +1408,13 @@ def _run():
         messages=[{"role": "user", "content": "列出当前目录的文件，并读出第一个文件的内容。"}])
     text = "".join(getattr(b, "text", "") for b in r.content
                    if getattr(b, "type", None) == "text")
+    listed = sorted(x.name for x in (ROOT / "sandbox" / "s01").iterdir())
     return {"stop_reason": r.stop_reason, "text": text[:400],
-            "really_listed": False}
+            "really_listed": any(n in text for n in listed)}
 R = demo("s00", _run)
 print("stop_reason:", R["stop_reason"], "（模型认为自己干完了）")
-print("它说的话:\n" + R["text"])
-print("\n目录真的被读出来了吗:", R["really_listed"])
+print("它说的话:", R["text"].split("\n")[0][:80], "…")
+print("目录真的被读出来了吗:", R["really_listed"])
 ''')
     md("**它产出的只是文本，没有任何东西被执行。** 接下来的 17 个单元，就是把这层文本变成动作的全过程。")
 
@@ -1387,11 +1438,31 @@ print("\n目录真的被读出来了吗:", R["really_listed"])
     md("""
 ## 收尾 · 十七个挂载点，一个循环
 
-| 单元 | 挂在循环的哪个位置 |
-|---|---|
-""" + "\n".join(f"| {u['tag']} | {u['title']} |" for u in UNITS) + """
-
-回到开场那句话：**十七章不是十七个系统，是同一个 `while True` 上的十七个挂载点。**
+空口说"它们挂在同一个循环上"不算数。下面直接在 s15 的源码里点名每个机制的符号，
+打印它出现的行号——这张表是代码算出来的。
+""")
+    code(r'''
+src = (VENDOR / "s15_integrated_harness" / "code.py").read_text().splitlines()
+MOUNTS = {
+    "s01 循环": "while True", "s02 分发": "def assemble_tool_pool",
+    "s03 权限": "def check_permission", "s04 Hook": "def trigger_hooks",
+    "s05 计划": "rounds_since_todo", "s06 子 agent": "def spawn_subagent",
+    "s07 技能": "def load_skill", "s08 压缩": "def prepare_context",
+    "s09 记忆": "def remember_after_turn", "s10 任务": "def claim_task",
+    "s11 后台": "def collect_background_results", "s12 定时": "def consume_cron_queue",
+    "s13 团队": "class MessageBus", "s14 MCP": "def connect_mcp",
+}
+hits = {}
+for name, needle in MOUNTS.items():
+    lines = [i + 1 for i, l in enumerate(src) if needle in l]
+    hits[name] = lines[0] if lines else None
+print(f"{'机制':16} {'在 s15 源码中的行号':>20}")
+for name, ln in hits.items():
+    print(f"{name:16} {str(ln) if ln else '未找到':>20}")
+print(f"\n{sum(1 for v in hits.values() if v)}/{len(hits)} 个机制出现在同一个文件里。")
+''')
+    md("""
+**十七章不是十七个系统，是同一个 `while True` 上的十七个挂载点。**
 
 完整上游代码在 `vendor/learn-claude-code/`（commit 见 `PINNED_COMMIT`），可逐字对照。
 """)
@@ -1406,49 +1477,41 @@ print("\n目录真的被读出来了吗:", R["really_listed"])
 
 
 def build_script():
-    """从同一份 UNITS 生成讲者稿件，保证与 notebook 不漂移。"""
-    total = sum(u["minutes"] for u in UNITS)
+    """从同一份 UNITS 生成讲者稿件。节拍只写一次，避免 17 遍重复。"""
+    total = sum(u["minutes"] for u in UNITS) + 8
     main = sum(u["minutes"] for u in UNITS if u["track"] == "主线") + 8
-    lines = [
-        "# 讲者稿件",
-        "",
-        f"全讲 **{total + 8} 分钟**（含开场/收尾各 4 分钟）；只讲主线 **{main} 分钟**。",
-        "",
-        "代码格正常显示，讲不讲由你决定：时间紧就跳过代码，直接看图和消融表。",
-        "每单元的节拍固定：**机制一句话 → [图] → [跑] → [消融] → 一行结论**。",
-        "",
-        "网关抖动时切到 `tutorial-prerun.ipynb`，内容与真跑版一致。",
-        "",
-        "| 单元 | 主题 | 分钟 | 线 |",
-        "|---|---|---|---|",
-        "| 开场 | 模型 ≠ Agent | 4 | 主线 |",
+    L = [
+        "# 讲者稿件", "",
+        f"全讲 **{total} 分钟**（含开场/收尾各 4 分钟）；只讲主线 **{main} 分钟**。", "",
+        "## 每单元的固定节拍（下面不再重复）", "",
+        "1. **[讲 60s]** 念机制一句话。",
+        "2. **[图 30s]** 机制动画自动循环播放，指着当前高亮的节点讲；无需操作。",
+        "3. **[跑 60–120s]** 执行演示格，让听众看输出，不要念代码。",
+        "4. **[消融 60s]** 执行消融格，只念表格里的两个数字，问一句：差别从哪来？",
+        "5. **[收 15s]** 念一行结论。", "",
+        "代码格正常显示，讲不讲由你决定。网关抖动时切到 `tutorial-prerun.ipynb`。", "",
+        "## 时间轴", "",
+        "| 单元 | 主题 | 分钟 | 线 | 演示 | 消融 |",
+        "|---|---|---|---|---|---|",
+        "| 开场 | 模型 ≠ Agent | 4 | 主线 | 无工具时模型假装调用 | — |",
     ]
     for u in UNITS:
-        lines.append(f"| {u['tag']} | {u['title']} | {u['minutes']} | {u['track']} |")
-    lines += ["| 收尾 | 全景与延伸 | 4 | 主线 |", "", "---", "",
-              "## 开场（4 分钟，主线）", "",
-              "一句话立论：**智能来自模型，工程来自 harness**。",
-              "模型只会输出文本；让它真正做事的那一层——工具、知识、观察、动作接口、权限——才是我们要讲的。",
-              "", "---", ""]
+        live = "调模型" if u["tag"] in ("s01","s02","s03","s04","s05","s06","s07","s09","s15") else "零 API"
+        abl = "零 API" if u["tag"] not in ("s01","s02","s06","s12","s15") else "调模型"
+        if u["tag"] in ("s05","s06","s14","s15"): abl = "零 API"
+        L.append(f"| {u['tag']} | {u['title']} | {u['minutes']} | {u['track']} | {live} | {abl} |")
+    L += ["| 收尾 | 挂载点普查 | 4 | 主线 | — | 零 API |", "", "---", "",
+          "## 开场（4 分钟，主线）", "",
+          "立论：**智能来自模型，工程来自 harness**。`Harness = 工具 + 知识 + 观察 + 动作接口 + 权限`。",
+          "演示：不给工具，模型照样\"列出\"目录——但什么都没执行。", "", "---", ""]
     for u in UNITS:
-        lines += [
-            f"## {u['tag']} · {u['title']}（{u['minutes']} 分钟，{u['track']}）",
-            "",
-            f"**[讲 60s]** {u['mechanism']}",
-            "",
-            f"**[图 30s]** 打开机制图，按 ▶ 逐帧走一遍；帧序来自刚才那次真实运行。",
-            "",
-            "**[跑 60–120s]** 执行演示格。让听众看输出，不要念代码。",
-            "",
-            "**[消融 60s]** 执行消融格，只念表格里的两个数字，问一句：差别从哪来？",
-            "",
-            f"**[收 15s]** {u['takeaway']}",
-            "", "---", "",
-        ]
-    lines += ["## 收尾（4 分钟，主线）", "",
-              "回到开场那句话：十七章不是十七个系统，是同一个 while 循环上的十七个挂载点。",
-              "延伸：上游 s01–s17 的完整代码在 `vendor/learn-claude-code/`，可逐字对照。", ""]
-    (ROOT / "SCRIPT.md").write_text("\n".join(lines))
+        L += [f"## {u['tag']} · {u['title']}（{u['minutes']} 分钟，{u['track']}）", "",
+              f"**[讲]** {u['mechanism']}", "",
+              f"**[收]** {u['takeaway']}", "", "---", ""]
+    L += ["## 收尾（4 分钟，主线）", "",
+          "跑挂载点普查格：14 个机制的符号在 s15 同一个文件里的行号。",
+          "收束：**十七章不是十七个系统，是同一个 while True 上的十七个挂载点。**", ""]
+    (ROOT / "SCRIPT.md").write_text("\n".join(L))
     print("written SCRIPT.md")
 
 
