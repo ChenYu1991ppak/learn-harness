@@ -18,9 +18,9 @@
 
 ## 每个单元的节拍
 
-机制一句话 → **机制动画**（构建时从真实轨迹烘成的 SVG，自动循环）→ 关键代码（逐字取自上游，标了文件与行号）→ 现场演示 → **消融实验**（关掉这一个机制，用代码算出指标差异）→ 一行结论。
+机制一句话 → **上游原图** + **机制动画**（open-design 绘制的 SMIL SVG，自动循环）→ 关键代码（逐字取自上游，标了文件与行号）→ 现场演示 → **消融实验**（关掉这一个机制，用代码算出指标差异）→ 一行结论。
 
-教程的代码格里**没有任何画图或脚手架代码**：动画在 `tools/make_figures.py` 里生成，环境/加载/记录在 `runtime.py`，实验体在 `experiments.py`。notebook 首格四行，其余代码格只有上游 harness 原文、一行实验调用、几行结果打印（全部代码格合计约 200 行）。
+教程的代码格里**没有任何画图或脚手架代码**：动画由 open-design 绘制（`tools/render_od_anim.py` 驱动，本地备用生成器是 `tools/make_figures.py`），环境/加载/记录在 `runtime.py`，实验体在 `experiments.py`。notebook 首格四行，其余代码格只有上游 harness 原文、一行实验调用、几行结果打印（全部代码格合计约 200 行）。
 
 ## 目录
 
@@ -31,7 +31,9 @@ GLOSSARY.md          术语表：章节/单元/机制/轨迹/机制图/消融实
 docs/adr/            架构决定记录
 vendor/learn-claude-code/   上游固定 commit（见 PINNED_COMMIT），只读参照
 refs/                上游各章 README.zh.md；pilot/ 是归档的旧版分章 notebook
-images/              上游 SVG；anim/ 是从真实轨迹生成的机制动画
+images/              上游原图（17 张，教程里保留）
+  od/                open-design 绘制的机制动画（17 张，SMIL）
+  anim/            本地备用生成器的产物（tools/make_figures.py）
 runtime.py           运行时脚手架（不是 harness 原理，故不进 notebook）
 experiments.py       各单元的演示与消融实验体（同上）
 prerun/results.json  预跑结果
@@ -52,3 +54,22 @@ cp .env.example .env    # 填 ANTHROPIC_API_KEY / MODEL_ID / ANTHROPIC_BASE_URL
 
 显示的代码片段逐字来自 `vendor/`，notebook 里有断言校验；运行的就是 vendored 的上游模块本体。
 升级上游 = 换 `PINNED_COMMIT` 重新拉取，断言会先失败提醒你核对。
+
+## 机制动画怎么来的
+
+`tools/render_od_anim.py` 从 `prerun/results.json` 的真实轨迹导出布局与帧序
+（`prerun/anim_spec.json`），交给本机 open-design 的 `motion-design` 技能绘制，
+产出 **纯 SMIL 的独立 SVG**——`<img>` 里脚本不执行、外部 CSS 不加载，只有 SMIL 会动。
+
+```bash
+python3 tools/render_od_anim.py            # 默认 s01
+python3 tools/render_od_anim.py s02 s03    # 指定单元
+```
+
+依赖本机 open-design：daemon `:7456`（systemd `open-design.service`）、
+MCP 桥接 `:3335`（`open-design-companion.service`）。模型 `qwen4-max`，
+配在 `/app/open-design/.od/app-config.json` 的 `agentModels.claude.model`。
+上游代码在 `/app/open-design`（v0.27.3，Node 24 工具链在 `/opt/node24`）。
+
+校验：每张图都要满足零 JS、零 CSS 动画、`keyTimes`/`values` 长度 = 步数+1、
+全部 `repeatCount="indefinite"`、节点标签与字幕齐全。

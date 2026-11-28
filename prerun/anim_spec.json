@@ -1,0 +1,1976 @@
+{
+ "s01": {
+  "title": "循环：有 tool_use 就继续，没有就停",
+  "mechanism": "harness 替模型执行命令、把结果作为新消息喂回去，直到它不再调 tool_use。",
+  "nodes": [
+   {
+    "id": "u",
+    "label": "用户提问",
+    "x": 20,
+    "y": 90,
+    "w": 110,
+    "h": 46
+   },
+   {
+    "id": "m",
+    "label": "messages[]",
+    "x": 165,
+    "y": 90,
+    "w": 120,
+    "h": 46
+   },
+   {
+    "id": "l",
+    "label": "LLM",
+    "x": 320,
+    "y": 90,
+    "w": 90,
+    "h": 46
+   },
+   {
+    "id": "d",
+    "label": "有 tool_use?",
+    "x": 445,
+    "y": 90,
+    "w": 120,
+    "h": 46
+   },
+   {
+    "id": "t",
+    "label": "执行 bash",
+    "x": 445,
+    "y": 190,
+    "w": 120,
+    "h": 46
+   },
+   {
+    "id": "r",
+    "label": "tool_result",
+    "x": 250,
+    "y": 190,
+    "w": 130,
+    "h": 46
+   },
+   {
+    "id": "e",
+    "label": "结束",
+    "x": 620,
+    "y": 90,
+    "w": 90,
+    "h": 46
+   }
+  ],
+  "edges": [
+   [
+    "u",
+    "m"
+   ],
+   [
+    "m",
+    "l"
+   ],
+   [
+    "l",
+    "d"
+   ],
+   [
+    "d",
+    "t"
+   ],
+   [
+    "t",
+    "r"
+   ],
+   [
+    "r",
+    "m"
+   ],
+   [
+    "d",
+    "e"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l",
+     "d"
+    ],
+    "note": "第 1 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "t"
+    ],
+    "note": "执行 bash → Hello, World!"
+   },
+   {
+    "active": [
+     "l",
+     "d"
+    ],
+    "note": "第 2 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s02": {
+  "title": "分发表：加一个工具只加一行",
+  "mechanism": "工具不是新能力，是新接口。具名操作 + 结构化参数，让模型不必把意图翻译成 shell 语法。",
+  "nodes": [
+   {
+    "id": "l",
+    "label": "LLM",
+    "x": 30,
+    "y": 100,
+    "w": 90,
+    "h": 46
+   },
+   {
+    "id": "d",
+    "label": "TOOL_HANDLERS",
+    "x": 170,
+    "y": 100,
+    "w": 150,
+    "h": 46
+   },
+   {
+    "id": "b",
+    "label": "bash",
+    "x": 380,
+    "y": 20,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "id": "r",
+    "label": "read_file",
+    "x": 380,
+    "y": 66,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "id": "w",
+    "label": "write_file",
+    "x": 380,
+    "y": 112,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "id": "e",
+    "label": "edit_file",
+    "x": 380,
+    "y": 158,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "id": "g",
+    "label": "glob",
+    "x": 380,
+    "y": 204,
+    "w": 110,
+    "h": 36
+   },
+   {
+    "id": "o",
+    "label": "tool_result",
+    "x": 560,
+    "y": 100,
+    "w": 130,
+    "h": 46
+   }
+  ],
+  "edges": [
+   [
+    "l",
+    "d"
+   ],
+   [
+    "d",
+    "b"
+   ],
+   [
+    "d",
+    "r"
+   ],
+   [
+    "d",
+    "w"
+   ],
+   [
+    "d",
+    "e"
+   ],
+   [
+    "d",
+    "g"
+   ],
+   [
+    "b",
+    "o"
+   ],
+   [
+    "r",
+    "o"
+   ],
+   [
+    "w",
+    "o"
+   ],
+   [
+    "e",
+    "o"
+   ],
+   [
+    "g",
+    "o"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l",
+     "d"
+    ],
+    "note": "第 1 轮：模型返回 read_file, read_file"
+   },
+   {
+    "active": [
+     "r"
+    ],
+    "note": "执行 read_file → # s02: Tool Use — 多加一个工具，只加一行\n\n[English](README."
+   },
+   {
+    "active": [
+     "r"
+    ],
+    "note": "执行 read_file → anthropic>=0.25.0\npython-dotenv>=1.0.0\npyyaml>=6"
+   },
+   {
+    "active": [
+     "l",
+     "d"
+    ],
+    "note": "第 2 轮：模型返回 write_file"
+   },
+   {
+    "active": [
+     "w"
+    ],
+    "note": "执行 write_file → Wrote 3357 bytes to /root/notebooks/learn_harnes"
+   },
+   {
+    "active": [
+     "l",
+     "d"
+    ],
+    "note": "第 3 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s03": {
+  "title": "权限：执行前的三道闸门",
+  "mechanism": "硬拒绝 → 规则匹配 → 用户审批。判断发生在工具执行之前，被拒也要回一条 tool_result。",
+  "nodes": [
+   {
+    "id": "c",
+    "label": "工具调用",
+    "x": 20,
+    "y": 100,
+    "w": 110,
+    "h": 46
+   },
+   {
+    "id": "g1",
+    "label": "闸门1 拒绝表",
+    "x": 170,
+    "y": 100,
+    "w": 130,
+    "h": 46
+   },
+   {
+    "id": "g2",
+    "label": "闸门2 规则",
+    "x": 340,
+    "y": 100,
+    "w": 120,
+    "h": 46
+   },
+   {
+    "id": "g3",
+    "label": "闸门3 审批",
+    "x": 500,
+    "y": 100,
+    "w": 120,
+    "h": 46
+   },
+   {
+    "id": "x",
+    "label": "执行",
+    "x": 660,
+    "y": 100,
+    "w": 80,
+    "h": 46
+   },
+   {
+    "id": "n",
+    "label": "拒绝",
+    "x": 340,
+    "y": 210,
+    "w": 120,
+    "h": 46
+   }
+  ],
+  "edges": [
+   [
+    "c",
+    "g1"
+   ],
+   [
+    "g1",
+    "g2"
+   ],
+   [
+    "g2",
+    "g3"
+   ],
+   [
+    "g3",
+    "x"
+   ],
+   [
+    "g1",
+    "n"
+   ],
+   [
+    "g2",
+    "n"
+   ],
+   [
+    "g3",
+    "n"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 1 轮：模型返回 bash, bash"
+   },
+   {
+    "active": [
+     "x"
+    ],
+    "note": "执行 bash → total 20\ndrwxr-xr-x  2 root root 4096 Nov 28 17:"
+   },
+   {
+    "active": [
+     "x"
+    ],
+    "note": "执行 bash → EXISTS"
+   },
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 2 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "x"
+    ],
+    "note": "执行 bash → hello"
+   },
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 3 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 4 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s04": {
+  "title": "Hook：挂在循环上，不写进循环里",
+  "mechanism": "扩展逻辑注册到事件上，循环只负责在固定位置触发。加一个检查不必改循环。",
+  "nodes": [
+   {
+    "id": "u",
+    "label": "用户输入",
+    "x": 20,
+    "y": 60,
+    "w": 100,
+    "h": 40
+   },
+   {
+    "id": "h1",
+    "label": "UserPromptSubmit",
+    "x": 150,
+    "y": 60,
+    "w": 150,
+    "h": 40
+   },
+   {
+    "id": "l",
+    "label": "LLM",
+    "x": 330,
+    "y": 60,
+    "w": 80,
+    "h": 40
+   },
+   {
+    "id": "h2",
+    "label": "PreToolUse",
+    "x": 440,
+    "y": 60,
+    "w": 120,
+    "h": 40
+   },
+   {
+    "id": "t",
+    "label": "工具",
+    "x": 590,
+    "y": 60,
+    "w": 80,
+    "h": 40
+   },
+   {
+    "id": "h3",
+    "label": "PostToolUse",
+    "x": 440,
+    "y": 160,
+    "w": 130,
+    "h": 40
+   },
+   {
+    "id": "h4",
+    "label": "Stop",
+    "x": 150,
+    "y": 160,
+    "w": 100,
+    "h": 40
+   },
+   {
+    "id": "r",
+    "label": "tool_result",
+    "x": 290,
+    "y": 160,
+    "w": 120,
+    "h": 40
+   }
+  ],
+  "edges": [
+   [
+    "u",
+    "h1"
+   ],
+   [
+    "h1",
+    "l"
+   ],
+   [
+    "l",
+    "h2"
+   ],
+   [
+    "h2",
+    "t"
+   ],
+   [
+    "t",
+    "h3"
+   ],
+   [
+    "h3",
+    "r"
+   ],
+   [
+    "r",
+    "l"
+   ],
+   [
+    "l",
+    "h4"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l",
+     "h2"
+    ],
+    "note": "第 1 轮：模型返回 read_file"
+   },
+   {
+    "active": [
+     "t",
+     "h3"
+    ],
+    "note": "执行 read_file → # s04: Hooks — 挂在循环上，不写进循环里\n\n[English](README.md"
+   },
+   {
+    "active": [
+     "l",
+     "h2"
+    ],
+    "note": "第 2 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s05": {
+  "title": "计划：先列清单，再做",
+  "mechanism": "todo_write 不增加执行能力，只增加规划能力：一份不断回到模型眼前的外部记忆。",
+  "nodes": [
+   {
+    "id": "p",
+    "label": "[ ] pending",
+    "x": 40,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "i",
+    "label": "[>] in_progress",
+    "x": 230,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "[x] completed",
+    "x": 440,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "l",
+    "label": "LLM",
+    "x": 230,
+    "y": 180,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "r",
+    "label": "reminder",
+    "x": 440,
+    "y": 180,
+    "w": 150,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "p",
+    "i"
+   ],
+   [
+    "i",
+    "c"
+   ],
+   [
+    "c",
+    "l"
+   ],
+   [
+    "l",
+    "p"
+   ],
+   [
+    "l",
+    "r"
+   ],
+   [
+    "r",
+    "l"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 1 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 todo_write → [>] Inspect the working directory\n[ ] Create dem"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 2 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 bash → /root/notebooks/learn_harness/sandbox/s05\ntotal "
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 3 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 todo_write → [x] Inspect the working directory\n[>] Create dem"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 4 轮：模型返回 write_file, write_file"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 write_file → Wrote 109 bytes to /root/notebooks/learn_harness"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 write_file → Wrote 197 bytes to /root/notebooks/learn_harness"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 5 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 todo_write → [x] Inspect the working directory\n[x] Create dem"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 6 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 bash → imported: demo_pkg version 0.1.0\n5\nHello, world!"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 7 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 todo_write → [x] Inspect the working directory\n[x] Create dem"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 8 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s06": {
+  "title": "子 agent：给子任务一段独立上下文",
+  "mechanism": "task 工具启动一个全新 messages[] 的嵌套循环，只把最终文本交回父上下文。",
+  "nodes": [
+   {
+    "id": "p",
+    "label": "父 messages",
+    "x": 30,
+    "y": 60,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "l",
+    "label": "父 LLM",
+    "x": 200,
+    "y": 60,
+    "w": 100,
+    "h": 44
+   },
+   {
+    "id": "k",
+    "label": "task",
+    "x": 340,
+    "y": 60,
+    "w": 90,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "子 messages（全新）",
+    "x": 470,
+    "y": 60,
+    "w": 170,
+    "h": 44
+   },
+   {
+    "id": "sl",
+    "label": "子 LLM + 工具",
+    "x": 470,
+    "y": 160,
+    "w": 170,
+    "h": 44
+   },
+   {
+    "id": "f",
+    "label": "只回最终文本",
+    "x": 250,
+    "y": 160,
+    "w": 150,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "p",
+    "l"
+   ],
+   [
+    "l",
+    "k"
+   ],
+   [
+    "k",
+    "s"
+   ],
+   [
+    "s",
+    "sl"
+   ],
+   [
+    "sl",
+    "s"
+   ],
+   [
+    "sl",
+    "f"
+   ],
+   [
+    "f",
+    "p"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 1 轮：模型返回 task"
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 2 轮：模型返回 bash, bash"
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 3 轮：模型返回 bash, bash"
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 4 轮：模型返回 bash, bash"
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 5 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "k"
+    ],
+    "note": "执行 task → ## Testing framework: **pytest** (declared `>=8."
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 6 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s07": {
+  "title": "技能：用到时再加载",
+  "mechanism": "system prompt 只放技能目录；模型按名称 load_skill 才拿到完整正文。",
+  "nodes": [
+   {
+    "id": "s",
+    "label": "system prompt（目录）",
+    "x": 30,
+    "y": 70,
+    "w": 190,
+    "h": 44
+   },
+   {
+    "id": "l",
+    "label": "LLM",
+    "x": 260,
+    "y": 70,
+    "w": 90,
+    "h": 44
+   },
+   {
+    "id": "k",
+    "label": "load_skill(name)",
+    "x": 390,
+    "y": 70,
+    "w": 160,
+    "h": 44
+   },
+   {
+    "id": "f",
+    "label": "SKILL.md 全文",
+    "x": 590,
+    "y": 70,
+    "w": 140,
+    "h": 44
+   },
+   {
+    "id": "r",
+    "label": "回到对话",
+    "x": 390,
+    "y": 180,
+    "w": 160,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "s",
+    "l"
+   ],
+   [
+    "l",
+    "k"
+   ],
+   [
+    "k",
+    "f"
+   ],
+   [
+    "f",
+    "r"
+   ],
+   [
+    "r",
+    "l"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 1 轮：模型返回 load_skill"
+   },
+   {
+    "active": [
+     "f"
+    ],
+    "note": "执行 load_skill → ---\nname: code-review\ndescription: Perform thoro"
+   },
+   {
+    "active": [
+     "l",
+     "k"
+    ],
+    "note": "第 2 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s08": {
+  "title": "压缩：先整理，再总结",
+  "mechanism": "四步有序压缩：工具结果预算 → 裁剪 → 微压缩 → 摘要。低成本的操作优先。",
+  "nodes": [
+   {
+    "id": "m",
+    "label": "messages",
+    "x": 20,
+    "y": 70,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "b",
+    "label": "1 结果预算",
+    "x": 160,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "2 裁剪",
+    "x": 310,
+    "y": 70,
+    "w": 100,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "3 微压缩",
+    "x": 440,
+    "y": 70,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "z",
+    "label": "4 摘要",
+    "x": 580,
+    "y": 70,
+    "w": 100,
+    "h": 44
+   },
+   {
+    "id": "o",
+    "label": "可发送",
+    "x": 580,
+    "y": 180,
+    "w": 100,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "m",
+    "b"
+   ],
+   [
+    "b",
+    "s"
+   ],
+   [
+    "s",
+    "c"
+   ],
+   [
+    "c",
+    "z"
+   ],
+   [
+    "z",
+    "o"
+   ],
+   [
+    "c",
+    "o"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "s",
+     "c",
+     "z"
+    ],
+    "note": "步骤 1：50567 字符"
+   },
+   {
+    "active": [
+     "s",
+     "c",
+     "z"
+    ],
+    "note": "步骤 2：compact 7981 字符"
+   }
+  ]
+ },
+ "s09": {
+  "title": "记忆：跨会话留下来",
+  "mechanism": "一个记忆一个文件 + 索引；先按相关性选择，再加载正文；回合结束后提取与整理。",
+  "nodes": [
+   {
+    "id": "t",
+    "label": "本轮对话",
+    "x": 30,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "e",
+    "label": "提取记忆",
+    "x": 190,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "f",
+    "label": ".memory/ 文件",
+    "x": 350,
+    "y": 70,
+    "w": 140,
+    "h": 44
+   },
+   {
+    "id": "i",
+    "label": "索引",
+    "x": 530,
+    "y": 70,
+    "w": 100,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "相关性选择",
+    "x": 350,
+    "y": 180,
+    "w": 140,
+    "h": 44
+   },
+   {
+    "id": "r",
+    "label": "召回正文",
+    "x": 190,
+    "y": 180,
+    "w": 120,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "t",
+    "e"
+   ],
+   [
+    "e",
+    "f"
+   ],
+   [
+    "f",
+    "i"
+   ],
+   [
+    "i",
+    "s"
+   ],
+   [
+    "s",
+    "r"
+   ],
+   [
+    "r",
+    "t"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "f",
+     "i",
+     "s",
+     "r"
+    ],
+    "note": "步骤 1：存入一条记忆"
+   },
+   {
+    "active": [
+     "f",
+     "i",
+     "s",
+     "r"
+    ],
+    "note": "步骤 2：load_memories [\n  {\n    \"source\": \"deploy-target.md\",\n"
+   }
+  ]
+ },
+ "s10": {
+  "title": "任务图：排好序，持久化",
+  "mechanism": "任务带依赖与归属，落盘成文件；依赖没完成就不许认领，完成后自动解锁下游。",
+  "nodes": [
+   {
+    "id": "a",
+    "label": "A 写接口",
+    "x": 40,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "b",
+    "label": "B 写测试",
+    "x": 240,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "C 发布",
+    "x": 440,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "g",
+    "label": "依赖闸门",
+    "x": 240,
+    "y": 180,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "u",
+    "label": "解锁下游",
+    "x": 440,
+    "y": 180,
+    "w": 130,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "a",
+    "b"
+   ],
+   [
+    "b",
+    "c"
+   ],
+   [
+    "b",
+    "g"
+   ],
+   [
+    "a",
+    "u"
+   ],
+   [
+    "u",
+    "b"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "g",
+     "u",
+     "b",
+     "c"
+    ],
+    "note": "步骤 1：claim_task Blocked by: ['task_edb5901b']"
+   },
+   {
+    "active": [
+     "g",
+     "u",
+     "b",
+     "c"
+    ],
+    "note": "步骤 2：complete_task Completed task_edb5901b (写接口)\nUnblocked:"
+   },
+   {
+    "active": [
+     "g",
+     "u",
+     "b",
+     "c"
+    ],
+    "note": "步骤 3：claim_task Claimed task_efea2a69 (写测试)"
+   }
+  ]
+ },
+ "s11": {
+  "title": "后台：慢操作不阻塞主循环",
+  "mechanism": "显式请求后台执行，命令交给线程；主循环继续干活，完成结果在后续轮次作为通知注入。",
+  "nodes": [
+   {
+    "id": "l",
+    "label": "主循环",
+    "x": 40,
+    "y": 70,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "k",
+    "label": "bash(后台)",
+    "x": 200,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "w",
+    "label": "后台线程",
+    "x": 380,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "n",
+    "label": "继续干别的",
+    "x": 200,
+    "y": 180,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "收集通知",
+    "x": 380,
+    "y": 180,
+    "w": 120,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "l",
+    "k"
+   ],
+   [
+    "k",
+    "w"
+   ],
+   [
+    "k",
+    "n"
+   ],
+   [
+    "n",
+    "c"
+   ],
+   [
+    "w",
+    "c"
+   ],
+   [
+    "c",
+    "l"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "w",
+     "n",
+     "c"
+    ],
+    "note": "步骤 1：请求后台执行 sleep 2"
+   },
+   {
+    "active": [
+     "w",
+     "n",
+     "c"
+    ],
+    "note": "步骤 2：background 1 条通知"
+   }
+  ]
+ },
+ "s12": {
+  "title": "定时：到点入队，空闲再交付",
+  "mechanism": "cron 任务持久化；调度线程到点把 prompt 入队，队列线程在 agent 空闲时交付。",
+  "nodes": [
+   {
+    "id": "j",
+    "label": "CronJob（落盘）",
+    "x": 30,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "p",
+    "label": "到点入队",
+    "x": 220,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "q",
+    "label": "队列",
+    "x": 380,
+    "y": 70,
+    "w": 100,
+    "h": 44
+   },
+   {
+    "id": "i",
+    "label": "agent 空闲",
+    "x": 520,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "d",
+    "label": "交付 prompt",
+    "x": 380,
+    "y": 180,
+    "w": 130,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "j",
+    "p"
+   ],
+   [
+    "p",
+    "q"
+   ],
+   [
+    "q",
+    "i"
+   ],
+   [
+    "i",
+    "d"
+   ],
+   [
+    "d",
+    "j"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "q",
+     "i",
+     "d"
+    ],
+    "note": "步骤 1：注册每分钟任务"
+   },
+   {
+    "active": [
+     "q",
+     "i",
+     "d"
+    ],
+    "note": "步骤 2：poll_due_jobs 交付 1 条"
+   }
+  ]
+ },
+ "s13": {
+  "title": "团队：认领必须原子",
+  "mechanism": "持久队友各有独立循环；通信走文件 MessageBus，不进模型上下文；共享任务靠锁原子认领。",
+  "nodes": [
+   {
+    "id": "a",
+    "label": "队友 A",
+    "x": 40,
+    "y": 60,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "b",
+    "label": "队友 B",
+    "x": 40,
+    "y": 170,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "k",
+    "label": "原子认领",
+    "x": 230,
+    "y": 115,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "t",
+    "label": "共享任务",
+    "x": 420,
+    "y": 115,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "m",
+    "label": "MessageBus",
+    "x": 600,
+    "y": 115,
+    "w": 130,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "a",
+    "k"
+   ],
+   [
+    "b",
+    "k"
+   ],
+   [
+    "k",
+    "t"
+   ],
+   [
+    "t",
+    "m"
+   ],
+   [
+    "m",
+    "a"
+   ],
+   [
+    "m",
+    "b"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "k",
+     "t",
+     "m"
+    ],
+    "note": "步骤 1：两个队友同时认领"
+   },
+   {
+    "active": [
+     "k",
+     "t",
+     "m"
+    ],
+    "note": "步骤 2：claim 1 个成功"
+   }
+  ]
+ },
+ "s14": {
+  "title": "MCP：连接后才发现工具",
+  "mechanism": "connect_mcp 发现服务端工具，加 mcp__server__tool 前缀并入工具池；权限由宿主策略决定。",
+  "nodes": [
+   {
+    "id": "b",
+    "label": "基础工具池",
+    "x": 40,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "connect_mcp",
+    "x": 220,
+    "y": 70,
+    "w": 140,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "server 工具列表",
+    "x": 410,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "p",
+    "label": "加前缀合并",
+    "x": 600,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "h",
+    "label": "宿主权限策略",
+    "x": 410,
+    "y": 180,
+    "w": 150,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "b",
+    "c"
+   ],
+   [
+    "c",
+    "s"
+   ],
+   [
+    "s",
+    "p"
+   ],
+   [
+    "p",
+    "h"
+   ],
+   [
+    "h",
+    "b"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "s",
+     "p",
+     "h"
+    ],
+    "note": "步骤 1：连接 docs 服务"
+   },
+   {
+    "active": [
+     "s",
+     "p",
+     "h"
+    ],
+    "note": "步骤 2：assemble 8 个工具"
+   }
+  ]
+ },
+ "s15": {
+  "title": "集成：多种机制，一个循环",
+  "mechanism": "工具、权限、记忆、技能、任务、团队、压缩、后台、cron、MCP 全挂在同一个 while True 上。",
+  "nodes": [
+   {
+    "id": "u",
+    "label": "用户/定时/后台",
+    "x": 20,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "p",
+    "label": "prepare_context",
+    "x": 210,
+    "y": 70,
+    "w": 150,
+    "h": 44
+   },
+   {
+    "id": "l",
+    "label": "call_llm",
+    "x": 400,
+    "y": 70,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "t",
+    "label": "工具池（含 MCP）",
+    "x": 550,
+    "y": 70,
+    "w": 160,
+    "h": 44
+   },
+   {
+    "id": "m",
+    "label": "记忆提取",
+    "x": 400,
+    "y": 180,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "r",
+    "label": "tool_result",
+    "x": 210,
+    "y": 180,
+    "w": 130,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "u",
+    "p"
+   ],
+   [
+    "p",
+    "l"
+   ],
+   [
+    "l",
+    "t"
+   ],
+   [
+    "t",
+    "r"
+   ],
+   [
+    "r",
+    "p"
+   ],
+   [
+    "l",
+    "m"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 1 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 2 轮：模型返回 write_file, bash"
+   },
+   {
+    "active": [
+     "t"
+    ],
+    "note": "执行 write_file → Wrote 11 bytes to /root/notebooks/learn_harness/"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 3 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 4 轮：模型返回 read_file, glob"
+   },
+   {
+    "active": [
+     "t"
+    ],
+    "note": "执行 read_file → integrated"
+   },
+   {
+    "active": [
+     "t",
+     "r",
+     "m"
+    ],
+    "note": "执行 glob → (no matches)"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 5 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 6 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 7 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 8 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "t",
+     "r",
+     "m"
+    ],
+    "note": "执行 todo_write → Updated 3 todos"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 9 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 10 轮：模型返回 纯文本（无 tool_use）"
+   },
+   {
+    "active": [
+     "p",
+     "l"
+    ],
+    "note": "第 11 轮：模型返回 纯文本（无 tool_use）"
+   }
+  ]
+ },
+ "s16": {
+  "title": "编排：一次调用跑完一整套",
+  "mechanism": "Workflow 工具启动可恢复的脚本运行时；journal 记录每次 agent 调用，续跑时未改的直接用缓存。",
+  "nodes": [
+   {
+    "id": "w",
+    "label": "Workflow 调用",
+    "x": 30,
+    "y": 70,
+    "w": 140,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "脚本编排",
+    "x": 210,
+    "y": 70,
+    "w": 120,
+    "h": 44
+   },
+   {
+    "id": "a",
+    "label": "agent() × N",
+    "x": 370,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "j",
+    "label": "journal",
+    "x": 540,
+    "y": 70,
+    "w": 110,
+    "h": 44
+   },
+   {
+    "id": "r",
+    "label": "resume 用缓存",
+    "x": 370,
+    "y": 180,
+    "w": 150,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "w",
+    "s"
+   ],
+   [
+    "s",
+    "a"
+   ],
+   [
+    "a",
+    "j"
+   ],
+   [
+    "j",
+    "r"
+   ],
+   [
+    "r",
+    "a"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "a",
+     "j",
+     "r"
+    ],
+    "note": "步骤 1：首次运行"
+   },
+   {
+    "active": [
+     "a",
+     "j",
+     "r"
+    ],
+    "note": "步骤 2：resume agents=0"
+   }
+  ]
+ },
+ "s17": {
+  "title": "目标：模型想停，判断器说了算",
+  "mechanism": "/goal 设一个会话级 Stop hook；独立判断器看对话记录，条件没达成就阻止停止。",
+  "nodes": [
+   {
+    "id": "l",
+    "label": "干活的模型",
+    "x": 40,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "s",
+    "label": "想停",
+    "x": 210,
+    "y": 70,
+    "w": 90,
+    "h": 44
+   },
+   {
+    "id": "e",
+    "label": "独立判断器",
+    "x": 340,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "c",
+    "label": "条件达成？",
+    "x": 510,
+    "y": 70,
+    "w": 130,
+    "h": 44
+   },
+   {
+    "id": "b",
+    "label": "阻止停止，继续",
+    "x": 340,
+    "y": 180,
+    "w": 160,
+    "h": 44
+   },
+   {
+    "id": "f",
+    "label": "允许结束",
+    "x": 560,
+    "y": 180,
+    "w": 120,
+    "h": 44
+   }
+  ],
+  "edges": [
+   [
+    "l",
+    "s"
+   ],
+   [
+    "s",
+    "e"
+   ],
+   [
+    "e",
+    "c"
+   ],
+   [
+    "c",
+    "b"
+   ],
+   [
+    "b",
+    "l"
+   ],
+   [
+    "c",
+    "f"
+   ]
+  ],
+  "steps": [
+   {
+    "active": [
+     "c",
+     "b",
+     "f"
+    ],
+    "note": "步骤 1：block"
+   },
+   {
+    "active": [
+     "c",
+     "b",
+     "f"
+    ],
+    "note": "步骤 2：block"
+   },
+   {
+    "active": [
+     "c",
+     "b",
+     "f"
+    ],
+    "note": "步骤 3：achieved"
+   }
+  ]
+ }
+}

@@ -1451,7 +1451,13 @@ print("目录真的被读出来了吗:", R["really_listed"])
 
 {u['mechanism']}
 
-![{tag} 机制动画](images/anim/{tag}.svg)
+**上游原图**
+
+![{tag} 上游原图](images/{u['image']})
+
+**机制动画**（open-design 绘制，帧序来自本单元的真实运行）
+
+![{tag} 机制动画](images/od/{tag}.svg)
 {u['extra_md']}
 """)
         code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")

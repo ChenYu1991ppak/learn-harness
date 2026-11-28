@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" width="760" height="334" role="img" font-family="system-ui, 'Noto Sans CJK SC', 'PingFang SC', sans-serif">
+  <title>权限：执行前的三道闸门</title>
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L8,4.5 L0,8 Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect x="0" y="0" width="760" height="334" fill="#ffffff"/>
+
+  <!-- 顶部标题区 -->
+  <text x="20" y="34" font-size="18" font-weight="600" fill="#0f172a">权限：执行前的三道闸门</text>
+  <text x="740" y="34" font-size="12" fill="#64748b" text-anchor="end">帧序来自真实运行</text>
+  <text x="20" y="58" font-size="12" fill="#64748b">硬拒绝 → 规则匹配 → 用户审批。判断发生在工具执行之前，被拒也要回一条 tool_result。</text>
+
+  <!-- 连线（底层，严格按 spec.edges） -->
+  <g stroke="#94a3b8" stroke-width="1.5" fill="none">
+    <path d="M130,123 L168,123" marker-end="url(#arrowGray)"/>
+    <path d="M300,123 L338,123" marker-end="url(#arrowGray)"/>
+    <path d="M460,123 L498,123" marker-end="url(#arrowGray)"/>
+    <path d="M620,123 L658,123" marker-end="url(#arrowGray)"/>
+    <path d="M235,146 L235,227 Q235,233 241,233 L338,233" marker-end="url(#arrowGray)"/>
+    <path d="M400,146 L400,208" marker-end="url(#arrowGray)"/>
+    <path d="M560,146 L560,227 Q560,233 554,233 L462,233" marker-end="url(#arrowGray)"/>
+  </g>
+
+  <!-- 连线高亮层：仅当两端点同时 active（第 1、4、6、7 步的 工具调用→闸门1→闸门2→闸门3） -->
+  <path d="M130,123 L168,123" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" opacity="1">
+    <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+  </path>
+  <path d="M300,123 L338,123" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" opacity="1">
+    <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+  </path>
+  <path d="M460,123 L498,123" stroke="#2563eb" stroke-width="2" fill="none" marker-end="url(#arrowBlue)" opacity="1">
+    <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 节点：c 工具调用（第 1、4、6、7 步 active） -->
+  <g>
+    <rect x="20" y="100" width="110" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="20" y="100" width="110" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="1">
+      <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="75" y="128" font-size="14" fill="#0f172a" text-anchor="middle">工具调用</text>
+  </g>
+
+  <!-- 节点：g1 闸门1 拒绝表（第 1、4、6、7 步 active） -->
+  <g>
+    <rect x="170" y="100" width="130" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="170" y="100" width="130" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="1">
+      <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="235" y="128" font-size="14" fill="#0f172a" text-anchor="middle">闸门1 拒绝表</text>
+  </g>
+
+  <!-- 节点：g2 闸门2 规则（第 1、4、6、7 步 active） -->
+  <g>
+    <rect x="340" y="100" width="120" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="340" y="100" width="120" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="1">
+      <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="400" y="128" font-size="14" fill="#0f172a" text-anchor="middle">闸门2 规则</text>
+  </g>
+
+  <!-- 节点：g3 闸门3 审批（第 1、4、6、7 步 active） -->
+  <g>
+    <rect x="500" y="100" width="120" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="500" y="100" width="120" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="1">
+      <animate attributeName="opacity" values="1;0;0;1;0;1;1;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="560" y="128" font-size="14" fill="#0f172a" text-anchor="middle">闸门3 审批</text>
+  </g>
+
+  <!-- 节点：x 执行（第 2、3、5 步 active） -->
+  <g>
+    <rect x="660" y="100" width="80" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="660" y="100" width="80" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;1;1;0;1;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="700" y="128" font-size="14" fill="#0f172a" text-anchor="middle">执行</text>
+  </g>
+
+  <!-- 节点：n 拒绝（spec 中从未 active，保持底色） -->
+  <g>
+    <rect x="340" y="210" width="120" height="46" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="340" y="210" width="120" height="46" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" opacity="0">
+      <animate attributeName="opacity" values="0;0;0;0;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/>
+    </rect>
+    <text x="400" y="238" font-size="14" fill="#0f172a" text-anchor="middle">拒绝</text>
+  </g>
+
+  <!-- 底部字幕区 -->
+  <line x1="20" y1="276" x2="740" y2="276" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="1">第 1 轮：模型返回 bash, bash<animate attributeName="opacity" values="1;0;0;0;0;0;0;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="296" font-size="14" fill="#334155" opacity="0" xml:space="preserve">执行 bash → total 20<tspan x="20" dy="20">drwxr-xr-x  2 root root 4096 Nov 28 17:</tspan><animate attributeName="opacity" values="0;1;0;0;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="0">执行 bash → EXISTS<animate attributeName="opacity" values="0;0;1;0;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="0">第 2 轮：模型返回 bash<animate attributeName="opacity" values="0;0;0;1;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="0">执行 bash → hello<animate attributeName="opacity" values="0;0;0;0;1;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="0">第 3 轮：模型返回 bash<animate attributeName="opacity" values="0;0;0;0;0;1;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <text x="20" y="304" font-size="14" fill="#334155" opacity="0">第 4 轮：模型返回 纯文本（无 tool_use）<animate attributeName="opacity" values="0;0;0;0;0;0;1;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+
+  <!-- 右下角步数 i/n -->
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="1">1/7<animate attributeName="opacity" values="1;0;0;0;0;0;0;1" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">2/7<animate attributeName="opacity" values="0;1;0;0;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">3/7<animate attributeName="opacity" values="0;0;1;0;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">4/7<animate attributeName="opacity" values="0;0;0;1;0;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">5/7<animate attributeName="opacity" values="0;0;0;0;1;0;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">6/7<animate attributeName="opacity" values="0;0;0;0;0;1;0;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+  <text x="740" y="304" font-size="13" fill="#64748b" text-anchor="end" opacity="0">7/7<animate attributeName="opacity" values="0;0;0;0;0;0;1;0" keyTimes="0;0.142857;0.285714;0.428571;0.571429;0.714286;0.857143;1" dur="11.2s" calcMode="discrete" repeatCount="indefinite"/></text>
+</svg>
