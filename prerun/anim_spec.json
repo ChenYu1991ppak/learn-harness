@@ -361,19 +361,13 @@
      "g2",
      "g3"
     ],
-    "note": "第 1 轮：模型返回 bash, bash"
+    "note": "第 1 轮：模型返回 bash"
    },
    {
     "active": [
      "x"
     ],
-    "note": "执行 bash → total 20\ndrwxr-xr-x  2 root root 4096 Nov 28 17:"
-   },
-   {
-    "active": [
-     "x"
-    ],
-    "note": "执行 bash → EXISTS"
+    "note": "执行 bash → /root/notebooks/learn_harness/sandbox/s03\ntotal "
    },
    {
     "active": [
@@ -386,12 +380,6 @@
    },
    {
     "active": [
-     "x"
-    ],
-    "note": "执行 bash → hello"
-   },
-   {
-    "active": [
      "c",
      "g1",
      "g2",
@@ -401,12 +389,42 @@
    },
    {
     "active": [
+     "x"
+    ],
+    "note": "执行 bash → -rw-r--r-- 1 root root 6 Nov 28 20:24 test.txt"
+   },
+   {
+    "active": [
      "c",
      "g1",
      "g2",
      "g3"
     ],
-    "note": "第 4 轮：模型返回 纯文本（无 tool_use）"
+    "note": "第 4 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 5 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "x"
+    ],
+    "note": "执行 bash → exit=0\ntotal 16\ndrwxr-xr-x  2 root root 4096 Nov"
+   },
+   {
+    "active": [
+     "c",
+     "g1",
+     "g2",
+     "g3"
+    ],
+    "note": "第 6 轮：模型返回 纯文本（无 tool_use）"
    }
   ]
  },
@@ -621,7 +639,7 @@
      "i",
      "c"
     ],
-    "note": "执行 todo_write → [>] Inspect the working directory\n[ ] Create dem"
+    "note": "执行 todo_write → [>] Inspect working directory and environment\n[ "
    },
    {
     "active": [
@@ -641,7 +659,7 @@
     "active": [
      "l"
     ],
-    "note": "第 3 轮：模型返回 todo_write"
+    "note": "第 3 轮：模型返回 bash"
    },
    {
     "active": [
@@ -649,13 +667,13 @@
      "i",
      "c"
     ],
-    "note": "执行 todo_write → [x] Inspect the working directory\n[>] Create dem"
+    "note": "执行 bash → demo_pkg"
    },
    {
     "active": [
      "l"
     ],
-    "note": "第 4 轮：模型返回 write_file, write_file"
+    "note": "第 4 轮：模型返回 todo_write"
    },
    {
     "active": [
@@ -663,21 +681,13 @@
      "i",
      "c"
     ],
-    "note": "执行 write_file → Wrote 109 bytes to /root/notebooks/learn_harness"
-   },
-   {
-    "active": [
-     "p",
-     "i",
-     "c"
-    ],
-    "note": "执行 write_file → Wrote 197 bytes to /root/notebooks/learn_harness"
+    "note": "执行 todo_write → [x] Inspect working directory and environment\n[>"
    },
    {
     "active": [
      "l"
     ],
-    "note": "第 5 轮：模型返回 todo_write"
+    "note": "第 5 轮：模型返回 write_file, write_file"
    },
    {
     "active": [
@@ -685,13 +695,7 @@
      "i",
      "c"
     ],
-    "note": "执行 todo_write → [x] Inspect the working directory\n[x] Create dem"
-   },
-   {
-    "active": [
-     "l"
-    ],
-    "note": "第 6 轮：模型返回 bash"
+    "note": "执行 write_file → Wrote 249 bytes to /root/notebooks/learn_harness"
    },
    {
     "active": [
@@ -699,13 +703,13 @@
      "i",
      "c"
     ],
-    "note": "执行 bash → imported: demo_pkg version 0.1.0\n5\nHello, world!"
+    "note": "执行 write_file → Wrote 133 bytes to /root/notebooks/learn_harness"
    },
    {
     "active": [
      "l"
     ],
-    "note": "第 7 轮：模型返回 todo_write"
+    "note": "第 6 轮：模型返回 todo_write"
    },
    {
     "active": [
@@ -713,13 +717,55 @@
      "i",
      "c"
     ],
-    "note": "执行 todo_write → [x] Inspect the working directory\n[x] Create dem"
+    "note": "执行 todo_write → [x] Inspect working directory and environment\n[x"
    },
    {
     "active": [
      "l"
     ],
-    "note": "第 8 轮：模型返回 纯文本（无 tool_use）"
+    "note": "第 7 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 bash → demo_pkg file: /root/notebooks/learn_harness/san"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 8 轮：模型返回 todo_write"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 todo_write → [x] Inspect working directory and environment\n[x"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 9 轮：模型返回 bash"
+   },
+   {
+    "active": [
+     "p",
+     "i",
+     "c"
+    ],
+    "note": "执行 bash → demo_pkg/__init__.py\ndemo_pkg/utils.py\n---\ntotal"
+   },
+   {
+    "active": [
+     "l"
+    ],
+    "note": "第 10 轮：模型返回 纯文本（无 tool_use）"
    }
   ]
  },
@@ -846,7 +892,7 @@
     "active": [
      "k"
     ],
-    "note": "执行 task → ## Testing framework: **pytest** (declared `>=8."
+    "note": "执行 task → ## Findings\n\n### 1. Testing framework: **pytest*"
    },
    {
     "active": [
@@ -1220,7 +1266,7 @@
      "b",
      "c"
     ],
-    "note": "步骤 1：claim_task Blocked by: ['task_edb5901b']"
+    "note": "步骤 1：claim_task Blocked by: ['task_7bfa0583']"
    },
    {
     "active": [
@@ -1229,7 +1275,7 @@
      "b",
      "c"
     ],
-    "note": "步骤 2：complete_task Completed task_edb5901b (写接口)\nUnblocked:"
+    "note": "步骤 2：complete_task Completed task_7bfa0583 (写接口)\nUnblocked:"
    },
    {
     "active": [
@@ -1238,7 +1284,7 @@
      "b",
      "c"
     ],
-    "note": "步骤 3：claim_task Claimed task_efea2a69 (写测试)"
+    "note": "步骤 3：claim_task Claimed task_3ec20ffb (写测试)"
    }
   ]
  },
@@ -1686,13 +1732,7 @@
      "p",
      "l"
     ],
-    "note": "第 2 轮：模型返回 write_file, bash"
-   },
-   {
-    "active": [
-     "t"
-    ],
-    "note": "执行 write_file → Wrote 11 bytes to /root/notebooks/learn_harness/"
+    "note": "第 2 轮：模型返回 bash, bash"
    },
    {
     "active": [
@@ -1706,21 +1746,13 @@
      "p",
      "l"
     ],
-    "note": "第 4 轮：模型返回 read_file, glob"
+    "note": "第 4 轮：模型返回 write_file"
    },
    {
     "active": [
      "t"
     ],
-    "note": "执行 read_file → integrated"
-   },
-   {
-    "active": [
-     "t",
-     "r",
-     "m"
-    ],
-    "note": "执行 glob → (no matches)"
+    "note": "执行 write_file → Wrote 11 bytes to note.txt"
    },
    {
     "active": [
@@ -1734,7 +1766,13 @@
      "p",
      "l"
     ],
-    "note": "第 6 轮：模型返回 bash"
+    "note": "第 6 轮：模型返回 read_file"
+   },
+   {
+    "active": [
+     "t"
+    ],
+    "note": "执行 read_file → integrated"
    },
    {
     "active": [
@@ -1748,7 +1786,7 @@
      "p",
      "l"
     ],
-    "note": "第 8 轮：模型返回 todo_write"
+    "note": "第 8 轮：模型返回 glob"
    },
    {
     "active": [
@@ -1756,7 +1794,7 @@
      "r",
      "m"
     ],
-    "note": "执行 todo_write → Updated 3 todos"
+    "note": "执行 glob → (no matches)"
    },
    {
     "active": [

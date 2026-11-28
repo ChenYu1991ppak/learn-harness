@@ -49,9 +49,11 @@ def run(tags):
         print(f"{tag}: run {rid}", flush=True)
         # 编排器可能派生后续 run，所以等产物文件出现，而不是等第一个 run 终止
         target = pathlib.Path(f"/app/open-design/.od/projects/{PROJECT}/{tag}.svg")
+        # 产物可能已存在（重画场景），必须等 mtime 变化，否则会立刻误判成功
+        before = target.stat().st_mtime if target.exists() else 0
         for i in range(180):
             time.sleep(10)
-            if target.exists() and target.stat().st_size > 500:
+            if target.exists() and target.stat().st_size > 500 and target.stat().st_mtime > before:
                 print(f"{tag}: ok ({target.stat().st_size}B, {10*(i+1)}s)", flush=True)
                 break
         else:
