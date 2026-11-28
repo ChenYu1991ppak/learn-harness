@@ -1,91 +1,159 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 386" font-family="system-ui,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 458" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
-<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.10"/></filter>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
-<linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+<filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="980" height="386" fill="#f8fafc"/>
-<text x="28" y="34" font-size="17" font-weight="650" fill="#0f172a">s01 · 循环：有 tool_use 就继续，没有就停</text>
-<text x="28" y="55" font-size="11.5" fill="#64748b" letter-spacing=".3">每帧一步 · 帧序来自真实运行 · 共 3 步</text>
-<line x1="28" y1="70" x2="952" y2="70" stroke="#e2e8f0"/>
-<rect x="726" y="84" width="226" height="218" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="742" y="110" font-size="11" fill="#64748b" letter-spacing="1.2">状态</text>
-<line x1="742" y1="118" x2="936" y2="118" stroke="#e2e8f0"/>
-<path d="M130 113.0 L165 113.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M285 113.0 L320 113.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M410 113.0 L445 113.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M410 113.0 L445 113.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;1;0"/></path>
-<path d="M565 113.0 L445 213.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M505.0 236 L315.0 236" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M505.0 236 L315.0 236" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></path>
-<path d="M315.0 236 L225.0 136" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M565 113.0 L620 113.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<rect x="20" y="90" width="110" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="75.0" y="117.5" text-anchor="middle" font-size="12.5" fill="#334155">用户提问</text>
-<rect x="165" y="90" width="120" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="225.0" y="117.5" text-anchor="middle" font-size="12.5" fill="#334155">messages[]</text>
-<rect x="320" y="90" width="90" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="365.0" y="117.5" text-anchor="middle" font-size="12.5" fill="#334155">LLM</text>
-<rect x="320" y="90" width="90" height="46" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;1;0"/></rect>
-<rect x="445" y="90" width="120" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="505.0" y="117.5" text-anchor="middle" font-size="12.5" fill="#334155">有 tool_use?</text>
-<rect x="445" y="90" width="120" height="46" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;1;0"/></rect>
-<rect x="445" y="190" width="120" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="505.0" y="217.5" text-anchor="middle" font-size="12.5" fill="#334155">执行 bash</text>
-<rect x="445" y="190" width="120" height="46" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="250" y="190" width="130" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="315.0" y="217.5" text-anchor="middle" font-size="12.5" fill="#334155">tool_result</text>
-<rect x="250" y="190" width="130" height="46" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="620" y="90" width="90" height="46" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="665.0" y="117.5" text-anchor="middle" font-size="12.5" fill="#334155">结束</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">messages</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1 条</text>
+<rect width="1180" height="458" fill="#f8fafc"/>
+<text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s01 · 循环：有 tool_use 就继续，没有就停</text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 5 步</text>
+<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
+<rect x="666" y="88" width="486" height="274" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">每轮输出</text>
+<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
+<path d="M131.1 136.5 L160.5 136.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M131.1 136.5 L160.5 136.5" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/></path>
+<path d="M261.2 136.5 L290.6 136.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M366.2 136.5 L395.5 136.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M366.2 136.5 L395.5 136.5" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></path>
+<path d="M496.3 136.5 L395.5 220.4" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M445.9 239.7 L286.4 239.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M445.9 239.7 L286.4 239.7" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;1;1;0;0"/></path>
+<path d="M286.4 239.7 L210.9 155.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M496.3 136.5 L542.5 136.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M496.3 136.5 L542.5 136.5" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></path>
+<rect x="38.8" y="117.2" width="92.3" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="85.0" y="140.5" text-anchor="middle" font-size="12" fill="#334155">用户提问</text>
+<rect x="38.8" y="117.2" width="92.3" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/></rect>
+<rect x="160.5" y="117.2" width="100.7" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="210.9" y="140.5" text-anchor="middle" font-size="12" fill="#334155">messages[]</text>
+<rect x="160.5" y="117.2" width="100.7" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/></rect>
+<rect x="290.6" y="117.2" width="75.5" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="328.4" y="140.5" text-anchor="middle" font-size="12" fill="#334155">LLM</text>
+<rect x="290.6" y="117.2" width="75.5" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></rect>
+<rect x="395.5" y="117.2" width="100.7" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="445.9" y="140.5" text-anchor="middle" font-size="12" fill="#334155">有 tool_use?</text>
+<rect x="395.5" y="117.2" width="100.7" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></rect>
+<rect x="395.5" y="201.1" width="100.7" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="445.9" y="224.4" text-anchor="middle" font-size="12" fill="#334155">执行 bash</text>
+<rect x="395.5" y="201.1" width="100.7" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;1;1;0;0"/></rect>
+<rect x="231.9" y="201.1" width="109.1" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="286.4" y="224.4" text-anchor="middle" font-size="12" fill="#334155">tool_result</text>
+<rect x="231.9" y="201.1" width="109.1" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;1;1;0;0"/></rect>
+<rect x="542.5" y="117.2" width="75.5" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="580.2" y="140.5" text-anchor="middle" font-size="12" fill="#334155">结束</text>
+<rect x="542.5" y="117.2" width="75.5" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/>
+<line x1="684" y1="320" x2="1134" y2="320" stroke="#e2e8f0"/>
+<text x="684" y="340" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="340" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/><text x="742" y="178" font-size="11" fill="#64748b">字符数</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">57</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;0;0;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="148" font-size="10" fill="#d97706">工具 1</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">__pycache__ app.py hello.py test_app.py</text>
+<line x1="684" y1="320" x2="1134" y2="320" stroke="#e2e8f0"/>
+<text x="684" y="340" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="340" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +2</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/><text x="742" y="212" font-size="11" fill="#64748b">system</text><text x="936" y="212" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">174</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;1;0;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">工具 1</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">__pycache__ app.py hello.py test_app.py</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="194" font-size="10" fill="#d97706">工具 2</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">def add(a, b): return a + b</text>
+<line x1="684" y1="320" x2="1134" y2="320" stroke="#e2e8f0"/>
+<text x="684" y="340" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="340" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">5<tspan fill="#d97706" font-size="11">  +2</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">结果</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">36 字符</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+1 条</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;1;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">工具 1</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">__pycache__ app.py hello.py test_app.py</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="194" font-size="10" fill="#94a3b8">工具 2</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">def add(a, b): return a + b</text>
+<rect x="684" y="227" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="227" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="240" font-size="10" fill="#d97706">工具 3</text>
+<text x="696" y="256" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">. [100%] 1 passed in 0.01s</text>
+<line x1="684" y1="320" x2="1134" y2="320" stroke="#e2e8f0"/>
+<text x="684" y="340" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="340" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">7<tspan fill="#d97706" font-size="11">  +2</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/><text x="742" y="144" font-size="11" fill="#64748b">messages</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3 条</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+2</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">工具 1</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">__pycache__ app.py hello.py test_app.py</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="194" font-size="10" fill="#94a3b8">工具 2</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">def add(a, b): return a + b</text>
+<rect x="684" y="227" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="227" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="240" font-size="10" fill="#94a3b8">工具 3</text>
+<text x="696" y="256" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">. [100%] 1 passed in 0.01s</text>
+<rect x="684" y="273" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="273" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="286" font-size="10" fill="#d97706">回复</text>
+<text x="696" y="302" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">目录里有 app.py 和 test_app.py；add(a,b) 返回 a+b；测试 …</text>
+<text x="1128" y="286" text-anchor="end" font-size="9.5" fill="#94a3b8">+9 字符</text>
+<line x1="684" y1="320" x2="1134" y2="320" stroke="#e2e8f0"/>
+<text x="684" y="340" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="340" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">8<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/><text x="742" y="178" font-size="11" fill="#64748b">字符数</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">454</text>
-<text x="936" y="192" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+397</text>
+<line x1="28" y1="376" x2="1152" y2="376" stroke="#e2e8f0"/>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/>
+<rect x="28" y="385" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="398" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="419" font-size="12" fill="#64748b">循环的起点：messages 里只有这一条</text>
+<text x="1152" y="398" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 05</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/><text x="742" y="212" font-size="11" fill="#64748b">system</text><text x="936" y="212" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">174</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;0;0;0;0"/>
+<rect x="28" y="385" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="398" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 工具结果写回</text>
+<text x="42" y="419" font-size="12" fill="#64748b">结果作为 user 消息追加，回到循环顶部</text>
+<text x="1152" y="398" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 05</text>
 </g>
-<line x1="28" y1="298" x2="952" y2="298" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="28" y="306" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="319" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 模型读到 1 条</text>
-<text x="42" y="342" font-size="12" fill="#64748b">要调用 bash</text>
-<text x="952" y="319" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;1;0;0;0"/>
+<rect x="28" y="385" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="398" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 工具结果写回</text>
+<text x="42" y="419" font-size="12" fill="#64748b">结果作为 user 消息追加，回到循环顶部</text>
+<text x="1152" y="398" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 05</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="28" y="306" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="319" font-size="13.5" font-weight="600" fill="#0f172a">bash 返回 36 字符</text>
-<text x="42" y="342" font-size="12" fill="#64748b">print("Hello, World!") Hello, World!</text>
-<text x="952" y="319" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;1;0;0"/>
+<rect x="28" y="385" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="398" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · 工具结果写回</text>
+<text x="42" y="419" font-size="12" fill="#64748b">结果作为 user 消息追加，回到循环顶部</text>
+<text x="1152" y="398" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 05</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="28" y="306" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="319" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 模型读到 3 条</text>
-<text x="42" y="342" font-size="12" fill="#64748b">不调工具，直接作答</text>
-<text x="952" y="319" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/>
+<rect x="28" y="385" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="398" font-size="13.5" font-weight="600" fill="#0f172a">第 4 轮 · 模型作答，循环结束</text>
+<text x="42" y="419" font-size="12" fill="#64748b">没有 tool_use → 退出循环</text>
+<text x="1152" y="398" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">05 / 05</text>
 </g>
-<rect x="28" y="368" width="924" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="368" width="306.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="336.0" y="368" width="306.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="644.0" y="368" width="306.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="5.10s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
+<rect x="28" y="442" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="442" width="222.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="1;0;0;0;0;0"/></rect>
+<rect x="252.8" y="442" width="222.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;1;0;0;0;0"/></rect>
+<rect x="477.6" y="442" width="222.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;1;0;0;0"/></rect>
+<rect x="702.4" y="442" width="222.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;1;0;0"/></rect>
+<rect x="927.2" y="442" width="222.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="10.00s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.4000;0.6000;0.8000;1.0000" values="0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.7;
-  var n = 3;
+  var n = 5;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";

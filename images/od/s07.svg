@@ -1,115 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 374" font-family="system-ui,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 366" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
-<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.10"/></filter>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
-<linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+<filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="980" height="374" fill="#f8fafc"/>
-<text x="28" y="34" font-size="17" font-weight="650" fill="#0f172a">s07 · 技能：用到时再加载</text>
-<text x="28" y="55" font-size="11.5" fill="#64748b" letter-spacing=".3">每帧一步 · 帧序来自真实运行 · 共 7 步</text>
-<line x1="28" y1="70" x2="952" y2="70" stroke="#e2e8f0"/>
-<rect x="726" y="84" width="226" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="742" y="110" font-size="11" fill="#64748b" letter-spacing="1.2">状态</text>
-<line x1="742" y1="118" x2="936" y2="118" stroke="#e2e8f0"/>
-<path d="M220 92.0 L260 92.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M350 92.0 L390 92.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M350 92.0 L390 92.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;1;0;0;1;0"/></path>
-<path d="M550 92.0 L590 92.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M660.0 114 L470.0 224" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M660.0 114 L470.0 224" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;1;1;0;0"/></path>
-<path d="M470.0 224 L305.0 114" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<rect x="30" y="70" width="190" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="125.0" y="96.5" text-anchor="middle" font-size="12.5" fill="#334155">system prompt（目录）</text>
-<rect x="260" y="70" width="90" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="305.0" y="96.5" text-anchor="middle" font-size="12.5" fill="#334155">LLM</text>
-<rect x="260" y="70" width="90" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;1;0;0;1;0"/></rect>
-<rect x="390" y="70" width="160" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="470.0" y="96.5" text-anchor="middle" font-size="12.5" fill="#334155">load_skill(name)</text>
-<rect x="390" y="70" width="160" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;1;0;0;1;0"/></rect>
-<rect x="590" y="70" width="140" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="660.0" y="96.5" text-anchor="middle" font-size="12.5" fill="#334155">SKILL.md 全文</text>
-<rect x="590" y="70" width="140" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;1;0;1;1;0;0"/></rect>
-<rect x="390" y="180" width="160" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="470.0" y="206.5" text-anchor="middle" font-size="12.5" fill="#334155">回到对话</text>
-<rect x="390" y="180" width="160" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;1;1;0;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">79</text>
+<rect width="1180" height="366" fill="#f8fafc"/>
+<text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s07 · 技能：用到时再加载</text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
+<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
+<rect x="666" y="88" width="486" height="182" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">技能加载</text>
+<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
+<path d="M201.6 118.1 L234.3 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M307.8 118.1 L340.4 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M471.0 118.1 L503.7 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M560.8 136.1 L405.7 225.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M560.8 136.1 L405.7 225.9" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
+<path d="M405.7 225.9 L271.0 136.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="46.5" y="100.2" width="155.1" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="124.1" y="122.1" text-anchor="middle" font-size="12" fill="#334155">system prompt（目录）</text>
+<rect x="234.3" y="100.2" width="73.5" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="271.0" y="122.1" text-anchor="middle" font-size="12" fill="#334155">LLM</text>
+<rect x="340.4" y="100.2" width="130.6" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="405.7" y="122.1" text-anchor="middle" font-size="12" fill="#334155">load_skill(name)</text>
+<rect x="503.7" y="100.2" width="114.3" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="560.8" y="122.1" text-anchor="middle" font-size="12" fill="#334155">SKILL.md 全文</text>
+<rect x="503.7" y="100.2" width="114.3" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
+<rect x="340.4" y="190.0" width="130.6" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="405.7" y="211.9" text-anchor="middle" font-size="12" fill="#334155">回到对话</text>
+<rect x="340.4" y="190.0" width="130.6" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="148" font-size="10" fill="#d97706">第 1 步</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">- agent-builder: Design and build AI agents for any do…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+848 字符</text>
+<line x1="684" y1="228" x2="1134" y2="228" stroke="#e2e8f0"/>
+<text x="684" y="248" font-size="11" fill="#64748b">已加载技能数</text>
+<text x="1134" y="248" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">79</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 步</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for any do…</text>
+<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+848 字符</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="194" font-size="10" fill="#d97706">第 2 步</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">--- · name: agent-builder · description: |</text>
+<line x1="684" y1="228" x2="1134" y2="228" stroke="#e2e8f0"/>
+<text x="684" y="248" font-size="11" fill="#64748b">已加载技能数</text>
+<text x="1134" y="248" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">79</text>
+<line x1="28" y1="284" x2="1152" y2="284" stroke="#e2e8f0"/>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
+<rect x="28" y="293" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="306" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · system 里的目录</text>
+<text x="42" y="327" font-size="12" fill="#64748b">- agent-builder: Design and build AI agents for any domain. Use when u</text>
+<text x="1152" y="306" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">79</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
+<rect x="28" y="293" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="306" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · load_skill(agent-builder)</text>
+<text x="42" y="327" font-size="12" fill="#64748b">---</text>
+<text x="1152" y="306" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/><text x="742" y="178" font-size="11" fill="#64748b">待执行</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2 个</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">结果</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4,266 字符</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+1 条</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">结果</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">681 字符</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+1 条</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">5,762</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+5,683</text>
-</g>
-<line x1="28" y1="286" x2="952" y2="286" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 模型读到 1 条</text>
-<text x="42" y="330" font-size="12" fill="#64748b">要调用 load_skill、bash</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：load_skill</text>
-<text x="42" y="330" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 2 个工具：bash</text>
-<text x="42" y="330" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">结果写回：2 条 tool_result</text>
-<text x="42" y="330" font-size="12" fill="#64748b">合成一条 user 消息，回到循环顶部</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">load_skill 返回 4,266 字符</text>
-<text x="42" y="330" font-size="12" fill="#64748b">--- name: code-review description: Perform thorough code reviews with </text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">05 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">bash 返回 681 字符</text>
-<text x="42" y="330" font-size="12" fill="#64748b">/root/notebooks/learn_harness/sandbox/s07: skills  /root/notebooks/lea</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">06 / 07</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/>
-<rect x="28" y="294" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 模型读到 3 条</text>
-<text x="42" y="330" font-size="12" fill="#64748b">不调工具，直接作答</text>
-<text x="952" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">07 / 07</text>
-</g>
-<rect x="28" y="356" width="924" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/></rect>
-<rect x="160.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/></rect>
-<rect x="292.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></rect>
-<rect x="424.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></rect>
-<rect x="556.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/></rect>
-<rect x="688.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/></rect>
-<rect x="820.0" y="356" width="130.0" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="11.90s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/></rect>
+<rect x="28" y="350" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="350" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="590.0" y="350" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.7;
-  var n = 7;
+  var n = 2;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";

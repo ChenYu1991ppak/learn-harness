@@ -1459,14 +1459,9 @@ print("目录真的被读出来了吗:", R["really_listed"])
 **机制动画**（单步帧，右侧状态面板随帧变化；可暂停后单步）
 {u['extra_md']}
 """)
+        # 一张图：左＝机制在循环中的位置，右＝该机制真正改变的内容，同帧同步。
+        # 不再拆成「流程图 + messages 图」两张。
         code(f"show_figure({tag!r})")
-        if tag in LOOP_UNITS:
-            md(f"""
-**messages 逐条增长**
-
-同一段运行，把每轮真正追加进 `messages` 的消息逐条摊开：前面是工具往返，最后是回答。
-""")
-            code(f"show_figure({tag + '-messages'!r})")
         code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
         code(cell_call(u["demo"], tag, "demo"))
         code(cell_call(u["ablation"], tag, "ab"))

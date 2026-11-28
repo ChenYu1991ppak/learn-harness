@@ -1,208 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 354" font-family="system-ui,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 412" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
-<filter id="sh" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.10"/></filter>
-<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
-<linearGradient id="bar" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+<filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="980" height="354" fill="#f8fafc"/>
-<text x="28" y="34" font-size="17" font-weight="650" fill="#0f172a">s06 · 子 agent：给子任务一段独立上下文</text>
-<text x="28" y="55" font-size="11.5" fill="#64748b" letter-spacing=".3">每帧一步 · 帧序来自真实运行 · 共 16 步</text>
-<line x1="28" y1="70" x2="952" y2="70" stroke="#e2e8f0"/>
-<rect x="726" y="84" width="226" height="186" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="742" y="110" font-size="11" fill="#64748b" letter-spacing="1.2">状态</text>
-<line x1="742" y1="118" x2="936" y2="118" stroke="#e2e8f0"/>
-<path d="M160 82.0 L200 82.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M300 82.0 L340 82.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M300 82.0 L340 82.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;1;0"/></path>
-<path d="M430 82.0 L470 82.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M640 82.0 L470 182.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M640 82.0 L470 182.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;0;0"/></path>
-<path d="M640 182.0 L470 82.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M640 182.0 L470 82.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;0;0"/></path>
-<path d="M555.0 204 L325.0 204" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<path d="M325.0 204 L95.0 104" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
-<rect x="30" y="60" width="130" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="95.0" y="86.5" text-anchor="middle" font-size="12.5" fill="#334155">父 messages</text>
-<rect x="200" y="60" width="100" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="250.0" y="86.5" text-anchor="middle" font-size="12.5" fill="#334155">父 LLM</text>
-<rect x="200" y="60" width="100" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;1;0"/></rect>
-<rect x="340" y="60" width="90" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="385.0" y="86.5" text-anchor="middle" font-size="12.5" fill="#334155">task</text>
-<rect x="340" y="60" width="90" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;1;0"/></rect>
-<rect x="470" y="60" width="170" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="555.0" y="86.5" text-anchor="middle" font-size="12.5" fill="#334155">子 messages（全新）</text>
-<rect x="470" y="60" width="170" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;0;0"/></rect>
-<rect x="470" y="160" width="170" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="555.0" y="186.5" text-anchor="middle" font-size="12.5" fill="#334155">子 LLM + 工具</text>
-<rect x="470" y="160" width="170" height="44" rx="10" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;0;0"/></rect>
-<rect x="250" y="160" width="150" height="44" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="325.0" y="186.5" text-anchor="middle" font-size="12.5" fill="#334155">只回最终文本</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">95</text>
+<rect width="1180" height="412" fill="#f8fafc"/>
+<text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s06 · 子 agent：给子任务一段独立上下文</text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 4 步</text>
+<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
+<rect x="666" y="88" width="486" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">父上下文每轮动作</text>
+<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
+<path d="M171.0 112.5 L208.2 112.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M301.4 112.5 L338.6 112.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M422.4 112.5 L459.7 112.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M618.0 112.5 L459.7 205.6" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M618.0 205.6 L459.7 112.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M538.8 226.1 L324.7 226.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<path d="M324.7 226.1 L110.5 133.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+<rect x="49.9" y="92.0" width="121.1" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="110.5" y="116.5" text-anchor="middle" font-size="12" fill="#334155">父 messages</text>
+<rect x="208.2" y="92.0" width="93.1" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="254.8" y="116.5" text-anchor="middle" font-size="12" fill="#334155">父 LLM</text>
+<rect x="208.2" y="92.0" width="93.1" height="41.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/></rect>
+<rect x="338.6" y="92.0" width="83.8" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="380.5" y="116.5" text-anchor="middle" font-size="12" fill="#334155">task</text>
+<rect x="338.6" y="92.0" width="83.8" height="41.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/></rect>
+<rect x="459.7" y="92.0" width="158.3" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="538.8" y="116.5" text-anchor="middle" font-size="12" fill="#334155">子 messages（全新）</text>
+<rect x="459.7" y="185.1" width="158.3" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="538.8" y="209.6" text-anchor="middle" font-size="12" fill="#334155">子 LLM + 工具</text>
+<rect x="254.8" y="185.1" width="139.7" height="41.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
+<text x="324.7" y="209.6" text-anchor="middle" font-size="12" fill="#334155">只回最终文本</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/>
+<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
+<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">572</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+477</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="148" font-size="10" fill="#d97706">第 1 轮</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">（作答）</text>
+<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
+<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11">  +3</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">572</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 轮</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（作答）</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="194" font-size="10" fill="#d97706">第 2 轮</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">task</text>
+<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
+<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +-1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">572</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/>
+<rect x="684" y="135" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="135" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="148" font-size="10" fill="#94a3b8">第 1 轮</text>
+<text x="696" y="164" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（作答）</text>
+<rect x="684" y="181" width="450" height="38" rx="7" fill="#f8fafc"/>
+<rect x="684" y="181" width="3" height="38" rx="1.5" fill="#e2e8f0"/>
+<text x="696" y="194" font-size="10" fill="#94a3b8">第 2 轮</text>
+<text x="696" y="210" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">task</text>
+<rect x="684" y="227" width="450" height="38" rx="7" fill="#fffbeb"/>
+<rect x="684" y="227" width="3" height="38" rx="1.5" fill="#d97706"/>
+<text x="696" y="240" font-size="10" fill="#d97706">第 3 轮</text>
+<text x="696" y="256" font-size="12" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">（作答）</text>
+<line x1="684" y1="274" x2="1134" y2="274" stroke="#e2e8f0"/>
+<text x="684" y="294" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1134" y="294" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">572</text>
+<line x1="28" y1="330" x2="1152" y2="330" stroke="#e2e8f0"/>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/>
+<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="373" font-size="12" fill="#64748b">工具池里有 5 个具名工具</text>
+<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 04</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="178" font-size="11" fill="#64748b">待执行</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2 个</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/>
+<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 作答，循环结束</text>
+<text x="42" y="373" font-size="12" fill="#64748b">没有 tool_use → 退出</text>
+<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 04</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2,883</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+2,311</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/>
+<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 查表分发</text>
+<text x="42" y="373" font-size="12" fill="#64748b">TOOL_HANDLERS[name] 取到处理函数</text>
+<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 04</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2,883</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/>
+<rect x="28" y="339" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="352" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · 作答，循环结束</text>
+<text x="42" y="373" font-size="12" fill="#64748b">没有 tool_use → 退出</text>
+<text x="1152" y="352" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 04</text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2,883</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2,883</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/><text x="742" y="178" font-size="11" fill="#64748b">待执行</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2 个</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">9,119</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+6,236</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">9,119</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">9,119</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">9,119</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/><text x="742" y="178" font-size="11" fill="#64748b">待执行</text><text x="936" y="178" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2 个</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">10,776</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+1,657</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/><text x="742" y="144" font-size="11" fill="#64748b">结果</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2,214 字符</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+1 条</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/><text x="742" y="144" font-size="11" fill="#64748b">字符数</text><text x="936" y="144" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3,250</text>
-<text x="936" y="158" text-anchor="end" font-size="10.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#d97706">+-7,526</text>
-</g>
-<line x1="28" y1="266" x2="952" y2="266" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 模型读到 1 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">要调用 task</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 模型读到 1 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">要调用 bash、bash</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">04 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">结果写回：2 条 tool_result</text>
-<text x="42" y="310" font-size="12" fill="#64748b">合成一条 user 消息，回到循环顶部</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">05 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · 模型读到 3 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">要调用 bash、bash</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">06 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">07 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">08 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">结果写回：2 条 tool_result</text>
-<text x="42" y="310" font-size="12" fill="#64748b">合成一条 user 消息，回到循环顶部</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">09 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 4 轮 · 模型读到 5 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">要调用 bash、bash</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">10 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">11 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">本轮第 1 个工具：bash</text>
-<text x="42" y="310" font-size="12" fill="#64748b">一次请求里有 2 个 tool_use</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">12 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">结果写回：2 条 tool_result</text>
-<text x="42" y="310" font-size="12" fill="#64748b">合成一条 user 消息，回到循环顶部</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">13 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 5 轮 · 模型读到 7 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">不调工具，直接作答</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">14 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">task 返回 2,214 字符</text>
-<text x="42" y="310" font-size="12" fill="#64748b">## Findings  ### 1. Testing framework **pytest** — the only testing fr</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">15 / 16</text>
-</g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
-<rect x="28" y="274" width="3" height="16" rx="1.5" fill="#2563eb"/>
-<text x="42" y="287" font-size="13.5" font-weight="600" fill="#0f172a">第 6 轮 · 模型读到 3 条</text>
-<text x="42" y="310" font-size="12" fill="#64748b">不调工具，直接作答</text>
-<text x="952" y="287" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">16 / 16</text>
-</g>
-<rect x="28" y="336" width="924" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="85.8" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="143.5" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="201.2" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="259.0" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="316.8" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="374.5" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="432.2" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
-<rect x="490.0" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
-<rect x="547.8" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
-<rect x="605.5" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
-<rect x="663.2" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
-<rect x="721.0" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
-<rect x="778.8" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
-<rect x="836.5" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
-<rect x="894.2" y="336" width="55.8" height="3" rx="1.5" fill="url(#bar)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="27.20s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
+<rect x="28" y="396" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="28.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="1;0;0;0;0"/></rect>
+<rect x="309.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;1;0;0;0"/></rect>
+<rect x="590.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;1;0;0"/></rect>
+<rect x="871.0" y="396" width="279.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="8.00s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.5000;0.7500;1.0000" values="0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
   var STEP = 1.7;
-  var n = 16;
+  var n = 4;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";

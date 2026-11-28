@@ -79,7 +79,74 @@ def frames_s01(unit, micro):
     return fr
 
 
-def build(tag, unit, frames, panel_title):
+
+def frames_s02(unit, micro):
+    """教学目标：每轮选了哪些工具。只显示名字，参数与结果一律省略。"""
+    # 轮次边界只能靠「每次模型调用看到的快照」切，不能靠正文里的文本块
+    snaps = micro["seen"] + [micro["final"]]
+    rounds = []
+    for i in range(len(micro["seen"])):
+        before = {(m["role"], m["kind"], m["text"]) for m in snaps[i]}
+        added = [m for m in snaps[i + 1]
+                 if (m["role"], m["kind"], m["text"]) not in before]
+        names = [m["name"] for m in added if m["kind"] == "tool_use"]
+        rounds.append(names or ["（作答）"])
+    seen = [len(s) for s in micro["seen"]]
+    fr = [{"active": ["l"], "title": "用户提问", "note": "工具池里有 5 个具名工具",
+           "count": seen[0], "rows": []}]
+    for i, names in enumerate(rounds):
+        last = names == ["（作答）"]
+        fmap = unit.get("fig_map", {})
+        picked = [fmap[n] for n in names if n in fmap]
+        fr.append({
+            "active": (["d"] + picked) if not last else ["o"],
+            "title": f"第 {i+1} 轮 · " + ("作答，循环结束" if last else "查表分发"),
+            "note": ("没有 tool_use → 退出" if last else
+                     ("一次请求里 %d 个 tool_use，按原序逐个执行" % len(names) if len(names) > 1
+                      else "TOOL_HANDLERS[name] 取到处理函数")),
+            "count": len(micro["final"]) if last else seen[i + 1],
+            "rows": [("tool", " · ".join(n)) for n in rounds[:i + 1]],
+        })
+    return fr
+
+
+def frames_s03(unit, micro):
+    """教学目标：同一个命令依次过三道闸门，看每道闸门的真实判定内容。"""
+    steps = micro["steps"]
+    fr = []
+    rows = []
+    for i, st in enumerate(steps):
+        if st["deny"]:
+            active, verdict = ["g1"], "闸门1 拒绝表命中"
+            detail = st["deny"]
+        elif st["rule"]:
+            active, verdict = ["g2", "g3"], "闸门2 规则命中 → 闸门3 审批"
+            detail = f'{st["rule"]} · 回答 {st["asked"]}'
+        else:
+            active, verdict = ["x"], "三道全过 → 执行"
+            detail = "无命中"
+        rows = rows + [("tool", f'{st["command"]} → {detail}')]
+        fr.append({"active": active, "title": f"命令 {i+1} · {verdict}",
+                   "note": st["command"], "count": i + 1, "rows": rows})
+    return fr
+
+
+
+def frames_steps(unit, micro):
+    """通用：每步把该机制真正改变的内容追加一行，最新一步高亮。"""
+    steps = micro["steps"]
+    tool_ids = unit["fig_tool"]
+    fr, rows = [], []
+    for i, st in enumerate(steps):
+        body = " · ".join(str(x) for x in st["lines"] if str(x).strip())
+        rows = rows + [("tool", body)]
+        fr.append({"active": tool_ids, "title": f"第 {i+1} 步 · {st['label']}",
+                   "note": str(st["lines"][0])[:70] if st["lines"] else "",
+                   "count": i + 1, "rows": rows})
+    return fr
+
+
+def build(tag, unit, frames, panel_title, row_label="工具 {}", count_label="messages 实际条数"):
     nodes, edges = unit["layout"]["nodes"], unit["layout"]["edges"]
     maxx = max(x + w for _, _, x, _, w, _ in nodes)
     maxy = max(y + h for _, _, _, y, _, h in nodes)
@@ -148,7 +215,7 @@ def build(tag, unit, frames, panel_title):
             fill = WARM_SOFT if newest else PAPER
             s.append(f'<rect x="{PX+18}" y="{yy-15}" width="{PW-36}" height="38" rx="7" fill="{fill}"/>')
             s.append(f'<rect x="{PX+18}" y="{yy-15}" width="3" height="38" rx="1.5" fill="{bar}"/>')
-            tag_txt = "回复" if kind == "reply" else f"工具 {j+1}"
+            tag_txt = "回复" if kind == "reply" else row_label.format(j+1)
             s.append(f'<text x="{PX+30}" y="{yy-2}" font-size="10" fill="{WARM if newest else FAINT}">{esc(tag_txt)}</text>')
             s.append(f'<text x="{PX+30}" y="{yy+14}" font-size="12" font-family="{MONO}" fill="{INK if newest else MUTED}">{esc(body)}</text>')
             if rest:
@@ -159,7 +226,7 @@ def build(tag, unit, frames, panel_title):
         prev = frames[i - 1]["count"] if i else None
         delta = "" if prev is None or f["count"] == prev else f"  +{f['count']-prev}"
         s.append(f'<line x1="{PX+18}" y1="{cy-16}" x2="{PX+PW-18}" y2="{cy-16}" stroke="{LINE}"/>')
-        s.append(f'<text x="{PX+18}" y="{cy+4}" font-size="11" fill="{MUTED}">messages 实际条数</text>')
+        s.append(f'<text x="{PX+18}" y="{cy+4}" font-size="11" fill="{MUTED}">{esc(count_label)}</text>')
         s.append(f'<text x="{PX+PW-18}" y="{cy+4}" text-anchor="end" font-size="14" font-family="{MONO}" fill="{INK}">{f["count"]}<tspan fill="{WARM}" font-size="11">{esc(delta)}</tspan></text>')
         s.append("</g>")
 
@@ -193,11 +260,34 @@ def main(tags):
     for u in bt.UNITS:
         if u["tag"] not in micro or (tags and u["tag"] not in tags):
             continue
-        fr = frames_s01(u, micro[u["tag"]])
-        p = OUT / f"{u['tag']}.svg"
-        p.write_text(build(u["tag"], u, fr, "每轮输出"))
+        tag = u["tag"]
+        CFG = {
+            "s01": (frames_s01, "每轮输出", "工具 {}", "messages 实际条数"),
+            "s02": (frames_s02, "每轮选中的工具", "第 {} 轮", "messages 实际条数"),
+            "s03": (frames_s03, "闸门判定", "命令 {}", "已判定命令数"),
+            "s04": (frames_steps, "Hook 触发顺序", "第 {} 个", "已触发 hook"),
+            "s06": (frames_s02, "父上下文每轮动作", "第 {} 轮", "messages 实际条数"),
+            "s15": (frames_s02, "每轮选中的工具", "第 {} 轮", "messages 实际条数"),
+            "s05": (frames_steps, "计划清单", "第 {} 次", "已更新计划次数"),
+            "s07": (frames_steps, "技能加载", "第 {} 步", "已加载技能数"),
+            "s08": (frames_steps, "上下文条目", "第 {} 步", "压缩步骤"),
+            "s09": (frames_steps, "记忆文件", "第 {} 步", "记忆条数"),
+            "s10": (frames_steps, "任务状态", "第 {} 步", "已处理任务"),
+            "s11": (frames_steps, "后台任务", "第 {} 步", "后台任务数"),
+            "s12": (frames_steps, "定时 job", "第 {} 步", "已交付 prompt"),
+            "s13": (frames_steps, "认领结果", "第 {} 步", "认领尝试"),
+            "s14": (frames_steps, "工具池", "第 {} 步", "并入工具数"),
+            "s16": (frames_steps, "journal 与续跑", "第 {} 步", "运行次数"),
+            "s17": (frames_steps, "判断器判定", "第 {} 次", "判定次数"),
+        }
+        if tag not in CFG:
+            continue
+        fn, title, rl, cl = CFG[tag]
+        fr = fn(u, micro[tag])
+        p = OUT / f"{tag}.svg"
+        p.write_text(build(tag, u, fr, title, rl, cl))
         add_figure_controls.inject(p)
-        print(f"{u['tag']}: {len(fr)} 帧, {len(fr[-1]['rows'])} 行内容")
+        print(f"{tag}: {len(fr)} 帧, {len(fr[-1]['rows'])} 行内容")
 
 
 if __name__ == "__main__":

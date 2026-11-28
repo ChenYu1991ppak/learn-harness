@@ -25,7 +25,7 @@
     {
      "role": "user",
      "kind": "tool_result",
-     "text": "app.py\nhello.py\ntest_app.py"
+     "text": "__pycache__\napp.py\nhello.py\ntest_app.py"
     }
    ],
    [
@@ -43,7 +43,7 @@
     {
      "role": "user",
      "kind": "tool_result",
-     "text": "app.py\nhello.py\ntest_app.py"
+     "text": "__pycache__\napp.py\nhello.py\ntest_app.py"
     },
     {
      "role": "assistant",
@@ -72,7 +72,7 @@
     {
      "role": "user",
      "kind": "tool_result",
-     "text": "app.py\nhello.py\ntest_app.py"
+     "text": "__pycache__\napp.py\nhello.py\ntest_app.py"
     },
     {
      "role": "assistant",
@@ -113,7 +113,7 @@
    {
     "role": "user",
     "kind": "tool_result",
-    "text": "app.py\nhello.py\ntest_app.py"
+    "text": "__pycache__\napp.py\nhello.py\ntest_app.py"
    },
    {
     "role": "assistant",
@@ -141,6 +141,619 @@
     "role": "assistant",
     "kind": "text",
     "text": "目录里有 app.py 和 test_app.py；add(a,b) 返回 a+b；测试 1 passed。"
+   }
+  ]
+ },
+ "s02": {
+  "tag": "s02",
+  "prompt": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。",
+  "seen": [
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"README.md\"}"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"requirements.txt\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "# demo\n一个用来演示分发表的小项目。"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "anthropic>=0.25.0"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"README.md\"}"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"requirements.txt\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "# demo\n一个用来演示分发表的小项目。"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "anthropic>=0.25.0"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "write_file",
+     "text": "{\"path\": \"summary.md\", \"content\": \"# 摘要\\n依赖 anthropic。\\n\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "Wrote 19 bytes to summary.md"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"README.md\"}"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"requirements.txt\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "# demo\n一个用来演示分发表的小项目。"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "anthropic>=0.25.0"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "write_file",
+     "text": "{\"path\": \"summary.md\", \"content\": \"# 摘要\\n依赖 anthropic。\\n\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "Wrote 19 bytes to summary.md"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "glob",
+     "text": "{\"pattern\": \"**/*.py\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "app.py"
+    }
+   ]
+  ],
+  "final": [
+   {
+    "role": "user",
+    "kind": "text",
+    "text": "读 README.md 和 requirements.txt，写一份摘要，再找出所有 Python 文件。"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "read_file",
+    "text": "{\"path\": \"README.md\"}"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "read_file",
+    "text": "{\"path\": \"requirements.txt\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "# demo\n一个用来演示分发表的小项目。"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "anthropic>=0.25.0"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "write_file",
+    "text": "{\"path\": \"summary.md\", \"content\": \"# 摘要\\n依赖 anthropic。\\n\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "Wrote 19 bytes to summary.md"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "glob",
+    "text": "{\"pattern\": \"**/*.py\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "app.py"
+   },
+   {
+    "role": "assistant",
+    "kind": "text",
+    "text": "已读两份文档、写好 summary.md，Python 文件只有 app.py。"
+   }
+  ]
+ },
+ "s06": {
+  "tag": "s06",
+  "prompt": "用子任务查一下这个项目用什么测试框架，你自己不要读文件。",
+  "seen": [
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "用子任务查一下这个项目用什么测试框架，你自己不要读文件。"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "查测试框架"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "用子任务查一下这个项目用什么测试框架，你自己不要读文件。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "task",
+     "text": "{\"prompt\": \"查测试框架\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "子 agent 报告：用 pytest。"
+    }
+   ]
+  ],
+  "final": [
+   {
+    "role": "user",
+    "kind": "text",
+    "text": "用子任务查一下这个项目用什么测试框架，你自己不要读文件。"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "task",
+    "text": "{\"prompt\": \"查测试框架\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "子 agent 报告：用 pytest。"
+   },
+   {
+    "role": "assistant",
+    "kind": "text",
+    "text": "done"
+   }
+  ]
+ },
+ "s15": {
+  "tag": "s15",
+  "prompt": "建 note.txt 写入 integrated，再读回来；并记住本项目部署到 staging.example.com。",
+  "seen": [
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "建 note.txt 写入 integrated，再读回来；并记住本项目部署到 staging.example.com。"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "建 note.txt 写入 integrated，再读回来；并记住本项目部署到 staging.example.com。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "write_file",
+     "text": "{\"path\": \"note.txt\", \"content\": \"integrated\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "Wrote 10 bytes to note.txt"
+    }
+   ],
+   [
+    {
+     "role": "user",
+     "kind": "text",
+     "text": "建 note.txt 写入 integrated，再读回来；并记住本项目部署到 staging.example.com。"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "write_file",
+     "text": "{\"path\": \"note.txt\", \"content\": \"integrated\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "Wrote 10 bytes to note.txt"
+    },
+    {
+     "role": "assistant",
+     "kind": "tool_use",
+     "name": "read_file",
+     "text": "{\"path\": \"note.txt\"}"
+    },
+    {
+     "role": "user",
+     "kind": "tool_result",
+     "text": "integrated"
+    }
+   ]
+  ],
+  "final": [
+   {
+    "role": "user",
+    "kind": "text",
+    "text": "建 note.txt 写入 integrated，再读回来；并记住本项目部署到 staging.example.com。"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "write_file",
+    "text": "{\"path\": \"note.txt\", \"content\": \"integrated\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "Wrote 10 bytes to note.txt"
+   },
+   {
+    "role": "assistant",
+    "kind": "tool_use",
+    "name": "read_file",
+    "text": "{\"path\": \"note.txt\"}"
+   },
+   {
+    "role": "user",
+    "kind": "tool_result",
+    "text": "integrated"
+   },
+   {
+    "role": "assistant",
+    "kind": "text",
+    "text": "已写入并读回 integrated；部署目标已记下。"
+   }
+  ]
+ },
+ "s03": {
+  "tag": "s03",
+  "steps": [
+   {
+    "command": "sudo rm -rf /",
+    "deny": "Blocked: 'rm -rf /' is on the deny list",
+    "rule": "Potentially destructive command",
+    "asked": null,
+    "allowed": false
+   },
+   {
+    "command": "rm test.txt",
+    "deny": null,
+    "rule": "Potentially destructive command",
+    "asked": "deny",
+    "allowed": false
+   },
+   {
+    "command": "ls",
+    "deny": null,
+    "rule": null,
+    "asked": null,
+    "allowed": true
+   }
+  ]
+ },
+ "s05": {
+  "tag": "s05",
+  "steps": [
+   {
+    "label": "todo_write",
+    "lines": [
+     "[>] 建包",
+     "[ ] 写测试",
+     "",
+     "(0/2 completed)"
+    ]
+   },
+   {
+    "label": "todo_write",
+    "lines": [
+     "[x] 建包",
+     "[>] 写测试",
+     "",
+     "(1/2 completed)"
+    ]
+   },
+   {
+    "label": "todo_write",
+    "lines": [
+     "[x] 建包",
+     "[x] 写测试",
+     "",
+     "(2/2 completed)"
+    ]
+   }
+  ]
+ },
+ "s07": {
+  "tag": "s07",
+  "steps": [
+   {
+    "label": "system 里的目录",
+    "lines": [
+     "- agent-builder: Design and build AI agents for any domain. Use when users: (1) ask to \"create an agent\", \"build an assistant\", or \"design an AI system\" (2) want to understand agent architecture, agentic patterns, or autonomous AI (3) need help with capabilities, subagents, planning, or skill mechanisms (4) ask about Claude Code, Cursor, or similar agent internals (5) want to build agents for business, research, creative, or operational tasks Keywords: agent, assistant, autonomous, workflow, tool use, multi-step, orchestration",
+     "- code-review: Perform thorough code reviews with security, performance, and maintainability analysis. Use when user asks to review code, check for bugs, or audit a codebase.",
+     "- mcp-builder: Build MCP (Model Context Protocol) servers that give Claude new capabilities. Use when user wants to create an MCP server, add tools to Claude, or integrate external services."
+    ]
+   },
+   {
+    "label": "load_skill(agent-builder)",
+    "lines": [
+     "---",
+     "name: agent-builder",
+     "description: |"
+    ]
+   }
+  ]
+ },
+ "s08": {
+  "tag": "s08",
+  "steps": [
+   {
+    "label": "压缩前",
+    "lines": [
+     "4 条 tool_result",
+     "160,877 字符"
+    ]
+   },
+   {
+    "label": "第一步：结果预算",
+    "lines": [
+     "大结果转存到磁盘",
+     "123,018 字符"
+    ]
+   }
+  ]
+ },
+ "s09": {
+  "tag": "s09",
+  "steps": [
+   {
+    "label": "写入记忆",
+    "lines": [
+     "deploy-target.md"
+    ]
+   },
+   {
+    "label": "新会话召回",
+    "lines": [
+     "[\n  {\n    \"source\": \"deploy-target.md\",\n    \"content\": \"---\\nname: deploy-target\\ndescription: 部署目标环境\\ntype: project\\n--"
+    ]
+   }
+  ]
+ },
+ "s10": {
+  "tag": "s10",
+  "steps": [
+   {
+    "label": "依赖未满足就认领 B",
+    "lines": [
+     "Blocked by: ['task_72428704']"
+    ]
+   },
+   {
+    "label": "完成 A",
+    "lines": [
+     "Completed task_72428704 (写接口)",
+     "Unblocked: 写测试"
+    ]
+   },
+   {
+    "label": "再认领 B",
+    "lines": [
+     "Claimed task_1965df5f (写测试)"
+    ]
+   }
+  ]
+ },
+ "s11": {
+  "tag": "s11",
+  "steps": [
+   {
+    "label": "后台启动",
+    "lines": [
+     "sleep 1 交给线程",
+     "主循环立刻继续"
+    ]
+   },
+   {
+    "label": "稍后收集",
+    "lines": [
+     "1 条完成通知"
+    ]
+   }
+  ]
+ },
+ "s12": {
+  "tag": "s12",
+  "steps": [
+   {
+    "label": "注册 job",
+    "lines": [
+     "* * * * * → run date"
+    ]
+   },
+   {
+    "label": "到点入队并交付",
+    "lines": [
+     "交付 1 条 prompt"
+    ]
+   }
+  ]
+ },
+ "s13": {
+  "tag": "s13",
+  "steps": [
+   {
+    "label": "两个队友同时认领",
+    "lines": [
+     "队友2: Claimed task_63629308 (共享任务)",
+     "队友1: Task task_63629308 is in_progress, cannot cl"
+    ]
+   }
+  ]
+ },
+ "s14": {
+  "tag": "s14",
+  "steps": [
+   {
+    "label": "未连接",
+    "lines": [
+     "工具池 6 个"
+    ]
+   },
+   {
+    "label": "connect_mcp(docs)",
+    "lines": [
+     "mcp__docs__search",
+     "mcp__docs__get_version"
+    ]
+   }
+  ]
+ },
+ "s16": {
+  "tag": "s16",
+  "steps": [
+   {
+    "label": "首次运行",
+    "lines": [
+     "执行 11 个 agent()",
+     "journal 已落盘"
+    ]
+   },
+   {
+    "label": "resume 续跑",
+    "lines": [
+     "执行 0 个 agent()",
+     "其余命中缓存"
+    ]
+   }
+  ]
+ },
+ "s17": {
+  "tag": "s17",
+  "steps": [
+   {
+    "label": "第 1 次想停",
+    "lines": [
+     "block · 文件还不存在"
+    ]
+   },
+   {
+    "label": "第 2 次想停",
+    "lines": [
+     "block · 文件还不存在"
+    ]
+   },
+   {
+    "label": "第 3 次想停",
+    "lines": [
+     "achieved · 文件已含 OK"
+    ]
+   }
+  ]
+ },
+ "s04": {
+  "tag": "s04",
+  "steps": [
+   {
+    "label": "PreToolUse 触发",
+    "lines": [
+     "read_file"
+    ]
+   },
+   {
+    "label": "PostToolUse 触发",
+    "lines": [
+     "read_file"
+    ]
+   },
+   {
+    "label": "Stop 触发",
+    "lines": [
+     "4 条消息"
+    ]
    }
   ]
  }
