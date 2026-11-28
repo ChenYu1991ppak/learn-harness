@@ -4,41 +4,41 @@
 <text x="20" y="28" font-size="16" font-weight="600" fill="#0f172a">s09 · 记忆：跨会话留下来</text>
 <text x="740" y="28" font-size="11" fill="#94a3b8" text-anchor="end">帧序来自真实运行 · 2 步循环</text>
 <line x1="150" y1="92.0" x2="190" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="150" y1="92.0" x2="190" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></line>
+<line x1="150" y1="92.0" x2="190" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="310" y1="92.0" x2="350" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="310" y1="92.0" x2="350" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="490" y1="92.0" x2="530" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="490" y1="92.0" x2="530" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="490" y1="92.0" x2="530" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="580.0" y1="114" x2="420.0" y2="224" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="580.0" y1="114" x2="420.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="580.0" y1="114" x2="420.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="420.0" y1="224" x2="250.0" y2="224" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="420.0" y1="224" x2="250.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="420.0" y1="224" x2="250.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="250.0" y1="224" x2="90.0" y2="114" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="250.0" y1="224" x2="90.0" y2="114" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <rect x="30" y="70" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="30" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="30" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="90.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">本轮对话</text>
 <rect x="190" y="70" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="190" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="190" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="250.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">提取记忆</text>
 <rect x="350" y="70" width="140" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="350" y="70" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="350" y="70" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="420.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">.memory/ 文件</text>
 <rect x="530" y="70" width="100" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="530" y="70" width="100" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="530" y="70" width="100" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="580.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">索引</text>
 <rect x="350" y="180" width="140" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="350" y="180" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="350" y="180" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="420.0" y="207.0" text-anchor="middle" font-size="13" fill="#334155">相关性选择</text>
 <rect x="190" y="180" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="190" y="180" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="190" y="180" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="250.0" y="207.0" text-anchor="middle" font-size="13" fill="#334155">召回正文</text>
 <line x1="20" y1="254" x2="740" y2="254" stroke="#e2e8f0"/>
-<text x="20" y="276" font-size="13" fill="#475569" opacity="0">第 1 轮：模型返回 write_memory_file<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">步骤 1：存入一条记忆<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
 <text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">1/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
-<text x="20" y="276" font-size="13" fill="#475569" opacity="0">执行 load_memories → [
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">步骤 2：load_memories [
   {
     &quot;source&quot;: &quot;deploy-target.md&quot;,
-  …<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
+<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 <text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">2/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 </svg>

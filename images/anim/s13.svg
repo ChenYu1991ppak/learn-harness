@@ -8,31 +8,31 @@
 <line x1="150" y1="192.0" x2="230" y2="137.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="150" y1="192.0" x2="230" y2="137.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="350" y1="137.0" x2="420" y2="137.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="350" y1="137.0" x2="420" y2="137.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="350" y1="137.0" x2="420" y2="137.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="540" y1="137.0" x2="600" y2="137.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="540" y1="137.0" x2="600" y2="137.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="540" y1="137.0" x2="600" y2="137.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="665.0" y1="159" x2="95.0" y2="104" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="665.0" y1="159" x2="95.0" y2="104" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="665.0" y1="159" x2="95.0" y2="214" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="665.0" y1="159" x2="95.0" y2="214" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <rect x="40" y="60" width="110" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="40" y="60" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="40" y="60" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="95.0" y="87.0" text-anchor="middle" font-size="13" fill="#334155">队友 A</text>
 <rect x="40" y="170" width="110" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="40" y="170" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="40" y="170" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="95.0" y="197.0" text-anchor="middle" font-size="13" fill="#334155">队友 B</text>
 <rect x="230" y="115" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="230" y="115" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="230" y="115" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="290.0" y="142.0" text-anchor="middle" font-size="13" fill="#334155">原子认领</text>
 <rect x="420" y="115" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="420" y="115" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="420" y="115" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="480.0" y="142.0" text-anchor="middle" font-size="13" fill="#334155">共享任务</text>
 <rect x="600" y="115" width="130" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="600" y="115" width="130" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="600" y="115" width="130" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="665.0" y="142.0" text-anchor="middle" font-size="13" fill="#334155">MessageBus</text>
 <line x1="20" y1="244" x2="740" y2="244" stroke="#e2e8f0"/>
-<text x="20" y="266" font-size="13" fill="#475569" opacity="0">第 1 轮：模型返回 claim_task<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
+<text x="20" y="266" font-size="13" fill="#475569" opacity="0">步骤 1：两个队友同时认领<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
 <text x="740" y="266" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">1/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
-<text x="20" y="266" font-size="13" fill="#475569" opacity="0">执行 claim → 1 个成功<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
+<text x="20" y="266" font-size="13" fill="#475569" opacity="0">步骤 2：claim 1 个成功<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 <text x="740" y="266" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">2/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 </svg>

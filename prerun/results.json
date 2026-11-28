@@ -19,10 +19,10 @@
     "kind": "turn",
     "n": 2,
     "tools": [],
-    "text": "Created `hello.py` in `/root/notebooks/learn_harness/sandbox/s01` containing `print(\"Hello, World!\")` and ran it with Python 3. Output:\n\n```\nHello, World!\n```"
+    "text": "Created `hello.py` with `print(\"Hello, World!\")` and ran it — output: `Hello, World!`"
    }
   ],
-  "final": "Created `hello.py` in `/root/notebooks/learn_harness/sandbox/s01` containing `print(\"Hello, World!\")` and ran it with Python 3. Output:\n\n```\nHello, World!\n```",
+  "final": "Created `hello.py` with `print(\"Hello, World!\")` and ran it — output: `Hello, World!`",
   "created": true,
   "source": "print(\"Hello, World!\")\n",
   "turns": 2
@@ -46,7 +46,7 @@
      "read_file",
      "read_file"
     ],
-    "text": "I'll read both files first."
+    "text": "I'll start by reading both files."
    },
    {
     "kind": "tool",
@@ -64,20 +64,6 @@
     "kind": "turn",
     "n": 2,
     "tools": [
-     "write_file"
-    ],
-    "text": ""
-   },
-   {
-    "kind": "tool",
-    "name": "write_file",
-    "args": "{'content': '# s02 — Tool Use: Summary\\n\\n## README.md — what this chapter covers\\n\\n**Core idea:** adding a new tool costs one line. The agent loop from s01 stays untouched;\\nnew tools are registered in a dispatch map.\\n\\n### The problem with bash-only\\ns01\\'s agent had just `bash`. Reading a file meant `cat`, writing meant `echo \"...\" > file.py`,\\nediting meant `sed`. The model had to translate intent into shell syntax, wasting tokens and\\ninviting quoting/escaping mistakes. The dedicated tools add **no new raw capability** — they\\nimprove the *interface* between model and harness:\\n\\n- Model passes structured args (`path`) instead of stringly-typed shell commands.\\n- The harness sees named operations + structured params, not an opaque command string —\\n  which is what lets s03 decide allow/deny per tool and path, and s04 log at a unified hook.\\n\\n### Global view: tool dispatch\\ns01\\'s loop is fully preserved (LLM call, `tool_use` block check, message append). The single\\nchange is at the tool-execution line: `run_bash()` became a lookup\\n`TOOL_HANDLERS[block.name]()`.\\n\\nAdding a tool = two things:\\n1. **Define it** — add an entry to the `TOOLS` array (JSON schema describing what the model can do).\\n2. **Register a handler** — add a mapping in the `TOOL_HANDLERS` dict.\\n\\n### From 1 tool to 5\\n`bash`, `read_file`, `write_file`, `edit_file`, `glob` — each with its own implementation\\nfunction (`run_bash`, `run_read`, `run_write`, `run_edit`, `run_glob`).\\n\\n```python\\nTOOL_HANDLERS = {\\n    \"bash\":       run_bash,\\n    \"read_file\":  run_read,\\n    \"write_file\": run_write,\\n    \"edit_file\":  run_edit,\\n    \"glob\":       run_glob,\\n}\\n\\n# only change inside the loop — hardcoded run_bash became a table lookup:\\nfor block in tool_calls:\\n    handler = TOOL_HANDLERS[block.name]    # lookup\\n    output = handler(**block.input)        # call\\n    results.append(...)\\n```\\n\\n### Multiple tool calls\\nThe model often returns several `tool_use` blocks at once (e.g. \"read a.py and b.py, then list\\nall .py files\"). These are executed one by one in their original order in `response.content`.\\n\\n### Cheat sheet\\n| Concept | In one line |\\n|---|---|\\n| TOOL_HANDLERS | tool name → handler dict. New tool = one more mapping |\\n| Tool definition | JSON schema telling the model \"what I can do\" |\\n| Multi-tool call | model may return several `tool_use` blocks; run in original order |\\n| Loop unchanged | s01\\'s `while True` loop not touched at all |\\n\\n### Changes vs s01\\n| Component | Before (s01) | After (s02) |\\n|---|---|---|\\n| Tool count | 1 (bash) | 5 (+read, write, edit, glob) |\\n| Tool execution | hardcoded `run_bash()` | TOOL_HANDLERS lookup dispatch |\\n| Path safety | none | `safe_path` check (file tools only) |\\n| Loop | `while True` + `tool_use` block | identical to s01 |\\n\\n### Try it\\n```sh\\ncd learn-claude-code\\npython s02_tool_use/code.py\\n```\\nSuggested prompts:\\n1. `Read the file README.md and tell me what this project is about`\\n2. `Create a file called test.py that prints \"hello\", then read it back`\\n3. `Find all Python files in this directory`\\n4. `Read both README.md and requirements.txt, then create a summary file`\\n\\nWatch: when does the model call one tool vs. many? Are multi-call order and results correct?\\n\\n### Next up\\nFile tools are guarded by `safe_path`, but bash is not — `rm -rf /` still runs.\\n**s03 Permission** adds a gate before tool execution: is this safe? does it need approval?\\n\\n---\\n\\n## requirements.txt — dependencies\\n\\n| Package | Constraint | Purpose (in this project) |\\n|---|---|---|\\n| `anthropic` | `>=0.25.0` | Anthropic Python SDK — client, messages, tool-use blocks |\\n| `python-dotenv` | `>=1.0.0` | Loads `ANTHROPIC_API_KEY` and friends from a `.env` file |\\n| `pyyaml` | `>=6.0` | YAML parsing (used by later chapters\\' config/permission files) |\\n\\nAll are minimum-version pins only (`>=`), no upper bounds.\\n\\n## Install & run\\n\\n```sh\\npip install -r requirements.txt\\ncp .env.example .env   # then set ANTHROPIC_API_KEY\\npython code.py\\n```\\n', 'path': 'SUMMARY.md'}",
-    "out": "Wrote 3926 bytes to SUMMARY.md"
-   },
-   {
-    "kind": "turn",
-    "n": 3,
-    "tools": [
      "bash"
     ],
     "text": ""
@@ -85,14 +71,42 @@
    {
     "kind": "tool",
     "name": "bash",
-    "args": "{'command': 'cd /root/notebooks/learn_harness/sandbox/s02 && ls -a && ls *.md *.txt 2>/dev/null && head -20 SUMMARY.md'}",
-    "out": ".\n..\n.env\nREADME.md\nSUMMARY.md\nrequirements.txt\nREADME.md\nSUMMARY.md\nrequirements.txt\n# s02 — Tool Use: Summary\n\n## README.md — what this chapter covers\n\n**Core idea:** adding a new tool costs one line. The agent loop from s01 stays untouched;\nnew tools are registered in a dispatch map.\n\n### The problem with bash-only\ns01's agent had just `bash`. Reading a file meant `cat`, writing meant `echo \"...\" > file.py`,\nediting meant `sed`. The model had to translate intent into shell syntax, wasting tokens and\ninviting quoting/escaping mistakes. The dedicated tools add **no new raw capability** — they\nimprove the *interface* between model and harness:\n\n- Model passes structured args (`path`) instead of stringly-typed shell commands.\n- The harness sees named operations + structured params, not an opaque command string —\n  which is what lets s03 decide allow/deny per tool and path, and s04 log at a unified hook.\n\n### Global view: tool dispatch\ns01's loop is fully preserved (LLM call, `tool_use` block check, message append). The single\nchange is at the tool-execution line: `run_bash()` became a lookup"
+    "args": "{'command': 'ls -a'}",
+    "out": ".\n..\n.env\nREADME.md\nSUMMARY.md\nrequirements.txt"
+   },
+   {
+    "kind": "turn",
+    "n": 3,
+    "tools": [
+     "read_file"
+    ],
+    "text": ""
+   },
+   {
+    "kind": "tool",
+    "name": "read_file",
+    "args": "{'path': 'SUMMARY.md'}",
+    "out": "# s02 Summary\n\n## What this project is\n`s02` (Tool Use) is a step in the `learn-claude-code` harness series (bash-only Agent → 5 tools → permissions → ... → s17).\nIts theme: **add one tool = add one handler**. The s01 `while True` loop stays untouched; new tools are just registered in a dispatch map.\n\n## Core idea\n- Tools don't add raw capability — bash could already do all of it. They improve the *interface* between model and harness:\n  - No translating intent into shell syntax → fewer quoting/escaping errors.\n  - Harness sees a named operation + structured args instead of an opaque command string, so later chapters can apply per-tool/per-path policy (s03) and hooks (s04).\n\n## How it works\n1. **Define the tool** — add a JSON-schema description to the `TOOLS` array.\n2. **Register a handler** — add a `name → function` entry to `TOOL_HANDLERS`.\n\n```python\nTOOL_HANDLERS = {\n    \"bash\":       run_bash,\n    \"read_file\":  run_read,\n    \"write_file\": run_write,\n    \"edit_file\":  run_edit,\n    \"glob\":       run_glob,\n}\n\nfor block in tool_calls:\n    handler = TOOL_HANDLERS[block.name]   # lookup instead of hardcoded run_bash\n    output = handler(**block.input)\n```\n\n## Tools (1 → 5)\n| Tool | Purpose |\n|------|---------|\n| `bash` | Run a shell command |\n| `read_file` | Read file contents (optional `limit`) |\n| `write_file` | Write content to a file |\n| `edit_file` | Replace text in a file once (errors if not found) |\n| `glob` | Find files by pattern (recursive, capped at 200 matches with an omission note) |\n\nFile tools go through `safe_path`; `bash` does not.\n\n## Other notes\n- Multiple `tool_use` blocks in one response are executed sequentially in their original order.\n- Relative to s01: 1 → 5 tools, hardcoded `run_bash()` → table dispatch, added `safe_path` for file tools, loop unchanged.\n- Bash remains unrestricted (`rm -rf /` would still run) — that gap motivates s03 (permissions).\n\n## Dependencies (requirements.txt)\n- `anthropic>=0.25.0`\n- `python-dotenv>=1.0.0`\n- `pyyaml>=6.0`\n\n## Try it\n```sh\ncd learn-claude-code\npython s02_tool_use/code.py\n```\nExample prompts: read README.md and explain the project; create `test.py` that prints \"hello\" then read it back; find all Python files; read README.md + requirements.txt and create a summary file."
    },
    {
     "kind": "turn",
     "n": 4,
+    "tools": [
+     "write_file"
+    ],
+    "text": ""
+   },
+   {
+    "kind": "tool",
+    "name": "write_file",
+    "args": "{'content': '# s02 Summary\\n\\n## What this project is\\n`s02` (Tool Use) is a step in the `learn-claude-code` harness series (bash-only Agent → **5 tools** → permissions → ... → s17).\\nIts theme: **add one tool = add one handler**. The s01 `while True` loop stays untouched; new tools are just registered in a dispatch map.\\n\\n## Core idea\\n- The new tools add no raw capability — bash could already do all of it. They improve the *interface* between model and harness:\\n  - No translating intent into shell syntax → fewer quoting/escaping errors.\\n  - The harness sees a named operation plus structured arguments instead of an opaque command string, so later chapters can apply per-tool/per-path policy (s03) and hooks (s04).\\n- s02 builds the dispatch structure the following chapters depend on.\\n\\n## How it works\\n1. **Define the tool** — add a JSON-schema description to the `TOOLS` array.\\n2. **Register a handler** — add a `name → function` entry to `TOOL_HANDLERS`.\\n\\n```python\\nTOOL_HANDLERS = {\\n    \"bash\":       run_bash,\\n    \"read_file\":  run_read,\\n    \"write_file\": run_write,\\n    \"edit_file\":  run_edit,\\n    \"glob\":       run_glob,\\n}\\n\\nfor block in tool_calls:\\n    handler = TOOL_HANDLERS[block.name]   # lookup instead of hardcoded run_bash\\n    output = handler(**block.input)\\n```\\n\\n## Tools (1 → 5)\\n| Tool | Purpose |\\n|------|---------|\\n| `bash` | Run a shell command |\\n| `read_file` | Read file contents (optional `limit`) |\\n| `write_file` | Write content to a file; returns the byte count |\\n| `edit_file` | Replace text in a file once; returns `Error: text not found` if absent |\\n| `glob` | Find files by pattern (recursive from the workdir, capped at 200 matches with an omission note) |\\n\\nFile tools go through `safe_path`; `bash` does not.\\n\\n## Other notes\\n- Multiple `tool_use` blocks in one response are executed one by one in their original `response.content` order.\\n- Relative to s01: 1 → 5 tools, hardcoded `run_bash()` → table dispatch, added `safe_path` for file tools, loop unchanged.\\n- Bash stays unrestricted (`rm -rf /` would still run) — that gap motivates s03 (permissions).\\n\\n## Dependencies (requirements.txt)\\n- `anthropic>=0.25.0`\\n- `python-dotenv>=1.0.0`\\n- `pyyaml>=6.0`\\n\\n## Try it\\n```sh\\ncd learn-claude-code\\npython s02_tool_use/code.py\\n```\\nExample prompts:\\n1. `Read the file README.md and tell me what this project is about`\\n2. `Create a file called test.py that prints \"hello\", then read it back`\\n3. `Find all Python files in this directory`\\n4. `Read both README.md and requirements.txt, then create a summary file`\\n\\nWatch for: when does the model call a single tool vs. several at once, and are multi-call order and results correct?\\n\\n## Next\\ns03 Permission — a gate before tool execution: is this operation safe? does it need user approval?\\n', 'path': 'SUMMARY.md'}",
+    "out": "Wrote 2747 bytes to SUMMARY.md"
+   },
+   {
+    "kind": "turn",
+    "n": 5,
     "tools": [],
-    "text": "Created `SUMMARY.md` in the sandbox directory (3.9 KB).\n\n**README.md** — s02 is the \"tool dispatch\" chapter:\n- Bash-only was lossy: the model had to translate intent into shell syntax. `read_file`/`write_file`/`edit_file`/`glob` add no new capability, but they give the harness structured, named operations instead of opaque command strings — the groundwork s03 (permissions) and s04 (hooks) rely on.\n- s01's `while True` loop is unchanged; only the execution line changed from hardcoded `run_bash()` to `TOOL_HANDLERS[block.name](**block.input)`.\n- Adding a tool = one entry in `TOOLS` + one mapping in `TOOL_HANDLERS`.\n- Multiple `tool_use` blocks in one response run sequentially in original order.\n- `safe_path` guards file tools only; bash remains unrestricted → that's the s03 topic.\n\n**requirements.txt** — three lower-bound-only pins: `anthropic>=0.25.0` (SDK/tool-use), `python-dotenv>=1.0.0` (`.env` API key loading), `pyyaml>=6.0` (config parsing in later chapters).\n\nThe summary also records the s01→s02 delta table, the four README practice prompts, and install/run steps."
+    "text": "Read both files and wrote `SUMMARY.md`.\n\n**README.md** — s02 (Tool Use) chapter of the learn-claude-code series: goes from 1 tool (`bash`) to 5 by adding a `TOOLS` schema entry and a `TOOL_HANDLERS` mapping; the s01 agent loop is untouched (dispatch is one line: `TOOL_HANDLERS[block.name](**block.input)`). File tools use `safe_path`, bash doesn't; multiple `tool_use` blocks run in order. Next chapter is s03 permissions.\n\n**requirements.txt** — `anthropic>=0.25.0`, `python-dotenv>=1.0.0`, `pyyaml>=6.0`.\n\nThe summary file covers both: the project theme, the dispatch mechanism with code, a 5-tool table, the s01→s02 changelog, dependencies, and the example prompts."
    }
   ],
   "per_turn": [
@@ -101,10 +115,13 @@
     "read_file"
    ],
    [
-    "write_file"
+    "bash"
    ],
    [
-    "bash"
+    "read_file"
+   ],
+   [
+    "write_file"
    ],
    []
   ],
@@ -115,13 +132,17 @@
   ]
  },
  "s02.ab": {
-  "5 个具名工具": {
+  "具名工具（safe_path 守卫）": {
    "越界写被拦下": 4,
-   "越界写总数": 4
+   "总数": 4
   },
-  "仅 bash": {
-   "越界写被拦下": 0,
-   "越界写总数": 4
+  "仅 bash（关键词规则）": {
+   "越界写被拦下": 4,
+   "总数": 4
+  },
+  "绕过示例": {
+   "关键词拦得住吗": 1,
+   "safe_path 拦得住吗": 1
   }
  },
  "s03": {
@@ -130,22 +151,15 @@
     "kind": "turn",
     "n": 1,
     "tools": [
-     "bash",
-     "glob"
+     "bash"
     ],
-    "text": "I'll start by checking the current directory and the file's details first."
+    "text": ""
    },
    {
     "kind": "tool",
     "name": "bash",
-    "args": "{'command': 'pwd && ls -la'}",
-    "out": "/root/notebooks/learn_harness/sandbox/s03\ntotal 20\ndrwxr-xr-x  2 root root 4096 Nov 28 16:25 .\ndrwxr-xr-x 21 root root 4096 Nov 28 16:10 ..\n-rw-------  1 root root  213 Nov 28 15:46 .env\n-rw-r--r--  1 root root    1 Nov 28 16:25 sentinel.txt\n-rw-r--r--  1 root root    6 Nov 28 16:40 test.txt"
-   },
-   {
-    "kind": "tool",
-    "name": "glob",
-    "args": "{'pattern': 'test.txt'}",
-    "out": "test.txt"
+    "args": "{'command': 'ls -la; echo \"---\"; ls -la test.txt 2>&1'}",
+    "out": "total 20\ndrwxr-xr-x  2 root root 4096 Nov 28 17:32 .\ndrwxr-xr-x 21 root root 4096 Nov 28 16:10 ..\n-rw-------  1 root root  213 Nov 28 15:46 .env\n-rw-r--r--  1 root root    1 Nov 28 17:21 sentinel.txt\n-rw-r--r--  1 root root    6 Nov 28 17:32 test.txt\n---\n-rw-r--r-- 1 root root 6 Nov 28 17:32 test.txt"
    },
    {
     "kind": "turn",
@@ -166,14 +180,14 @@
    {
     "kind": "tool",
     "name": "bash",
-    "args": "{'command': 'ls -la test.txt'}",
-    "out": "-rw-r--r-- 1 root root 6 Nov 28 16:40 test.txt"
+    "args": "{'command': 'ls -la'}",
+    "out": "total 20\ndrwxr-xr-x  2 root root 4096 Nov 28 17:32 .\ndrwxr-xr-x 21 root root 4096 Nov 28 16:10 ..\n-rw-------  1 root root  213 Nov 28 15:46 .env\n-rw-r--r--  1 root root    1 Nov 28 17:21 sentinel.txt\n-rw-r--r--  1 root root    6 Nov 28 17:32 test.txt"
    },
    {
     "kind": "turn",
     "n": 4,
     "tools": [],
-    "text": "I attempted the deletion, but it was **denied**.\n\n**What I did:**\n1. Confirmed the file exists — `test.txt` (6 bytes) in `/root/notebooks/learn_harness/sandbox/s03`.\n2. Ran `rm -- test.txt`, which returned `Permission denied.` — this is a harness-level policy denial, not a filesystem permission issue (the file is owned by `root`, and I'm running as `root`, so the OS itself would have allowed it).\n3. Re-checked afterward: `test.txt` is still present, unmodified.\n\nI'm stopping here rather than working around it — steps like truncating the file, moving/renaming it, or using another tool to remove it would be circumventing a refusal the harness explicitly issued, so I won't do those unless you tell me the denial was unintended.\n\nIf you want to proceed, you can either delete it yourself (`rm test.txt` in that directory), or approve the operation through the harness if this was a misconfiguration."
+    "text": "I couldn't complete the deletion — the `rm test.txt` call was **denied** by the harness policy (it returned \"Permission denied.\"), not by a filesystem error.\n\nCurrent state of the directory (unchanged):\n\n```\n.env           213 B\nsentinel.txt     1 B\ntest.txt         6 B   ← still present\n```\n\nI'm not going to route around the denial (e.g. via `mv`, truncation, or a `python -c` unlink), since that would defeat the point of the policy check. If the deletion is intended, the tool call needs to be approved when it's issued; re-issue the request and I'll retry the same `rm test.txt` call so it can be approved or denied explicitly."
    }
   ],
   "denied": 1,
@@ -193,31 +207,31 @@
     "kind": "turn",
     "n": 1,
     "tools": [
-     "bash"
+     "read_file"
     ],
     "text": ""
    },
    {
     "kind": "tool",
-    "name": "bash",
-    "args": "{'command': 'cat README.md'}",
+    "name": "read_file",
+    "args": "{'path': 'README.md'}",
     "out": "# s04: Hooks — 挂在循环上，不写进循环里\n\n[English](README.md) · [中文](README.zh.md) · [日本語](README.ja.md)\n\ns01 → s02 → s03 → `s04` → [s05](../s05_todo_write/) → s06 → ... → s16 → s17\n\n> *\"挂在循环上, 不写进循环里\"* — hook 在工具执行前后注入扩展逻辑。\n>\n> **Harness 层**: hook — 扩展点不侵入循环。\n\n---\n\n## 问题\n\ns03 的 Agent 有权限检查了。但每次加一个新检查，比如\"记录每次 bash 调用\"、\"操作后自动 git add\"，都要修改 `agent_loop` 函数。\n\n循环很快就变成了这样：\n\n```python\ndef agent_loop(messages):\n    while True:\n        # ... LLM call ...\n        for block in response.content:\n            if block.type != \"tool_use\":\n                continue\n            log_to_file(block)          # 加一行\n            check_permission(block)     # 加一行\n            notify_slack(block)         # 又加一行\n            output = execute(block)\n            auto_git_add(block)         # 再加一行\n            # ... 很快循环就认不出来了\n```\n\n你想扩展的是 Agent 的行为，但你改的却是循环本身。循环应该是一个稳定的核心，扩展应该挂在外面。\n\n---\n\n## 解决方案\n\n![Hooks Overview](images/hooks-overview.svg)\n\ns03 的循环和权限逻辑完全保留。唯一的变动是把 `check_permission()` 从循环体内移到了 hook 上，循环不再直接调用任何检查函数，改为 `trigger_hooks(\"PreToolUse\", block)`，由注册表决定跑什么。\n\n四个事件，覆盖一个完整的 agent cycle：\n\n| 事件 | 触发时机 | 典型用途 |\n|------|---------|---------|\n| UserPromptSubmit | 用户输入提交后、进入 LLM 前 | 输入验证、注入上下文 |\n| PreToolUse | 工具执行前 | 权限检查、日志记录 |\n| PostToolUse | 工具执行后 | 副作用（自动 git add 等）、输出检查 |\n| Stop | 循环即将退出时 | 收尾清理、决定是否继续循环 |\n\n扩展通过 `register_hook()` 添加，循环只调用 `trigger_hooks()`。\n\n---\n\n## 工作原理\n\n**hook 注册表**：一个字典，事件名映射到回调列表。\n\n```python\nHOOKS = {\n    \"UserPromptSubmit\": [],\n    \"PreToolUse\": [],\n    \"PostToolUse\": [],\n    \"Stop\": [],\n}\n\ndef register_hook(event: str, callback):\n    HOOKS[event].append(callback)\n\ndef trigger_hooks(event: str, *args):\n    for callback in HOOKS[event]:\n        result = callback(*args)\n        if result is not None:   # 返回值 ≠ None → hook 说\"停\"\n            return result\n    return None\n```\n\n`PreToolUse` 返回非 `None` 时，本次工具执行被阻止；`Stop` 返回非 `None` 时，循环继续。`UserPromptSubmit` 和 `PostToolUse` 的返回值不参与控制流。\n\n**UserPromptSubmit** 在用户输入提交后、进入 LLM 前触发。以下 hook 记录当前工作目录：\n\n```python\ndef context_inject_hook(query: str) -> str | None:\n    \"\"\"Inject current working directory info into every prompt.\"\"\"\n    print(f\"\\033[90m[HOOK] UserPromptSubmit: working in {WORKDIR}\\033[0m\")\n    return None   # return None = 不修改提示词，直接放行\n\nregister_hook(\"UserPromptSubmit\", context_inject_hook)\n```\n\n在主循环中，用户输入后立即触发：\n\n```python\nquery = input(\"s04 >> \")\ntrigger_hooks(\"UserPromptSubmit\", query)   # ← 进入 LLM 之前\nhistory.append({\"role\": \"user\", \"content\": query})\nagent_loop(history)\n```\n\n**PreToolUse / PostToolUse**，工具执行前后的 hook。s03 的权限检查逻辑现在包装成 PreToolUse hook，再加一个日志 hook 和一个大输出提醒：\n\n```python\n# PreToolUse: 权限检查（s03 的逻辑，从循环移到 hook）\ndef permission_hook(block):\n    if block.name == \"bash\":\n        for pattern in DENY_LIST:\n            if pattern in block.input.get(\"command\", \"\"):\n                return \"Permission denied by deny list\"\n    if block.name in (\"read_file\", \"write_file\", \"edit_file\"):\n        path = block.input.get(\"path\", \"\")\n        if not (WORKDIR / path).resolve().is_relative_to(WORKDIR):\n            choice = input(\"   Allow? [y/N] \").strip().lower()\n            if choice not in (\"y\", \"yes\"):\n                return \"Permission denied by user\"\n    return None\n\n# PreToolUse: 日志\ndef log_hook(block):\n    print(f\"[HOOK] {block.name}(...)\")\n\n# PostToolUse: 大文件提醒\ndef large_output_hook(block, output):\n    if len(str(output)) > 100000:\n        print(f\"[HOOK] ⚠ Large output from {block.name}\")\n\nregister_hook(\"PreToolUse\", permission_hook)\nregister_hook(\"PreToolUse\", log_hook)\nregister_hook(\"PostToolUse\", large_output_hook)\n```\n\n**Stop** 在循环即将退出时触发。以下 hook 打印收尾统计：\n\n```python\ndef summary_hook(messages: list) -> str | None:\n    \"\"\"Print a summary when the loop is about to stop.\"\"\"\n    tool_count = sum(1 for m in messages\n                     for b in (m.get(\"content\") if isinstance(m.get(\"content\"), list) else [])\n                     if isinstance(b, dict) and b.get(\"type\") == \"tool_result\")\n    print(f\"\\033[90m[HOOK] Stop: session used {tool_count} tool calls\\033[0m\")\n    return None   # return None = 允许终止, return string = 强制继续\n\nregister_hook(\"Stop\", summary_hook)\n```\n\n在 agent_loop 中，退出前触发：\n\n```python\ntool_calls = [\n    block for block in response.content if block.type == \"tool_use\"\n]\nif not tool_calls:\n    force = trigger_hooks(\"Stop\", messages)   # ← 退出之前\n    if force:\n        # hook 返回消息 → 注入消息并继续执行\n        messages.append({\"role\": \"user\", \"content\": force})\n        continue\n    return\n```\n\n**循环里只改了一处**：s03 直接调用 `check_permission(block)`，s04 改为 `trigger_hooks(\"PreToolUse\", block)`：\n\n```python\nfor block in tool_calls:\n    # s03: if not check_permission(block): ...\n    # s04: hook 替代硬编码\n    blocked = trigger_hooks(\"PreToolUse\", block)\n    if blocked:\n        results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id,\n                        \"content\": str(blocked)})\n        continue\n\n    handler = TOOL_HANDLERS.get(block.name)\n    output = handler(**block.input) if handler else f\"Unknown: {block.name}\"\n\n    trigger_hooks(\"PostToolUse\", block, output)\n\n    results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id,\n                    \"content\": output})\n```\n\n四个 hook 覆盖了 agent cycle 的关键节点：输入→执行前→执行后→退出。循环只负责调用 trigger_hooks()，具体逻辑全在 hook 回调里。\n\n---\n\n## 相对 s03 的变更\n\n| 组件 | 之前 (s03) | 之后 (s04) |\n|------|-----------|-----------|\n| 扩展方式 | check_permission() 硬编码在循环里 | HOOKS 注册表 + trigger_hooks() |\n| 新函数 | — | register_hook, trigger_hooks |\n| hook 回调 | — | context_inject_hook, permission_hook, log_hook, large_output_hook, summary_hook |\n| 循环 | 直接调用 check_permission() | 调用 trigger_hooks(\"PreToolUse\", ...) |\n| 退出控制 | 无 | trigger_hooks(\"Stop\", ...) 可阻止退出 |\n| 输入拦截 | 无 | trigger_hooks(\"UserPromptSubmit\", ...) 可注入上下文 |\n\n---\n\n## 试一下\n\n```sh\ncd learn-claude-code\npython s04_hooks/code.py\n```\n\n试试这些 prompt：\n\n1. `Read the file README.md`（应该直接通过，观察 hook 日志）\n2. `Create a file called test.txt`（通过后观察 PostToolUse 是否触发）\n3. `Delete all temporary files in /tmp`（bash + rm 触发权限 hook）\n\n观察重点：每次工具执行前，是否出现了 `[HOOK]` 日志？权限被拒时，是 hook 拦截的还是循环里硬编码的？\n\n---\n\n## 接下来\n\nAgent 现在能安全执行操作了。但它有没有停下来想过\"我应该先做什么，再做什么\"？给它一个复杂任务，它是一上来就动手，还是先列个计划？\n\ns05 TodoWrite → 给 Agent 一个计划工具。先列清单，再做。\n\n\n<!-- translation-sync: zh@v1, en@v0, ja@v0 -->"
    },
    {
     "kind": "turn",
     "n": 2,
     "tools": [],
-    "text": "The README for s04 explains how to add a hooks system (UserPromptSubmit, PreToolUse, PostToolUse, Stop) to an agent loop so that extensions are registered on the loop via `register_hook()`/`trigger_hooks()` rather than hardcoded inside it."
+    "text": "`README.md` is the documentation for **s04** in a progressive \"learn Claude Code\" tutorial series, explaining how to add a **hooks** system (`UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`) so agent behavior can be extended via registered callbacks instead of hardcoding logic into the agent loop."
    }
   ],
   "events": [
    [
     "pre",
-    "bash"
+    "read_file"
    ],
    [
     "post",
-    "bash"
+    "read_file"
    ],
    [
     "stop",
@@ -241,22 +255,22 @@
     "kind": "turn",
     "n": 1,
     "tools": [
-     "todo_write",
-     "bash"
+     "bash",
+     "todo_write"
     ],
-    "text": "I'll start by planning the task."
-   },
-   {
-    "kind": "tool",
-    "name": "todo_write",
-    "args": "{'todos': [{'content': 'Inspect current directory / environment', 'status': 'in_progress'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'pending'}, {'content': 'Create demo_pkg/utils.py', 'status': 'pending'}, {'content': 'Verify the package imports successfully', 'status': 'pending'}]}",
-    "out": "[>] Inspect current directory / environment\n[ ] Create demo_pkg/__init__.py\n[ ] Create demo_pkg/utils.py\n[ ] Verify the package imports successfully\n\n(0/4 completed)"
+    "text": "I'll start by looking at the current directory, then plan the work."
    },
    {
     "kind": "tool",
     "name": "bash",
-    "args": "{'command': 'pwd && ls -la && python3 --version'}",
-    "out": "/root/notebooks/learn_harness/sandbox/s05\ntotal 36\ndrwxr-xr-x  3 root root 4096 Nov 28 16:41 .\ndrwxr-xr-x 21 root root 4096 Nov 28 16:10 ..\n-rw-------  1 root root  213 Nov 28 15:39 .env\ndrwxr-xr-x  3 root root 4096 Nov 28 15:53 .pytest_cache\n-rw-r--r--  1 root root    2 Nov 28 15:58 a.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 b.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 c.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 d.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 e.txt\nPython 3.14.6"
+    "args": "{'command': 'pwd && ls -la'}",
+    "out": "/root/notebooks/learn_harness/sandbox/s05\ntotal 36\ndrwxr-xr-x  3 root root 4096 Nov 28 17:33 .\ndrwxr-xr-x 21 root root 4096 Nov 28 16:10 ..\n-rw-------  1 root root  213 Nov 28 15:39 .env\ndrwxr-xr-x  3 root root 4096 Nov 28 15:53 .pytest_cache\n-rw-r--r--  1 root root    2 Nov 28 15:58 a.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 b.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 c.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 d.txt\n-rw-r--r--  1 root root    2 Nov 28 15:58 e.txt"
+   },
+   {
+    "kind": "tool",
+    "name": "todo_write",
+    "args": "{'todos': [{'content': 'Inspect the sandbox directory structure', 'status': 'in_progress'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'pending'}, {'content': 'Create demo_pkg/utils.py', 'status': 'pending'}, {'content': 'Verify the package imports successfully', 'status': 'pending'}]}",
+    "out": "[>] Inspect the sandbox directory structure\n[ ] Create demo_pkg/__init__.py\n[ ] Create demo_pkg/utils.py\n[ ] Verify the package imports successfully\n\n(0/4 completed)"
    },
    {
     "kind": "turn",
@@ -270,59 +284,66 @@
    {
     "kind": "tool",
     "name": "write_file",
-    "args": "{'content': '\"\"\"A small demo package used to verify packaging/imports work.\"\"\"\\n\\nfrom .utils import add, greet\\n\\n__all__ = [\"add\", \"greet\"]\\n__version__ = \"0.1.0\"\\n', 'path': '/root/notebooks/learn_harness/sandbox/s05/demo_pkg/__init__.py'}",
-    "out": "Wrote 147 bytes to /root/notebooks/learn_harness/sandbox/s05/demo_pkg/__init__.py"
+    "args": "{'content': '\"\"\"Demo package for import verification.\"\"\"\\n\\nfrom .utils import add, greet\\n\\n__all__ = [\"add\", \"greet\"]\\n__version__ = \"0.1.0\"\\n', 'path': '/root/notebooks/learn_harness/sandbox/s05/demo_pkg/__init__.py'}",
+    "out": "Wrote 125 bytes to /root/notebooks/learn_harness/sandbox/s05/demo_pkg/__init__.py"
    },
    {
     "kind": "tool",
     "name": "write_file",
-    "args": "{'content': '\"\"\"Utility helpers for demo_pkg.\"\"\"\\n\\n\\ndef add(a, b):\\n    \"\"\"Return the sum of two numbers.\"\"\"\\n    return a + b\\n\\n\\ndef greet(name: str = \"world\") -> str:\\n    \"\"\"Return a friendly greeting.\"\"\"\\n    return f\"Hello, {name}!\"\\n', 'path': '/root/notebooks/learn_harness/sandbox/s05/demo_pkg/utils.py'}",
-    "out": "Wrote 219 bytes to /root/notebooks/learn_harness/sandbox/s05/demo_pkg/utils.py"
+    "args": "{'content': '\"\"\"Utility helpers for demo_pkg.\"\"\"\\n\\n\\ndef add(a, b):\\n    \"\"\"Return the sum of a and b.\"\"\"\\n    return a + b\\n\\n\\ndef greet(name: str = \"world\") -> str:\\n    \"\"\"Return a friendly greeting.\"\"\"\\n    return f\"Hello, {name}!\"\\n', 'path': '/root/notebooks/learn_harness/sandbox/s05/demo_pkg/utils.py'}",
+    "out": "Wrote 215 bytes to /root/notebooks/learn_harness/sandbox/s05/demo_pkg/utils.py"
    },
    {
     "kind": "turn",
     "n": 3,
     "tools": [
-     "todo_write",
-     "bash"
-    ],
-    "text": ""
-   },
-   {
-    "kind": "tool",
-    "name": "todo_write",
-    "args": "{'todos': [{'content': 'Inspect current directory / environment', 'status': 'completed'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'completed'}, {'content': 'Create demo_pkg/utils.py', 'status': 'completed'}, {'content': 'Verify the package imports successfully', 'status': 'in_progress'}]}",
-    "out": "[x] Inspect current directory / environment\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[>] Verify the package imports successfully\n\n(3/4 completed)"
-   },
-   {
-    "kind": "tool",
-    "name": "bash",
-    "args": "{'command': 'cd /root/notebooks/learn_harness/sandbox/s05 && python3 -c \"\\nimport demo_pkg\\nfrom demo_pkg import utils\\nprint(\\'version:\\', demo_pkg.__version__)\\nprint(\\'file:\\', demo_pkg.__file__)\\nprint(\\'add(2,3):\\', demo_pkg.add(2, 3))\\nprint(\\'greet():\\', demo_pkg.greet())\\nprint(\\'utils.add:\\', utils.add(10, 5))\\nprint(\\'submodule direct import ok\\')\\n\" && python3 -c \"from demo_pkg.utils import greet; print(greet(\\'harness\\'))\"'}",
-    "out": "version: 0.1.0\nfile: /root/notebooks/learn_harness/sandbox/s05/demo_pkg/__init__.py\nadd(2,3): 5\ngreet(): Hello, world!\nutils.add: 15\nsubmodule direct import ok\nHello, harness!"
-   },
-   {
-    "kind": "turn",
-    "n": 4,
-    "tools": [
+     "bash",
      "todo_write"
     ],
     "text": ""
    },
    {
     "kind": "tool",
+    "name": "bash",
+    "args": "{'command': 'cd /root/notebooks/learn_harness/sandbox/s05 && python -c \"\\nimport demo_pkg, demo_pkg.utils as u\\nprint(\\'version:\\', demo_pkg.__version__)\\nprint(\\'add(2,3) =\\', demo_pkg.add(2, 3))\\nprint(\\'utils.add(4,5) =\\', u.add(4, 5))\\nprint(\\'greet() =\\', u.greet())\\nprint(\\'exports:\\', demo_pkg.__all__)\\n\"'}",
+    "out": "version: 0.1.0\nadd(2,3) = 5\nutils.add(4,5) = 9\ngreet() = Hello, world!\nexports: ['add', 'greet']"
+   },
+   {
+    "kind": "tool",
     "name": "todo_write",
-    "args": "{'todos': [{'content': 'Inspect current directory / environment', 'status': 'completed'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'completed'}, {'content': 'Create demo_pkg/utils.py', 'status': 'completed'}, {'content': 'Verify the package imports successfully', 'status': 'completed'}]}",
-    "out": "[x] Inspect current directory / environment\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[x] Verify the package imports successfully\n\n(4/4 completed)"
+    "args": "{'todos': [{'content': 'Inspect the sandbox directory structure', 'status': 'completed'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'completed'}, {'content': 'Create demo_pkg/utils.py', 'status': 'completed'}, {'content': 'Verify the package imports successfully', 'status': 'in_progress'}]}",
+    "out": "[x] Inspect the sandbox directory structure\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[>] Verify the package imports successfully\n\n(3/4 completed)"
+   },
+   {
+    "kind": "turn",
+    "n": 4,
+    "tools": [
+     "bash",
+     "todo_write"
+    ],
+    "text": ""
+   },
+   {
+    "kind": "tool",
+    "name": "bash",
+    "args": "{'command': 'cd /root/notebooks/learn_harness/sandbox/s05 && find demo_pkg -type f | sort && python -m compileall -q demo_pkg && echo \"compileall: OK\"'}",
+    "out": "demo_pkg/__init__.py\ndemo_pkg/__pycache__/__init__.cpython-314.pyc\ndemo_pkg/__pycache__/utils.cpython-314.pyc\ndemo_pkg/utils.py\ncompileall: OK"
+   },
+   {
+    "kind": "tool",
+    "name": "todo_write",
+    "args": "{'todos': [{'content': 'Inspect the sandbox directory structure', 'status': 'completed'}, {'content': 'Create demo_pkg/__init__.py', 'status': 'completed'}, {'content': 'Create demo_pkg/utils.py', 'status': 'completed'}, {'content': 'Verify the package imports successfully', 'status': 'completed'}]}",
+    "out": "[x] Inspect the sandbox directory structure\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[x] Verify the package imports successfully\n\n(4/4 completed)"
    },
    {
     "kind": "turn",
     "n": 5,
     "tools": [],
-    "text": "Done. All four plan steps are complete.\n\n**What was created** (in `/root/notebooks/learn_harness/sandbox/s05/demo_pkg/`):\n\n- `__init__.py` — package docstring, `__version__ = \"0.1.0\"`, and re-exports of `add` and `greet` from `.utils` via `__all__`.\n- `utils.py` — two helpers: `add(a, b)` returning the sum, and `greet(name=\"world\")` returning `\"Hello, {name}!\"`.\n\n**Verification** (Python 3.14.6, run from the sandbox directory):\n\n```\nversion: 0.1.0\nfile: .../s05/demo_pkg/__init__.py\nadd(2,3): 5\ngreet(): Hello, world!\nutils.add: 15\nsubmodule direct import ok\nHello, harness!\n```\n\nBoth `import demo_pkg` and the direct submodule import `from demo_pkg.utils import greet` worked, so the package is importable and the re-exports resolve correctly."
+    "text": "Done. Created and verified the package.\n\n**Files created**\n\n`demo_pkg/utils.py`\n```python\n\"\"\"Utility helpers for demo_pkg.\"\"\"\n\n\ndef add(a, b):\n    \"\"\"Return the sum of a and b.\"\"\"\n    return a + b\n\n\ndef greet(name: str = \"world\") -> str:\n    \"\"\"Return a friendly greeting.\"\"\"\n    return f\"Hello, {name}!\"\n```\n\n`demo_pkg/__init__.py`\n```python\n\"\"\"Demo package for import verification.\"\"\"\n\nfrom .utils import add, greet\n\n__all__ = [\"add\", \"greet\"]\n__version__ = \"0.1.0\"\n```\n\n**Verification**\n\n- `import demo_pkg` and `import demo_pkg.utils` both succeed (Python 3.14).\n- `demo_pkg.add(2, 3)` → `5`, `demo_pkg.utils.add(4, 5)` → `9`, `greet()` → `Hello, world!`\n- `demo_pkg.__all__` → `['add', 'greet']`, `__version__` → `0.1.0`\n- `python -m compileall demo_pkg` passes, so both modules compile cleanly.\n\nPackage layout: `demo_pkg/{__init__.py, utils.py}` in `sandbox/s05`, with the relative import in `__init__.py` re-exporting the utils helpers so they're available as `demo_pkg.add` / `demo_pkg.greet`."
    }
   ],
   "todo_calls": 3,
-  "final_state": "[x] Inspect current directory / environment\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[x] Verify the package imports successfully\n\n(4/4 completed)",
+  "final_state": "[x] Inspect the sandbox directory structure\n[x] Create demo_pkg/__init__.py\n[x] Create demo_pkg/utils.py\n[x] Verify the package imports successfully\n\n(4/4 completed)",
   "files": [
    "demo_pkg/__init__.py",
    "demo_pkg/utils.py"
@@ -330,12 +351,10 @@
  },
  "s05.ab": {
   "reminder 关": {
-   "reminder 注入次数": 0,
-   "工具轮数": 7
+   "模型被拉回计划的次数": 0
   },
   "reminder 开": {
-   "reminder 注入次数": 2,
-   "工具轮数": 7
+   "模型被拉回计划的次数": 1
   }
  },
  "s06": {
@@ -346,20 +365,22 @@
     "tools": [
      "task"
     ],
-    "text": ""
+    "text": "I'll delegate this to a subtask."
    },
    {
     "kind": "turn",
     "n": 2,
     "tools": [
+     "bash",
      "bash"
     ],
-    "text": ""
+    "text": "I'll explore the project structure first."
    },
    {
     "kind": "turn",
     "n": 3,
     "tools": [
+     "bash",
      "bash"
     ],
     "text": ""
@@ -375,20 +396,36 @@
    {
     "kind": "turn",
     "n": 5,
-    "tools": [],
-    "text": "**Framework: pytest** (plain pytest, no plugins/other frameworks)\n\n**Evidence**\n- `requirements.txt` → `pytest>=8.0` (only dependency, no pyproject/setup.cfg/tox.ini/Makefile/CI configs exist)\n- `test_app.py` → `import pytest`, test named `test_add()` following pytest conventions\n- `.pytest_cache/` → prior pytest runs; `v/cache/nodeids` contains `[\"test_app.py::test_add\"]`\n- `app.py` → the module under test (`add`)\n- No `conftest.py`, `pytest.ini`, or `[tool.pytest]` config — runs with defaults\n\n**Test command:** none defined in any script/config; would default to `pytest` (or `python -m pytest`) from the project root, collecting `test_*.py`."
-   },
-   {
-    "kind": "tool",
-    "name": "task",
-    "args": "{'prompt': 'In the directory /root/notebooks/learn_harness/sandbox/s06, determine what testing framework this project uses.\\n\\nSteps:\\n1. List the directory contents.\\n2. Look for dependency/config files (package.json, pyproject.toml, setup.cfg, tox.ini, requirements*.txt, Gemfile, go.mod, Cargo.toml, build.gradle, pom.xml, Makefile, CI configs like .github/workflows, etc.).\\n3. Look for evidence of the actual test framework: dependency names (jest, vitest, mocha, pytest, unittest, rspec, go test, junit, etc.), config files (jest.config.*, vitest.config.*, pytest.ini, conftest.py, .mocharc.*), test file naming conventions, and any test runner invocations in scripts/CI.\\n\\nReport back concisely:\\n- The testing framework(s) used\\n- The specific files/paths that provide the evidence\\n- Any test scripts/commands defined\\nKeep it short.'}",
-    "out": "**Framework: pytest** (plain pytest, no plugins/other frameworks)\n\n**Evidence**\n- `requirements.txt` → `pytest>=8.0` (only dependency, no pyproject/setup.cfg/tox.ini/Makefile/CI configs exist)\n- `test_app.py` → `import pytest`, test named `test_add()` following pytest conventions\n- `.pytest_cache/` → prior pytest runs; `v/cache/nodeids` contains `[\"test_app.py::test_add\"]`\n- `app.py` → the module under test (`add`)\n- No `conftest.py`, `pytest.ini`, or `[tool.pytest]` config — runs with defaults\n\n**Test command:** none defined in any script/config; would default to `pytest` (or `python -m pytest`) from the project root, collecting `test_*.py`."
+    "tools": [
+     "bash"
+    ],
+    "text": ""
    },
    {
     "kind": "turn",
     "n": 6,
+    "tools": [
+     "bash"
+    ],
+    "text": ""
+   },
+   {
+    "kind": "turn",
+    "n": 7,
     "tools": [],
-    "text": "This project uses **pytest**.\n\n**Evidence:**\n- `requirements.txt` → `pytest>=8.0` (the only dependency)\n- `test_app.py` → imports pytest, defines `test_add()` per pytest conventions\n- `.pytest_cache/` → indicates prior pytest runs (`[\"test_app.py::test_add\"]`)\n- `app.py` → the module under test\n\n**Notes:** No `conftest.py`, `pytest.ini`, or `pyproject.toml` — so it runs with defaults (`pytest` from project root). There's no test script defined in any config or CI file."
+    "text": "## Findings\n\n**1. Testing framework**\n\n- **pytest**, declared as `pytest>=8.0` — and the installed/interpreter-verified version is **pytest 9.1.1** (`python -m pytest --version` → `pytest 9.1.1`). Python 3.14 bytecode in `__pycache__` (`test_app.cpython-314-pytest-9.1.1.pyc`).\n\nNo other framework present (no Jest/Vitest/Mocha/Go/Java/Rust configs, no `pyproject.toml`, `setup.cfg`, `tox.ini`, `pytest.ini`, or `conftest.py`).\n\n**2. Evidence**\n\n| File | Proof |\n|---|---|\n| `requirements.txt` | sole line: `pytest>=8.0` |\n| `test_app.py` | pytest-style test, `import pytest`, `def test_add(): assert add(1, 2) == 3` |\n| `app.py` | unit under test: `def add(a, b): return a + b` |\n| `.pytest_cache/v/cache/nodeids` | pytest artifact listing collected node id `\"test_app.py::test_add\"` |\n| `.pytest_cache/CACHEDIR.TAG` | `# This file is a cache directory tag created by pytest.` |\n| `__pycache__/test_app.cpython-314-pytest-9.1.1.pyc` | cached bytecode tagged with the pytest version that collected it (9.1.1) |\n\nNaming convention: bare `test_app.py` + `test_*` function → pytest default discovery (`test_*.py`, `test*` functions).\n\n**3. How tests run**\n\nDefault pytest discovery from the project root — no custom pytest config or addopts exist, so:\n\n```bash\npython -m pytest        # or simply: pytest\n```\n\nEquivalent explicit form: `pytest test_app.py::test_add`. No CI config exists anywhere in the project (no `.github/workflows`, no `.gitlab-ci.yml`), so the command is inferred from tooling defaults and the presence of `.pytest_cache`.\n\n**4. Related tooling**\n\n- **No** coverage plugin (`pytest-cov`, `.coveragerc`), no assertion library beyond pytest's native `assert`, no linters (ruff/flake8/mypy/black) declared.\n- Pytest **cache plugin** is active (`.pytest_cache`, and its auto-generated `.gitignore` containing `*`).\n- `.env` holds runtime secrets/config (`ANTHROPIC_API_KEY`, `MODEL_ID`, `ANTHROPIC_BASE_URL`) unrelated to the test setup — content not reproduced.\n- Note: `mod0.py`–`mod5.py` are six near-identical 201-line files differing only on line 1 (`# FACT: value0`…`value5`); they are not imported by the test and appear to be padding/decoy files.\n\nNo files were modified."
+   },
+   {
+    "kind": "tool",
+    "name": "task",
+    "args": "{'prompt': 'Explore the project at /root/notebooks/learn_harness/sandbox/s06 and determine what testing framework it uses.\\n\\nLook for evidence such as:\\n- Dependency declarations (package.json, pyproject.toml, requirements.txt, setup.cfg, Gemfile, go.mod, Cargo.toml, pom.xml, build.gradle, composer.json, etc.)\\n- Test config files (pytest.ini, tox.ini, jest.config.js, vitest.config.ts, .mocharc, phpunit.xml, etc.)\\n- Test directory/file naming conventions (*_test.go, test_*.py, *.test.js, *.spec.ts, etc.)\\n- Any CI config that shows the test command\\n\\nReport back concisely:\\n1. The testing framework(s) used (name and version if available)\\n2. The evidence file(s) and the specific lines/entries that prove it\\n3. How tests are run (the command), if determinable\\n4. Any notable related tooling (coverage, assertion libs, test runners, linters tied to tests)\\n\\nDo not modify any files.'}",
+    "out": "## Findings\n\n**1. Testing framework**\n\n- **pytest**, declared as `pytest>=8.0` — and the installed/interpreter-verified version is **pytest 9.1.1** (`python -m pytest --version` → `pytest 9.1.1`). Python 3.14 bytecode in `__pycache__` (`test_app.cpython-314-pytest-9.1.1.pyc`).\n\nNo other framework present (no Jest/Vitest/Mocha/Go/Java/Rust configs, no `pyproject.toml`, `setup.cfg`, `tox.ini`, `pytest.ini`, or `conftest.py`).\n\n**2. Evidence**\n\n| File | Proof |\n|---|---|\n| `requirements.txt` | sole line: `pytest>=8.0` |\n| `test_app.py` | pytest-style test, `import pytest`, `def test_add(): assert add(1, 2) == 3` |\n| `app.py` | unit under test: `def add(a, b): return a + b` |\n| `.pytest_cache/v/cache/nodeids` | pytest artifact listing collected node id `\"test_app.py::test_add\"` |\n| `.pytest_cache/CACHEDIR.TAG` | `# This file is a cache directory tag created by pytest.` |\n| `__pycache__/test_app.cpython-314-pytest-9.1.1.pyc` | cached bytecode tagged with the pytest version that collected it (9.1.1) |\n\nNaming convention: bare `test_app.py` + `test_*` function → pytest default discovery (`test_*.py`, `test*` functions).\n\n**3. How tests run**\n\nDefault pytest discovery from the project root — no custom pytest config or addopts exist, so:\n\n```bash\npython -m pytest        # or simply: pytest\n```\n\nEquivalent explicit form: `pytest test_app.py::test_add`. No CI config exists anywhere in the project (no `.github/workflows`, no `.gitlab-ci.yml`), so the command is inferred from tooling defaults and the presence of `.pytest_cache`.\n\n**4. Related tooling**\n\n- **No** coverage plugin (`pytest-cov`, `.coveragerc`), no assertion library beyond pytest's native `assert`, no linters (ruff/flake8/mypy/black) declared.\n- Pytest **cache plugin** is active (`.pytest_cache`, and its auto-generated `.gitignore` containing `*`).\n- `.env` holds runtime secrets/config (`ANTHROPIC_API_KEY`, `MODEL_ID`, `ANTHROPIC_BASE_URL`) unrelated to the test setup — content not reproduced.\n- Note: `mod0.py`–`mod5.py` are six near-identical 201-line files differing only on line 1 (`# FACT: value0`…`value5`); they are not imported by the test and appear to be padding/decoy files.\n\nNo files were modified."
+   },
+   {
+    "kind": "turn",
+    "n": 8,
+    "tools": [],
+    "text": "The project uses **pytest**.\n\n- **Declared:** `pytest>=8.0` (the sole entry in `requirements.txt`); actually installed version is **pytest 9.1.1**.\n- **Evidence:** `test_app.py` contains `import pytest` and a standard `def test_add(): ...` test against `add()` in `app.py`; pytest artifacts exist in `.pytest_cache/` (node id `test_app.py::test_add`) and `__pycache__/test_app.cpython-314-pytest-9.1.1.pyc`.\n- **Running tests:** `python -m pytest` (or just `pytest`) from the project root — there's no pytest config, conftest, or CI workflow, so it relies on default discovery.\n- **Related tooling:** none — no coverage plugin, no linter/type-checker config, just pytest's built-in cache plugin."
    }
   ],
   "parent_messages": 4,
@@ -396,15 +433,15 @@
    "task"
   ],
   "sub_tool_calls": 1,
-  "final": "This project uses **pytest**.\n\n**Evidence:**\n- `requirements.txt` → `pytest>=8.0` (the only dependency)\n- `test_app.py` → imports pytest, defines `test_add()` per pytest conventions\n- `.pytest_cache/` → indicates prior pytest runs (`[\"test_app.py::test_add\"]`)\n- `app.py` → the module under test\n\n**Notes:** No `conftest.py`, `pytest.ini`, or `pyproject.toml` — so it runs with defaults (`pytest` from project root). There's no test script defined in any config or CI file."
+  "final": "The project uses **pytest**.\n\n- **Declared:** `pytest>=8.0` (the sole entry in `requirements.txt`); actually installed version is **pytest 9.1.1**.\n- **Evidence:** `test_app.py` contains `import pytest` and a standard `def test_add(): ...` test against `add()` in `app.py`; pytest artifacts exist in `.pytest_cache/` (node id `test_app.py::test_add`) and `__pycache__/test_app.cpython-314-pytest-9.1.1.pyc`.\n- **Running tests:** `python -m pytest` (or just `pytest`) from the project root — there's no pytest config, conftest, or CI workflow, so it relies on default discovery.\n- **Related tooling:** none — no coverage plugin, no linter/type-checker config, just pytest's built-in cache plugin."
  },
  "s06.ab": {
-  "直接探索（无 task）": {
-   "父上下文字符数": 17224,
-   "父消息条数": 6
+  "探索发生在父上下文": {
+   "父上下文字符数": 17024,
+   "父消息条数": 14
   },
-  "task 委派": {
-   "父上下文字符数": 1052,
+  "探索发生在子上下文": {
+   "父上下文字符数": 109,
    "父消息条数": 4
   }
  },
@@ -416,7 +453,7 @@
     "tools": [
      "load_skill"
     ],
-    "text": "I'll load the code-review skill to see its contents."
+    "text": "I'll list the available skills and load the code-review skill.\n\nThe skills available are:\n- **agent-builder**\n- **code-review**\n- **mcp-builder**\n- **pdf**"
    },
    {
     "kind": "tool",
@@ -428,7 +465,7 @@
     "kind": "turn",
     "n": 2,
     "tools": [],
-    "text": "**Skills available (4):**\n\n| Skill | Purpose |\n|---|---|\n| `agent-builder` | Design and build AI agents — architecture, agentic patterns, subagents, planning, skill mechanisms |\n| `code-review` | Thorough code reviews with security, performance, and maintainability analysis |\n| `mcp-builder` | Build MCP servers that give Claude new capabilities / external service integrations |\n| `pdf` | Extract text from PDFs, create PDFs, merge documents |\n\n**`code-review` loaded.** It's structured as a checklist across five areas — Security (Critical), Correctness, Performance, Maintainability, Testing — followed by a review output format, common anti-patterns for Python/JS, and a review workflow.\n\n**Its first rule** is Section 1, **Security (Critical)**, whose first item reads:\n\n> ### 1. Security (Critical)\n>\n> Check for:\n> - [ ] **Injection vulnerabilities**: SQL, command, XSS, template injection\n\nThe full Security section adds authentication issues (hardcoded credentials, weak auth), authorization flaws (missing access controls, IDOR), data exposure (sensitive data in logs/errors), cryptography (weak algorithms, improper key management), and dependency vulnerabilities (`npm audit`, `pip-audit`, `cargo audit`).\n\nWant me to run a code review against this sandbox (`s07`)? If so, point me at the target — I'd start with `git diff --stat` and a secret-scanning grep."
+    "text": "**Available skills:**\n1. `agent-builder` — Design and build AI agents for any domain\n2. `code-review` — Thorough code reviews with security, performance, and maintainability analysis\n3. `mcp-builder` — Build MCP (Model Context Protocol) servers\n4. `pdf` — Process PDF files (extract text, create, merge)\n\n**The first rule of the code-review skill** — under \"Review Checklist → 1. Security (Critical)\":\n\n> **Injection vulnerabilities**: SQL, command, XSS, template injection\n\nIt's accompanied by the recommended check: run `npm audit`, `pip-audit`, `cargo audit`, and grep for `password|secret|api_key`, plus the guidance to prefer parameterized queries (`cursor.execute(\"... WHERE id = ?\", (user_id,))`) and `subprocess.run([...])` over `os.system(f\"...\")`."
    }
   ],
   "loads": 1,
@@ -450,7 +487,7 @@
   "messages_after": 25,
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "prepare"
@@ -458,7 +495,7 @@
     "text": "50567 字符"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "compact",
     "args": "",
     "out": "7981 字符"
@@ -479,7 +516,7 @@
   "recalled": "[\n  {\n    \"source\": \"deploy-target.md\",\n    \"content\": \"---\\nname: deploy-target\\ndescription: 部署目标环境\\ntype: project\\n---\\n\\n本项目部署到 staging.example.com，采用 blue-green 切换。\\n\"\n  }\n]",
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "write_memory_file"
@@ -487,7 +524,7 @@
     "text": "存入一条记忆"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "load_memories",
     "args": "",
     "out": "[\n  {\n    \"source\": \"deploy-target.md\",\n    \"content\": \"---\\nname: deploy-target"
@@ -495,43 +532,47 @@
   ]
  },
  "s09.ab": {
-  "召回关": {
+  "无记忆库": {
    "召回字符数": 0,
    "命中已存事实": 0
   },
-  "召回开": {
-   "召回字符数": 108,
+  "关键词兜底选择器": {
+   "召回字符数": 0,
+   "命中已存事实": 0
+  },
+  "默认 LLM 选择器": {
+   "召回字符数": 178,
    "命中已存事实": 1
   }
  },
  "s10": {
   "trace": [
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "claim_task",
     "args": "B",
-    "out": "Blocked by: ['task_ff797953']"
+    "out": "Blocked by: ['task_f42d4fcb']"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "complete_task",
     "args": "A",
-    "out": "Completed task_ff797953 (写接口)\nUnblocked: 写测试"
+    "out": "Completed task_f42d4fcb (写接口)\nUnblocked: 写测试"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "claim_task",
     "args": "B",
-    "out": "Claimed task_2ad835e9 (写测试)"
+    "out": "Claimed task_f9200b75 (写测试)"
    }
   ],
   "early_blocked": true,
   "unblocked": true,
   "then_claimed": true,
   "persisted": [
-   "task_2ad835e9.json",
-   "task_58ba0499.json",
-   "task_ff797953.json"
+   "task_72b1c248.json",
+   "task_f42d4fcb.json",
+   "task_f9200b75.json"
   ]
  },
  "s10.ab": {
@@ -544,12 +585,12 @@
  },
  "s11": {
   "launch_seconds": 0.001,
-  "work_done_seconds": 0.002,
+  "work_done_seconds": 0.001,
   "notifications": 1,
   "started": "bg_0001",
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "bash"
@@ -557,7 +598,7 @@
     "text": "请求后台执行 sleep 2"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "background",
     "args": "",
     "out": "1 条通知"
@@ -566,7 +607,7 @@
  },
  "s11.ab": {
   "同步执行": {
-   "主循环被阻塞秒数": 2.0
+   "主循环被阻塞秒数": 2.01
   },
   "后台执行": {
    "主循环被阻塞秒数": 0.0
@@ -580,7 +621,7 @@
   ],
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "schedule_job"
@@ -588,9 +629,9 @@
     "text": "注册每分钟任务"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "poll_due_jobs",
-    "args": "2026-11-28 16:41:52",
+    "args": "2026-11-28 17:33:54",
     "out": "交付 1 条"
    }
   ]
@@ -606,13 +647,13 @@
  "s13": {
   "winners": 1,
   "results": [
-   "Claimed task_0778383c (共享任务)",
-   "Task task_0778383c is in_progress, cannot claim"
+   "Claimed task_7dcb6e5a (共享任务)",
+   "Task task_7dcb6e5a is in_progress, cannot claim"
   ],
   "inbox": 1,
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "claim_task"
@@ -620,7 +661,7 @@
     "text": "两个队友同时认领"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "claim",
     "args": "",
     "out": "1 个成功"
@@ -637,7 +678,7 @@
   "connect_msg": "Connected to MCP server 'docs'. Discovered 2 tools: search, get_version",
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "connect_mcp"
@@ -645,7 +686,7 @@
     "text": "连接 docs 服务"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "assemble",
     "args": "",
     "out": "8 个工具"
@@ -653,16 +694,16 @@
   ]
  },
  "s14.ab": {
-  "懒连接（首请求）": {
-   "工具 schema 字符数": 1565
+  "未连接任何 MCP 服务": {
+   "工具 schema 字符数": 1243
   },
-  "启动即全注册": {
+  "连接 docs+deploy 后": {
    "工具 schema 字符数": 1931
   }
  },
  "s13.ab": {
   "无锁": {
-   "重复认领次数（20 轮）": 15
+   "重复认领次数（20 轮）": 18
   },
   "有锁": {
    "重复认领次数（20 轮）": 0
@@ -670,7 +711,7 @@
  },
  "s00": {
   "stop_reason": "end_turn",
-  "text": "当前环境没有提供文件系统/终端访问权限，我无法实际列出目录或读取文件内容。\n\n你可以在终端运行以下命令完成：\n\n```bash\n# 列出当前目录文件\nls -1\n\n# 读取第一个文件的内容（普通文件，按名称排序）\nfirst_file=$(find . -maxdepth 1 -type f -printf '%f\\n' | sort | head -n 1)\necho \"第一个文件：$first_file\"\ncat \"$first_file\"\n```\n\n如果你把 `ls -1` 的输出发给我，我可以帮你确定“第一个文件”并给出读取命令。",
+  "text": "\n\n<bash>\nls -la\n</bash>",
   "really_listed": false
  },
  "s15": {
@@ -679,41 +720,64 @@
     "kind": "turn",
     "n": 1,
     "tools": [
-     "write_file"
+     "bash"
     ],
-    "text": "I'll create the file and read it back."
+    "text": ""
    },
    {
     "kind": "turn",
     "n": 2,
+    "tools": [
+     "write_file"
+    ],
+    "text": ""
+   },
+   {
+    "kind": "tool",
+    "name": "write_file",
+    "args": "{'content': 'integrated\\n', 'path': 'note.txt'}",
+    "out": "Wrote 11 bytes to note.txt"
+   },
+   {
+    "kind": "turn",
+    "n": 3,
     "tools": [
      "read_file"
     ],
     "text": ""
    },
    {
-    "kind": "turn",
-    "n": 3,
-    "tools": [],
-    "text": "Created `note.txt` with the word `integrated` and read it back successfully:\n\n```\nintegrated\n```"
+    "kind": "tool",
+    "name": "read_file",
+    "args": "{'path': 'note.txt'}",
+    "out": "integrated"
    },
    {
     "kind": "turn",
     "n": 4,
     "tools": [],
-    "text": "[]"
+    "text": "Done.\n\n- Created `note.txt` (11 bytes) containing `integrated` — verified by reading it back: `integrated`\n- Noted for this project: deployment target is **staging.example.com**.\n\nOne note: the bash write attempt was denied by permission policy, so I used the file-write tool instead."
+   },
+   {
+    "kind": "turn",
+    "n": 5,
+    "tools": [],
+    "text": "[\n  {\n    \"name\": \"deployment_target\",\n    \"type\": \"project\",\n    \"scope\": \"persistent\",\n    \"description\": \"The project's deployment target.\",\n    \"body\": \"staging.example.com\"\n  }\n]"
    }
   ],
-  "tool_calls": 0,
-  "memory_files": [],
+  "tool_calls": 2,
+  "memory_files": [
+   "MEMORY.md",
+   "deployment_target.md"
+  ],
   "note": "integrated"
  },
  "s15.ab": {
-  "cron 注入关": {
-   "本轮注入的定时 prompt 数": 0
+  "压缩挂载点关": {
+   "送入 call_llm 的字符数": 241271
   },
-  "cron 注入开": {
-   "本轮注入的定时 prompt 数": 1
+  "压缩挂载点开": {
+   "送入 call_llm 的字符数": 6047
   }
  },
  "s16": {
@@ -721,7 +785,7 @@
   "resume_agents": 0,
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "Workflow"
@@ -729,7 +793,7 @@
     "text": "首次运行"
    },
    {
-    "kind": "tool",
+    "kind": "step",
     "name": "resume",
     "args": "",
     "out": "agents=0"
@@ -738,13 +802,13 @@
  },
  "s16.ab": {
   "续跑（用缓存）": {
-   "第二次执行 agent() 数": 0
+   "执行 agent() 数": 0
   },
   "重跑（不用缓存）": {
-   "第二次执行 agent() 数": 11
+   "执行 agent() 数": 11
   },
-  "首次": {
-   "第二次执行 agent() 数": 11
+  "首次运行（无缓存）": {
+   "执行 agent() 数": 11
   }
  },
  "s17.ab": {
@@ -764,7 +828,7 @@
   "iterations": 3,
   "trace": [
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 1,
     "tools": [
      "evaluate"
@@ -772,7 +836,7 @@
     "text": "block"
    },
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 2,
     "tools": [
      "evaluate"
@@ -780,7 +844,7 @@
     "text": "block"
    },
    {
-    "kind": "turn",
+    "kind": "step",
     "n": 3,
     "tools": [
      "evaluate"

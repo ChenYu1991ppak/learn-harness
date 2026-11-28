@@ -975,7 +975,8 @@ unit(
 def _run():
     m = load("s15")
     context = m.update_context({}, [])
-    query = "Create note.txt containing the word integrated, then read it back."
+    query = ("Create note.txt containing the word integrated, then read it back. "
+                 "Also remember that this project deploys to staging.example.com.")
     msgs = [{"role": "user", "content": query}]
     with record(m) as tr:
         m.agent_loop(msgs, context, query)
@@ -1445,7 +1446,7 @@ print("目录真的被读出来了吗:", R["really_listed"])
 src = (VENDOR / "s15_integrated_harness" / "code.py").read_text().splitlines()
 MOUNTS = {
     "s01 循环": "while True", "s02 分发": "def assemble_tool_pool",
-    "s03 权限": "def check_permission", "s04 Hook": "def trigger_hooks",
+    "s03 权限": "def permission_hook", "s04 Hook": "def trigger_hooks",
     "s05 计划": "rounds_since_todo", "s06 子 agent": "def spawn_subagent",
     "s07 技能": "def load_skill", "s08 压缩": "def prepare_context",
     "s09 记忆": "def remember_after_turn", "s10 任务": "def claim_task",
@@ -1460,6 +1461,7 @@ print(f"{'机制':16} {'在 s15 源码中的行号':>20}")
 for name, ln in hits.items():
     print(f"{name:16} {str(ln) if ln else '未找到':>20}")
 print(f"\n{sum(1 for v in hits.values() if v)}/{len(hits)} 个机制出现在同一个文件里。")
+print("注意 s03 的闸门到 s15 已经叫 permission_hook——权限本身也挂到了 s04 的 hook 上。")
 ''')
     md("""
 **十七章不是十七个系统，是同一个 `while True` 上的十七个挂载点。**

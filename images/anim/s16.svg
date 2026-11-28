@@ -4,33 +4,33 @@
 <text x="20" y="28" font-size="16" font-weight="600" fill="#0f172a">s16 · 编排：一次调用跑完一整套</text>
 <text x="740" y="28" font-size="11" fill="#94a3b8" text-anchor="end">帧序来自真实运行 · 2 步循环</text>
 <line x1="170" y1="92.0" x2="210" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="170" y1="92.0" x2="210" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></line>
+<line x1="170" y1="92.0" x2="210" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="330" y1="92.0" x2="370" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
 <line x1="330" y1="92.0" x2="370" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></line>
 <line x1="500" y1="92.0" x2="540" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="500" y1="92.0" x2="540" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="500" y1="92.0" x2="540" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="595.0" y1="114" x2="445.0" y2="224" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="595.0" y1="114" x2="445.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="595.0" y1="114" x2="445.0" y2="224" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <line x1="520" y1="202.0" x2="370" y2="92.0" stroke="#cbd5e1" stroke-width="1.6" marker-end="url(#ar)"/>
-<line x1="520" y1="202.0" x2="370" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></line>
+<line x1="520" y1="202.0" x2="370" y2="92.0" stroke="#2563eb" stroke-width="2.6" marker-end="url(#arb)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></line>
 <rect x="30" y="70" width="140" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="30" y="70" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="30" y="70" width="140" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="100.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">Workflow 调用</text>
 <rect x="210" y="70" width="120" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="210" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
+<rect x="210" y="70" width="120" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;0;0"/></rect>
 <text x="270.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">脚本编排</text>
 <rect x="370" y="70" width="130" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="370" y="70" width="130" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="370" y="70" width="130" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="435.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">agent() × N</text>
 <rect x="540" y="70" width="110" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="540" y="70" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="540" y="70" width="110" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="595.0" y="97.0" text-anchor="middle" font-size="13" fill="#334155">journal</text>
 <rect x="370" y="180" width="150" height="44" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
-<rect x="370" y="180" width="150" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<rect x="370" y="180" width="150" height="44" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
 <text x="445.0" y="207.0" text-anchor="middle" font-size="13" fill="#334155">resume 用缓存</text>
 <line x1="20" y1="254" x2="740" y2="254" stroke="#e2e8f0"/>
-<text x="20" y="276" font-size="13" fill="#475569" opacity="0">第 1 轮：模型返回 Workflow<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">步骤 1：首次运行<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
 <text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">1/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></text>
-<text x="20" y="276" font-size="13" fill="#475569" opacity="0">执行 resume → agents=0<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
+<text x="20" y="276" font-size="13" fill="#475569" opacity="0">步骤 2：resume agents=0<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 <text x="740" y="276" font-size="12" fill="#94a3b8" text-anchor="end" opacity="0">2/2<animate attributeName="opacity" calcMode="discrete" dur="3.20s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></text>
 </svg>
