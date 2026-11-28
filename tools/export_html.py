@@ -17,7 +17,7 @@ jobs = [
     ([], "tutorial-full.html", "讲义版：带代码，课后对照上游"),
 ]
 for extra, name, desc in jobs:
-    cmd = [sys.executable, "-m", "nbconvert", "--to", "html", *extra,
+    cmd = [sys.executable, "-m", "nbconvert", "--to", "html", "--embed-images", *extra,
            "--output", name, "--output-dir", str(OUT), str(SRC)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
