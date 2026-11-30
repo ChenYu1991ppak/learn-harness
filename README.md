@@ -14,7 +14,29 @@
 ## 时间
 
 全讲 **128 分钟**；只讲**主线**（开场 + s01–s06 + s08 + s15 + 收尾）**68 分钟**。
-每单元的分钟数与主线/支线标记见 [SCRIPT.md](SCRIPT.md)。
+每章一份问题驱动讲解提纲，在 [scripts/](scripts/)；分钟数与主线/支线标在稿头，整场时间轴如下。
+
+| 单元 | 主题 | 分钟 | 线 | 讲稿 |
+|---|---|---|---|---|
+| 开场 | 模型 ≠ Agent | 4 | 主线 | 并入 [s01](scripts/s01_agent_loop.md) |
+| s01 | 循环：有 tool_use 就继续，没有就停 | 6 | 主线 | [s01](scripts/s01_agent_loop.md) |
+| s02 | 分发表：加一个工具只加一行 | 7 | 主线 | [s02](scripts/s02_tool_use.md) |
+| s03 | 权限：执行前的三道闸门 | 7 | 主线 | [s03](scripts/s03_permission.md) |
+| s04 | Hook：挂在循环上，不写进循环里 | 7 | 主线 | [s04](scripts/s04_hooks.md) |
+| s05 | 计划：先列清单，再做 | 8 | 主线 | [s05](scripts/s05_todo_write.md) |
+| s06 | 子 agent：给子任务一段独立上下文 | 8 | 主线 | [s06](scripts/s06_subagent.md) |
+| s07 | 技能：用到时再加载 | 6 | 支线 | [s07](scripts/s07_skill_loading.md) |
+| s08 | 压缩：先整理，再总结 | 9 | 主线 | [s08](scripts/s08_context_compact.md) |
+| s09 | 记忆：跨会话留下来 | 7 | 支线 | [s09](scripts/s09_memory.md) |
+| s10 | 任务图：排好序，持久化 | 7 | 支线 | [s10](scripts/s10_task_system.md) |
+| s11 | 后台：慢操作不阻塞主循环 | 6 | 支线 | [s11](scripts/s11_background_tasks.md) |
+| s12 | 定时：到点入队，空闲再交付 | 6 | 支线 | [s12](scripts/s12_cron_scheduler.md) |
+| s13 | 团队：认领必须原子 | 8 | 支线 | [s13](scripts/s13_agent_teams.md) |
+| s14 | MCP：连接后才发现工具 | 5 | 支线 | [s14](scripts/s14_mcp_plugin.md) |
+| s15 | 集成：多种机制，一个循环 | 8 | 主线 | [s15](scripts/s15_integrated_harness.md) |
+| s16 | 编排：一次调用跑完一整套 | 8 | 支线 | [s16](scripts/s16_workflow_runtime.md) |
+| s17 | 目标：模型想停，判断器说了算 | 7 | 支线 | [s17](scripts/s17_goal_loop.md) |
+| 收尾 | 挂载点普查 | 4 | 主线 | 并入 [s17](scripts/s17_goal_loop.md) |
 
 ## 每个单元的节拍
 
@@ -26,7 +48,7 @@
 
 ```
 tutorial.ipynb / tutorial-prerun.ipynb   教程本体
-SCRIPT.md            讲者稿件（分钟数、主线/支线、演示提示）
+scripts/             每章讲解提纲（问题驱动，s01–s17 各一份，含分钟数与主线/支线）
 GLOSSARY.md          术语表：章节/单元/机制/轨迹/机制图/消融实验
 docs/adr/            架构决定记录
 vendor/learn-claude-code/   上游固定 commit（见 PINNED_COMMIT），只读参照

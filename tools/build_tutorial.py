@@ -1545,7 +1545,8 @@ def write_experiments():
 
 
 def build_script():
-    """从同一份 UNITS 生成讲者稿件。节拍只写一次，避免 17 遍重复。"""
+    """（已停用，不再随构建调用）原从 UNITS 生成 SCRIPT.md 讲者稿件。
+    现已被 scripts/ 下每章一份的问题驱动讲解提纲取代；整场时间轴见 README.md。"""
     total = sum(u["minutes"] for u in UNITS) + 8
     main = sum(u["minutes"] for u in UNITS if u["track"] == "主线") + 8
     L = [
@@ -1586,4 +1587,3 @@ if __name__ == "__main__":
     write_experiments()
     build(False)
     build(True)
-    build_script()
