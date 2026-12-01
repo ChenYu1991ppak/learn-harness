@@ -4,7 +4,7 @@
 notebook 只 `from runtime import *`，其余代码格一律是 harness 本身。
 """
 
-import ast, builtins, contextlib, difflib, html, importlib.util, inspect, io, json, os, warnings
+import ast, builtins, contextlib, difflib, html, importlib.util, inspect, io, json, linecache, os, re, warnings
 import pathlib, shutil, sys, threading, time, types
 from datetime import datetime
 
@@ -28,6 +28,119 @@ else:
     os.environ.setdefault("MODEL_ID", _m["id"])
 os.environ.pop("ANTHROPIC_AUTH_TOKEN", None)
 warnings.filterwarnings("ignore", message=".*IFrame.*")
+
+# 共享脚手架：机制代码格直接用 client/MODEL，不必每章重复建连接 boilerplate。
+from anthropic import Anthropic  # noqa: E402
+client = Anthropic(base_url=os.getenv("ANTHROPIC_BASE_URL"))
+MODEL = os.environ["MODEL_ID"]
+
+
+def plain(c):
+    """消息内容的可打印形式：str 原样返回，block 列表转成普通 dict 列表。"""
+    if isinstance(c, str):
+        return c
+    out = []
+    for b in c:
+        d = {}
+        for k in ("type", "text", "name", "input", "content"):
+            v = b.get(k) if isinstance(b, dict) else getattr(b, k, None)
+            if v is not None:
+                d[k] = v
+        out.append(d)
+    return out
+
+
+_ANSI = re.compile(r"\x1b\[[0-9;]*m")
+_ROLE_COLOR = {"assistant": "#2563eb", "user": "#d97706", "system": "#7c3aed"}
+_TYPE_COLOR = {"tool_use": "#7c3aed", "tool_result": "#16a34a", "text": "#334155"}
+
+
+def _clip_body(s, limit=1500, head=240):
+    """超长正文只留可读骨架＋截断标记（与机制图 clip 同口径）。
+
+    填充文件/整段历史这类教学填充物不该灌满讲义输出：同字符超长串、同文本重复行
+    先压缩成「样例＋真实次数」，仍超长的再留头部＋截断标记。全文仍在 messages 里，
+    消融格统计的也是压缩前的真实字符数。
+    """
+    s = str(s)
+    s = re.sub(r"(.)\1{59,}", lambda m: m.group(1) * 30 + f"…(×{len(m.group(0))})", s)
+    s = re.sub(r"(?m)^([^\n]{1,80})\n(?:\1\n){9,}\1?",
+               lambda m: m.group(1) + "\n" + m.group(1) +
+                         f"\n…(同一行共 {len(m.group(0).splitlines())} 次)\n", s)
+    if len(s) <= limit:
+        return s
+    return s[:head] + f"\n… (+{len(s) - head} 字符已截断，全文在 messages)"
+
+
+def _message_html(role, content, channel="main"):
+    """一条 message 的 HTML 片段：role 彩色标签，block 按类型着色、真实换行＋缩进。"""
+    import html as _html
+    color = _ROLE_COLOR.get(role, "#64748b")
+    label = f"{role} · 子agent" if channel == "sub" else role
+    parts = [f'<div style="margin:6px 0 2px;font-weight:600;color:{color}">── {label} ──</div>']
+    c = plain(content)
+    if isinstance(c, str):
+        blocks = [{"type": "text", "text": c}]
+    else:
+        blocks = c
+    for b in blocks:
+        t = b.get("type") or "text"
+        tc = _TYPE_COLOR.get(t, "#64748b")
+        if t == "tool_use":
+            body = f'[tool_use] {b.get("name")} ' + _clip_body(json.dumps(b.get("input", {}), ensure_ascii=False))
+        elif t == "tool_result":
+            body = "[tool_result]\n" + _clip_body(_ANSI.sub("", str(b.get("content", ""))))
+        else:
+            body = _clip_body(_ANSI.sub("", str(b.get("text", ""))))
+        esc = _html.escape(body)
+        parts.append(f'<pre style="margin:0 0 0 14px;padding:6px 8px;background:#f8fafc;'
+                     f'border-left:3px solid {tc};white-space:pre-wrap;font-size:12px">{esc}</pre>')
+    return "".join(parts)
+
+
+_COLUMNS = None  # 活跃的两栏会话：{"main": [html…], "sub": [html…], "did": display_id}
+
+
+def _columns_html(sess):
+    titles = sess.get("titles") or ("主 agent", "子 agent（subagent）")
+    def col(title, items):
+        body = "".join(items) or '<div style="color:#94a3b8;font-size:12px;padding:6px">（暂无消息）</div>'
+        return (f'<div style="flex:1;min-width:0;border:1px solid #e2e8f0;border-radius:8px;padding:8px">'
+                f'<div style="font-weight:700;color:#0f172a;border-bottom:1px solid #e2e8f0;'
+                f'padding-bottom:4px;margin-bottom:6px">{title}</div>{body}</div>')
+    return ('<div style="display:flex;gap:12px;align-items:flex-start">'
+            + col(titles[0], sess["main"]) + col(titles[1], sess["sub"]) + '</div>')
+
+
+@contextlib.contextmanager
+def message_columns(titles=None):
+    """两栏消息显示：默认左栏主 agent、右栏子 agent；titles 可定制栏标题（如 s13 的两个队友）。
+    消息到达即增量更新同一块输出。
+
+    上下文内 show_message 按 channel 归栏；退出后恢复逐条显示。
+    """
+    global _COLUMNS
+    from IPython.display import HTML, display
+    sess = {"main": [], "sub": [], "did": None, "titles": titles}
+    prev = _COLUMNS
+    _COLUMNS = sess
+    try:
+        handle = display(HTML(_columns_html(sess)), display_id=True)
+        sess["did"] = handle.display_id
+        yield
+    finally:
+        _COLUMNS = prev
+
+
+def show_message(role, content, channel="main"):
+    """把一条 message 渲染成可读富文本；message_columns() 上下文内按 channel 归入两栏。"""
+    from IPython.display import HTML, display, update_display
+    frag = _message_html(role, content, channel)
+    if _COLUMNS is not None:
+        _COLUMNS.setdefault(channel, []).append(frag)
+        update_display(HTML(_columns_html(_COLUMNS)), display_id=_COLUMNS["did"])
+    else:
+        display(HTML(frag))
 
 # notebook 没有交互终端：权限 hook 的 input() 换成脚本化应答，默认拒绝。
 # 需要放行的单元自己往 _ANSWERS 里塞 "y"。
@@ -81,6 +194,27 @@ def load(tag):
         return mod
     finally:
         os.chdir(old)
+
+
+def load_chapters(upto):
+    """把 s01..upto 各章 notebook 的机制格按序 exec 进调用者全局（零 API）。
+
+    拆分后的 tutorial：每章一个 sNN.ipynb。只载入带 mechanism 标签的定义格，
+    不跑演示/消融格。exec 进调用者全局 ⇒ 与原单 notebook 相同的单命名空间：
+    晚绑定、猴子补丁、record(sys.modules["__main__"]) 全部照旧。
+    """
+    g = inspect.currentframe().f_back.f_globals
+    for i in range(1, int(upto[1:]) + 1):
+        tag = f"s{i:02d}"
+        # 章节文件名与上游目录同名：sNN_<主题>.ipynb
+        nb = json.loads((ROOT / f"{CHAPTERS[tag].name}.ipynb").read_text())
+        for c in nb["cells"]:
+            if c["cell_type"] == "code" and "mechanism" in c.get("metadata", {}).get("tags", []):
+                src = "".join(c["source"])
+                fname = f"{tag}.ipynb:mechanism"
+                # 像 IPython 一样登记 linecache，载入的函数也能 inspect.getsource
+                linecache.cache[fname] = (len(src), None, src.splitlines(keepends=True), fname)
+                exec(compile(src, fname, "exec"), g)
 
 
 @contextlib.contextmanager
@@ -228,23 +362,8 @@ def show_figure(tag, scale=1.0):
     画图与控件都在 SVG 文件里（tools/add_figure_controls.py 注入），
     这里只负责把它作为 iframe 文档加载——脚本才会执行。
     同一文件用 <img> 引用时脚本被忽略，仍是自动循环。
+    HTML 封装与生成器共用 figure_view.figure_html（纯函数，无副作用）。
     """
-    import html as _html
-    import re as _re
     from IPython.display import HTML
-    p = ROOT / "images" / "od" / f"{tag}.svg"
-    if not p.exists():
-        raise FileNotFoundError(f"缺少机制图 {p}")
-    svg = p.read_text()
-    vb = _re.search(r'viewBox="([^"]+)"', svg).group(1).split()
-    w, h = float(vb[2]), float(vb[3]) + 40      # +40 是控件条
-    # srcdoc 是 HTML 文档：必须包一层 html/body，否则 SVG 被当成内联元素，
-    # 脚本里的 documentElement 会是 <html>，拿不到 SMIL 时钟。
-    doc = ('<!doctype html><html><head><meta charset="utf-8">'
-           '<style>html,body{margin:0;padding:0;background:#fff}'
-           'svg{display:block;width:100%;height:auto}</style></head><body>'
-           + svg + '</body></html>')
-    return HTML(
-        f'<iframe srcdoc="{_html.escape(doc, quote=True)}" '
-        f'style="width:100%;max-width:{int(w*scale)}px;height:{int(h*scale)}px;'
-        f'border:1px solid #e2e8f0;border-radius:8px;background:#fff"></iframe>')
+    from figure_view import figure_html
+    return HTML(figure_html(tag, scale, ROOT))
