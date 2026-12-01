@@ -1,0 +1,33 @@
+"""s03 权限三道闸门：关键逻辑注释（锚点整行精确匹配，注释插在锚点行之前）。"""
+
+PAIRS = [
+    ('    "用工具解决任务。不要自行请求批准。"\n',
+     "    # SYSTEM 明确「别自己请示，照常发起调用」：审批权在 harness 闸门，不靠模型自觉\n"),
+    ('DENY_LIST = ["rm -rf /", "sudo", "shutdown", "reboot", "mkfs", "dd if=", "> /dev/sda"]\n',
+     "# 闸门 1 · 硬拒绝：命中直接拒，不进审批——优先级最高、成本最低\n"),
+    ("        if pattern in command:\n",
+     "        # 纯子串匹配：换空白、拆成 rm -r -f / 等写法即可绕过——字符串规则不是真沙箱\n"),
+    ("DESTRUCTIVE_COMMAND_WORD = re.compile(\n",
+     "# 闸门 2 用正则识别「作为命令词」的 rm/del（行首或 ;&| 等之后），减少对含 rm 文件名的误伤\n"),
+    ("PERMISSION_RULES = [\n",
+     "# 规则表：每条 = 适用工具 + check 谓词 + 提示语；加规则只加一条，检查函数不用改\n"),
+    ('     "check": lambda args: not (WORKDIR / args.get("path", "")).resolve().is_relative_to(WORKDIR),\n',
+     "     # 文件类规则：路径逃出工作区要审批（s02 是直接拒绝，这里改为问人）\n"),
+    ('        if tool_name in rule["tools"] and rule["check"](args):\n',
+     "        # 先按工具名过滤再跑 check：规则只对声明的工具生效；命中返回提示语，未命中返回 None\n"),
+    ("def ask_user(tool_name: str, args: dict, reason: str) -> str:\n",
+     "# 闸门 3 · 人工审批：只有规则命中才走到这里；input 阻塞等待，harness 停住直到人给出答案\n"),
+    ('    return "allow" if choice in ("y", "yes") else "deny"\n',
+     "    # 默认拒绝：回车或任何其他输入都算 deny，宁可多拦不可误放\n"),
+    ("def check_permission(block) -> bool:\n",
+     "# 三道闸门串联：硬拒绝 → 规则 → 审批，成本从低到高，任一道拒绝即短路返回、不再往下走\n"),
+    ('    if block.name == "bash":\n',
+     "    # 闸门 1 只针对 bash（命令字符串）；文件工具直接走闸门 2\n"),
+    ("        decision = ask_user(block.name, block.input, reason)\n",
+     "        # 规则命中才进人工审批；未命中直接走到下面的 return True 放行\n"),
+    ("            if not check_permission(block):\n",
+     "            # 闸门只看 block（工具名 + 参数），与消息历史无关——纯判断，便于测试与整体替换（s04 就这么做）\n"),
+    ('                results.append({"type": "tool_result", "tool_use_id": block.id,\n',
+     "                # 被拒也必须回 tool_result：每个 tool_use 都要有配对结果，否则下一轮 API 报错；\n"
+     "                # 模型看到 \"Permission denied.\" 后会换思路\n"),
+]
