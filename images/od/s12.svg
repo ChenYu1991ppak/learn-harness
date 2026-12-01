@@ -1,94 +1,589 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 374" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 976" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="374" fill="#f8fafc"/>
+<rect width="1240" height="976" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s12 · 定时：到点入队，空闲再交付</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="190" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">定时 job</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M187.0 121.3 L223.7 121.3" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M333.8 121.3 L370.4 121.3" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M462.1 121.3 L498.8 121.3" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M462.1 121.3 L498.8 121.3" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M558.4 141.5 L430.0 242.4" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M558.4 141.5 L430.0 242.4" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M430.0 242.4 L118.3 141.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="49.5" y="101.2" width="137.5" height="40.3" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="118.3" y="125.3" text-anchor="middle" font-size="12" fill="#334155">CronJob（落盘）</text>
-<rect x="223.7" y="101.2" width="110.0" height="40.3" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="278.7" y="125.3" text-anchor="middle" font-size="12" fill="#334155">到点入队</text>
-<rect x="370.4" y="101.2" width="91.7" height="40.3" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="416.3" y="125.3" text-anchor="middle" font-size="12" fill="#334155">队列</text>
-<rect x="370.4" y="101.2" width="91.7" height="40.3" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="498.8" y="101.2" width="119.2" height="40.3" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="558.4" y="125.3" text-anchor="middle" font-size="12" fill="#334155">agent 空闲</text>
-<rect x="498.8" y="101.2" width="119.2" height="40.3" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="370.4" y="202.0" width="119.2" height="40.3" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="430.0" y="226.2" text-anchor="middle" font-size="12" fill="#334155">交付 prompt</text>
-<rect x="370.4" y="202.0" width="119.2" height="40.3" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">* * * * * → run date</text>
-<line x1="684" y1="236" x2="1134" y2="236" stroke="#e2e8f0"/>
-<text x="684" y="256" font-size="11" fill="#64748b">已交付 prompt</text>
-<text x="1134" y="256" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 7 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="864" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">定时 job · 真实状态轨迹</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9474)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/><stop offset="100%" stop-color="#8c8ba0"/>
+    </linearGradient>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+    <marker id="u_arrow-indigo" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8ba0"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="480" fill="#fbfbfb" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="760" height="44" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="36" width="760" height="8" fill="url(#u_header)"/>
+  <text x="380" y="28" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Cron Scheduler — 独立调度线程 + cron_queue 注入点</text>
+
+  <!-- Legend -->
+  <rect x="40" y="56" width="12" height="10" rx="2" fill="#fafafb" stroke="#9da5af" stroke-width="1"/>
+  <text x="58" y="66" fill="#6c7583" font-size="10" font-weight="600">S04 工具与 Hooks</text>
+  <rect x="160" y="56" width="12" height="10" rx="2" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="178" y="66" fill="#8c8ba0" font-size="10" font-weight="600">S12 新增</text>
+
+  <!-- ===== Row 1: Full Agent Loop Chain ===== -->
+
+  <!-- consume_cron_queue (S12 new, indigo) -->
+  <rect x="30" y="100" width="95" height="48" rx="8" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="2"/>
+  <text x="77" y="120" fill="#4f4f60" font-size="9" font-weight="700" text-anchor="middle">consume</text>
+  <text x="77" y="134" fill="#4f4f60" font-size="9" font-weight="700" text-anchor="middle">cron_queue</text>
+  <text x="77" y="144" fill="#9da5af" font-size="7" text-anchor="middle">★ S12 注入点</text>
+
+  <line x1="125" y1="124" x2="143" y2="124" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- messages 基础指令 -->
+  <rect x="146" y="100" width="80" height="48" rx="8" fill="#fafafb" stroke="#9da5af" stroke-width="1.2"/>
+  <text x="186" y="128" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">messages</text>
+
+  <line x1="226" y1="124" x2="244" y2="124" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- system prompt 基础指令 -->
+  <rect x="247" y="94" width="115" height="60" rx="8" fill="#fafafb" stroke="#9da5af" stroke-width="1.2"/>
+  <text x="304" y="116" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">system prompt</text>
+  <text x="304" y="130" fill="#9da5af" font-size="8" text-anchor="middle">SYSTEM</text>
+  <text x="304" y="142" fill="#9da5af" font-size="8" text-anchor="middle">基础指令</text>
+
+  <line x1="362" y1="124" x2="380" y2="124" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- LLM call -->
+  <rect x="383" y="94" width="100" height="60" rx="8" fill="#fafafb" stroke="#9da5af" stroke-width="1.2"/>
+  <text x="433" y="116" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">LLM call</text>
+  <text x="433" y="130" fill="#9da5af" font-size="8" text-anchor="middle">client.messages.create</text>
+  <text x="433" y="142" fill="#9da5af" font-size="8" text-anchor="middle">model request</text>
+
+  <line x1="483" y1="124" x2="501" y2="124" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- TOOL DISPATCH (expanded) -->
+  <rect x="504" y="88" width="220" height="72" rx="8" fill="#fafafb" stroke="#9da5af" stroke-width="1.2"/>
+  <text x="614" y="106" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">TOOL DISPATCH</text>
+  <text x="519" y="122" fill="#7c8494" font-size="8">基础工具 → bash, read, write, edit, glob</text>
+  <text x="519" y="134" fill="#87776f" font-size="8">PreToolUse → permission + log</text>
+  <text x="519" y="146" fill="#8c8ba0" font-size="8" font-weight="600">cron → schedule_cron, list, cancel (S12)</text>
+  <text x="519" y="156" fill="#7c8494" font-size="8">PostToolUse → output check</text>
+
+  <!-- Loop back arrow -->
+  <path d="M 724 124 L 748 124 L 748 170 L 77 170 L 77 148" fill="none" stroke="#9da5af" stroke-width="1" marker-end="url(#u_arrow)" stroke-dasharray="5,4"/>
+  <text x="400" y="183" fill="#9da5af" font-size="9" text-anchor="middle">loop back: tool_results → next turn</text>
+
+  <!-- ===== Row 2: Cron Scheduler Thread (indigo) ===== -->
+  <rect x="30" y="206" width="250" height="90" rx="8" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="2"/>
+  <text x="155" y="226" fill="#4f4f60" font-size="11" font-weight="700" text-anchor="middle">cron_scheduler_loop（独立 daemon 线程）</text>
+  <text x="48" y="244" fill="#8c8ba0" font-size="9">wait(1s) → poll_due_jobs(datetime.now())</text>
+  <text x="48" y="258" fill="#8c8ba0" font-size="9">匹配 → 持久化状态 → 加入队列</text>
+  <text x="48" y="272" fill="#6b7280" font-size="8">last_fired 防止同一分钟重复入队</text>
+  <text x="48" y="286" fill="#6b7280" font-size="8">模型接收 prompt 后删除一次性任务</text>
+
+  <!-- Arrow: scheduler → cron_queue -->
+  <path d="M 155 296 L 155 330" fill="none" stroke="#8c8ba0" stroke-width="1.5" marker-end="url(#u_arrow-indigo)"/>
+
+  <!-- cron_queue (indigo) -->
+  <rect x="60" y="333" width="200" height="38" rx="8" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="2"/>
+  <text x="160" y="352" fill="#4f4f60" font-size="10" font-weight="700" text-anchor="middle">cron_queue</text>
+  <text x="160" y="364" fill="#8c8ba0" font-size="8" text-anchor="middle">cron_lock 保护 · scheduler 写 · processor 交付</text>
+
+  <!-- Arrow: cron_queue → consume_cron_queue (connects to top row) -->
+  <path d="M 77 333 L 77 318 L 18 318 L 18 124 L 30 124" fill="none" stroke="#8c8ba0" stroke-width="2" marker-end="url(#u_arrow-indigo)"/>
+  <text x="72" y="313" fill="#8c8ba0" font-size="8" font-weight="600" text-anchor="middle">Agent 空闲后交付</text>
+
+  <!-- ===== Row 2 Right: CronJob + Storage ===== -->
+  <rect x="320" y="206" width="410" height="90" rx="8" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="2"/>
+  <text x="525" y="226" fill="#4f4f60" font-size="11" font-weight="700" text-anchor="middle">CronJob + 持久化</text>
+  <text x="338" y="244" fill="#8c8ba0" font-size="9" font-weight="600">CronJob 核心字段:</text>
+  <text x="455" y="244" fill="#6b7280" font-size="8">id, cron, prompt, recurring, durable</text>
+  <text x="338" y="260" fill="#8c8ba0" font-size="9" font-weight="600">Durable → .scheduled_tasks.json</text>
+  <text x="560" y="260" fill="#6b7280" font-size="8">重启后 load_durable_jobs 恢复</text>
+  <text x="338" y="276" fill="#8c8ba0" font-size="9" font-weight="600">Session-only → 内存 only</text>
+  <text x="530" y="276" fill="#6b7280" font-size="8">进程关闭即丢</text>
+  <text x="338" y="292" fill="#a48f8f" font-size="9" font-weight="600">⚠ 进程关闭 = 调度停止（不是 OS 级 crontab）</text>
+
+  <!-- ===== Row 3: 5-field cron reference ===== -->
+  <rect x="30" y="390" width="700" height="76" rx="6" fill="#fafafb" stroke="#e7e9eb" stroke-width="1"/>
+  <text x="60" y="412" fill="#383e45" font-size="11" font-weight="600">五段式 Cron 表达式</text>
+  <rect x="60" y="422" width="52" height="16" rx="3" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="86" y="434" fill="#8c8ba0" font-size="9" text-anchor="middle">*</text>
+  <rect x="118" y="422" width="52" height="16" rx="3" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="144" y="434" fill="#8c8ba0" font-size="9" text-anchor="middle">*</text>
+  <rect x="176" y="422" width="52" height="16" rx="3" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="202" y="434" fill="#8c8ba0" font-size="9" text-anchor="middle">*</text>
+  <rect x="234" y="422" width="52" height="16" rx="3" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="260" y="434" fill="#8c8ba0" font-size="9" text-anchor="middle">*</text>
+  <rect x="292" y="422" width="52" height="16" rx="3" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1"/>
+  <text x="318" y="434" fill="#8c8ba0" font-size="9" text-anchor="middle">*</text>
+  <text x="60" y="455" fill="#9da5af" font-size="8">分钟</text>
+  <text x="130" y="455" fill="#9da5af" font-size="8">小时</text>
+  <text x="194" y="455" fill="#9da5af" font-size="8">日</text>
+  <text x="254" y="455" fill="#9da5af" font-size="8">月</text>
+  <text x="310" y="455" fill="#9da5af" font-size="8">星期</text>
+
+  <text x="380" y="434" fill="#4f5661" font-size="9">*/5 * * * * → 每 5 分钟</text>
+  <text x="380" y="450" fill="#4f5661" font-size="9">0 9 * * 1-5 → 工作日 9:00</text>
+  <text x="560" y="434" fill="#4f5661" font-size="9">0 9 * * * → 每天 9:00</text>
+  <text x="560" y="450" fill="#4f5661" font-size="9">支持: *, */N, N, N-M, N,M,...</text>
+<rect x="320" y="206" width="410" height="90" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;1;1;0"/></rect><rect x="30" y="206" width="250" height="90" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;1;0;0;0;0;0"/></rect><rect x="60" y="333" width="200" height="38" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></rect><rect x="30" y="100" width="95" height="48" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></rect><path d="M 77 333 L 77 318 L 18 318 L 18 124 L 30 124" fill="none" stroke="#2563eb" stroke-width="3.4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></path><rect x="146" y="100" width="80" height="48" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></rect><rect x="383" y="94" width="100" height="60" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#fffbeb"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#d97706"/>
+<text x="794" y="245" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">lse, "last_fired": null}]</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">* * * * * → run date</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">交付 1 条 prompt</text>
-<line x1="684" y1="236" x2="1134" y2="236" stroke="#e2e8f0"/>
-<text x="684" y="256" font-size="11" fill="#64748b">已交付 prompt</text>
-<text x="1134" y="256" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="355" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">e day=True month=True weekday=True</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="292" x2="1152" y2="292" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="28" y="301" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="314" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · 注册 job</text>
-<text x="42" y="335" font-size="12" fill="#64748b">* * * * * → run date</text>
-<text x="1152" y="314" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="355" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e day=True month=True weekday=True</text>
+<rect x="782" y="391" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="391" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="403" font-size="9.5" fill="#94a3b8">job 03</text>
+<text x="794" y="415" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">poll_due_jobs(2026-01-01 09:00) → cron_queue 0 → 1</text>
+<rect x="782" y="425" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="425" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="437" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pending_delivery False→True · last_fired None→2026-</text>
+<text x="794" y="463" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">01-01 09:00 · durable 文件同步更新</text>
+<rect x="782" y="473" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="473" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="485" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">stdout: [cron] due cron_00000001: run date</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="28" y="301" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="314" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · 到点入队并交付</text>
-<text x="42" y="335" font-size="12" fill="#64748b">交付 1 条 prompt</text>
-<text x="1152" y="314" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="355" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e day=True month=True weekday=True</text>
+<rect x="782" y="391" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="391" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="403" font-size="9.5" fill="#94a3b8">job 03</text>
+<text x="794" y="415" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">poll_due_jobs(2026-01-01 09:00) → cron_queue 0 → 1</text>
+<rect x="782" y="425" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="425" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="437" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pending_delivery False→True · last_fired None→2026-</text>
+<text x="794" y="463" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">01-01 09:00 · durable 文件同步更新</text>
+<rect x="782" y="473" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="473" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="485" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] due cron_00000001: run date</text>
+<rect x="782" y="507" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">job 04</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">agent_loop 空闲启动 → consume_cron_queue() 取走 1 条</text>
+<text x="794" y="545" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> · cron_queue 1 → 0</text>
+<rect x="782" y="555" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="555" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="567" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Scheduled] run date</text>
+<rect x="782" y="589" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="589" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="601" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">stdout: [cron] delivered cron_00000001: run date</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<rect x="28" y="358" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="358" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
-<rect x="590.0" y="358" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="355" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e day=True month=True weekday=True</text>
+<rect x="782" y="391" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="391" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="403" font-size="9.5" fill="#94a3b8">job 03</text>
+<text x="794" y="415" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">poll_due_jobs(2026-01-01 09:00) → cron_queue 0 → 1</text>
+<rect x="782" y="425" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="425" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="437" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pending_delivery False→True · last_fired None→2026-</text>
+<text x="794" y="463" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">01-01 09:00 · durable 文件同步更新</text>
+<rect x="782" y="473" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="473" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="485" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] due cron_00000001: run date</text>
+<rect x="782" y="507" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">job 04</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">agent_loop 空闲启动 → consume_cron_queue() 取走 1 条</text>
+<text x="794" y="545" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> · cron_queue 1 → 0</text>
+<rect x="782" y="555" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="555" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="567" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Scheduled] run date</text>
+<rect x="782" y="589" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] delivered cron_00000001: run date</text>
+<rect x="782" y="623" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="623" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="635" font-size="9.5" fill="#94a3b8">message 02 · text</text>
+<text x="794" y="647" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">已收到定时任务：run date</text>
+<rect x="782" y="657" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="657" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="669" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="681" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">受控模型回复 · 首次成功响应后循环自动 acknowledge</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="355" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e day=True month=True weekday=True</text>
+<rect x="782" y="391" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="391" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="403" font-size="9.5" fill="#94a3b8">job 03</text>
+<text x="794" y="415" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">poll_due_jobs(2026-01-01 09:00) → cron_queue 0 → 1</text>
+<rect x="782" y="425" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="425" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="437" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pending_delivery False→True · last_fired None→2026-</text>
+<text x="794" y="463" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">01-01 09:00 · durable 文件同步更新</text>
+<rect x="782" y="473" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="473" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="485" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] due cron_00000001: run date</text>
+<rect x="782" y="507" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">job 04</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">agent_loop 空闲启动 → consume_cron_queue() 取走 1 条</text>
+<text x="794" y="545" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> · cron_queue 1 → 0</text>
+<rect x="782" y="555" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="555" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="567" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Scheduled] run date</text>
+<rect x="782" y="589" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] delivered cron_00000001: run date</text>
+<rect x="782" y="623" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="623" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="635" font-size="9.5" fill="#94a3b8">message 02 · text</text>
+<text x="794" y="647" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">已收到定时任务：run date</text>
+<rect x="782" y="657" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="657" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="669" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="681" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">受控模型回复 · 首次成功响应后循环自动 acknowledge</text>
+<rect x="782" y="691" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="691" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="703" font-size="9.5" fill="#94a3b8">job 05</text>
+<text x="794" y="715" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">acknowledge_cron_jobs([cron_00000001]) → pending_de</text>
+<text x="794" y="729" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">livery True→False</text>
+<rect x="782" y="739" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="739" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="751" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="763" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">recurring=True → job 保留待下个到点 · cron_queue=0 ·</text>
+<text x="794" y="777" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> 状态写回 .scheduled_tasks.json</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">job 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">schedule_job(cron="* * * * *", prompt="run date", r</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ecurring=True, durable=True)</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">id=cron_00000001 · pending_delivery=False · last_fi</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">red=None</text>
+<rect x="782" y="233" width="416" height="70" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="70" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">落盘 .scheduled_tasks.json：[{"id": "cron_00000001",</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> "cron": "* * * * *", "prompt": "run date", "recurr</text>
+<text x="794" y="285" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ing": true, "durable": true, "pending_delivery": fa</text>
+<text x="794" y="299" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">lse, "last_fired": null}]</text>
+<rect x="782" y="309" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="309" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="321" font-size="9.5" fill="#94a3b8">job 02</text>
+<text x="794" y="333" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">cron_matches("* * * * *", 2026-01-01 09:00) → True</text>
+<rect x="782" y="343" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="343" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="355" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">validate_cron → None · 逐段命中 minute=True hour=Tru</text>
+<text x="794" y="381" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e day=True month=True weekday=True</text>
+<rect x="782" y="391" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="391" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="403" font-size="9.5" fill="#94a3b8">job 03</text>
+<text x="794" y="415" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">poll_due_jobs(2026-01-01 09:00) → cron_queue 0 → 1</text>
+<rect x="782" y="425" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="425" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="437" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pending_delivery False→True · last_fired None→2026-</text>
+<text x="794" y="463" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">01-01 09:00 · durable 文件同步更新</text>
+<rect x="782" y="473" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="473" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="485" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] due cron_00000001: run date</text>
+<rect x="782" y="507" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">job 04</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">agent_loop 空闲启动 → consume_cron_queue() 取走 1 条</text>
+<text x="794" y="545" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> · cron_queue 1 → 0</text>
+<rect x="782" y="555" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="555" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="567" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Scheduled] run date</text>
+<rect x="782" y="589" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">stdout: [cron] delivered cron_00000001: run date</text>
+<rect x="782" y="623" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="623" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="635" font-size="9.5" fill="#94a3b8">message 02 · text</text>
+<text x="794" y="647" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">已收到定时任务：run date</text>
+<rect x="782" y="657" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="657" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="669" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="681" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">受控模型回复 · 首次成功响应后循环自动 acknowledge</text>
+<rect x="782" y="691" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="691" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="703" font-size="9.5" fill="#94a3b8">job 05</text>
+<text x="794" y="715" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">acknowledge_cron_jobs([cron_00000001]) → pending_de</text>
+<text x="794" y="729" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">livery True→False</text>
+<rect x="782" y="739" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="739" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="751" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="763" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">recurring=True → job 保留待下个到点 · cron_queue=0 ·</text>
+<text x="794" y="777" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 状态写回 .scheduled_tasks.json</text>
+<rect x="782" y="787" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="787" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="799" font-size="9.5" fill="#94a3b8">job 06</text>
+<text x="794" y="811" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">模拟重启：scheduled_jobs.clear() → load_durable_jobs</text>
+<text x="794" y="825" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">() → 0 → 1</text>
+<rect x="782" y="835" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="835" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="847" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="859" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">stdout: [cron] loaded 1 durable job(s) · cron_queue</text>
+<text x="794" y="873" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">=0（pending=False 不重投，不补跑错过时刻）</text>
+<line x1="782" y1="910" x2="1198" y2="910" stroke="#e2e8f0"/>
+<text x="782" y="930" font-size="11" fill="#64748b">已交付 prompt 数</text>
+<text x="1198" y="930" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">注册 job · schedule_job</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">durable=True → 立刻落盘，重启后仍可恢复</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">到点匹配 · cron_matches</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">注入时刻 2026-01-01 09:00，五段表达式逐段判定</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">入队 · poll_due_jobs</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">先持久化 pending 状态，再进内存队列；last_fired 防同分钟重复</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">空闲交付 · consume 注入 messages</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">prompt 原文作 user 消息追加，无需用户重述</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">模型确认收到（受控回复）</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">交付的 prompt 进入本轮模型调用；响应失败会 restore 重投</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">acknowledge · 清 pending 写回</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">周期任务清 pending；一次性任务才会被删除</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/>
+<rect x="28" y="596.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="609.8" font-size="13.5" font-weight="600" fill="#0f172a">重启仍在 · load_durable_jobs</text>
+<text x="42" y="630.8" font-size="12" fill="#64748b">durable=True 的任务定义从盘恢复</text>
+<text x="730.0" y="568.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 07</text>
+</g>
+<rect x="24.0" y="645.8" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/></rect>
+<rect x="126.8" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/></rect>
+<rect x="229.7" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></rect>
+<rect x="332.6" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></rect>
+<rect x="435.4" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/></rect>
+<rect x="538.3" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/></rect>
+<rect x="641.2" y="645.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 2;
+  var STEP = 2.0;
+  var n = 7;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 544.8;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -96,12 +591,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -112,23 +607,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

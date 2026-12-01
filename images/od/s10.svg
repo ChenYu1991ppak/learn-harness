@@ -1,120 +1,452 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 872" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="390" fill="#f8fafc"/>
+<rect width="1240" height="872" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s10 · 任务图：排好序，持久化</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 3 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">任务状态</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M192.0 124.0 L262.0 124.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.0 124.0 L462.0 124.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.0 124.0 L462.0 124.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></path>
-<path d="M392.0 124.0 L262.0 234.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.0 124.0 L262.0 234.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></path>
-<path d="M192.0 124.0 L462.0 234.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M527.0 256.0 L327.0 146.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M527.0 256.0 L327.0 146.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></path>
-<rect x="62.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="127.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">A 写接口</text>
-<rect x="262.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="327.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">B 写测试</text>
-<rect x="262.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<rect x="462.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="527.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">C 发布</text>
-<rect x="462.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<rect x="262.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="327.0" y="238.0" text-anchor="middle" font-size="12" fill="#334155">依赖闸门</text>
-<rect x="262.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<rect x="462.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="527.0" y="238.0" text-anchor="middle" font-size="12" fill="#334155">解锁下游</text>
-<rect x="462.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Blocked by: ['task_72428704']</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已处理任务</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 9 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="760" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">任务状态变迁（真实 TaskStore）</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(1.0000)" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif"><rect width="720" height="320" fill="#f8fafc" rx="8"/><text x="360.0" y="28" text-anchor="middle" font-size="14" font-weight="650" fill="#334155">Task DAG — 依赖闸门与解锁（受控微例）</text><line x1="150.0" y1="100.0" x2="550.0" y2="100.0" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ca)"/><line x1="360.0" y1="206.0" x2="360.0" y2="274.0" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ca)"/><rect x="60" y="70" width="180" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/><text x="72" y="94" font-size="13" font-weight="600" fill="#334155">A 写接口</text><text x="72" y="112" font-size="10.5" fill="#64748b">.tasks/{id}.json 落盘</text><rect x="460" y="70" width="180" height="60" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/><text x="472" y="94" font-size="13" font-weight="600" fill="#334155">B 写测试</text><text x="472" y="112" font-size="10.5" fill="#64748b">blockedBy=[A]</text><rect x="270" y="180" width="180" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/><text x="282" y="204" font-size="13" font-weight="600" fill="#334155">依赖闸门</text><text x="282" y="222" font-size="10.5" fill="#64748b">can_start(B) 闸门判定</text><rect x="270" y="252" width="180" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4"/><text x="282" y="276" font-size="13" font-weight="600" fill="#334155">解锁下游</text><text x="282" y="294" font-size="10.5" fill="#64748b">A 完成 → B 可认领</text><rect x="60" y="70" width="180" height="60" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;1;0;0;0;1;1;0;1;0"/></rect><rect x="460" y="70" width="180" height="60" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;1;1;1;0;0;1;1;0"/></rect><rect x="270" y="180" width="180" height="52" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;1;1;0;0;0;0;0"/></rect><rect x="270" y="252" width="180" height="44" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;1;1;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="1;0;0;0;0;0;0;0;0;0"/>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_72428704']</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Completed task_72428704 (写接口) · Unblocked: 写测试</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已处理任务</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;1;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="183" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">A: status=pending owner=None blockedBy=[]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_72428704']</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="183" font-size="9.5" fill="#94a3b8">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Completed task_72428704 (写接口) · Unblocked: 写测试</text>
-<rect x="684" y="205" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="217" font-size="9.5" fill="#d97706">步 03</text>
-<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Claimed task_1965df5f (写测试)</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已处理任务</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="251" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">B: status=pending owner=None blockedBy=[]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<line x1="28" y1="308" x2="1152" y2="308" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · 依赖未满足就认领 B</text>
-<text x="42" y="351" font-size="12" fill="#64748b">Blocked by: ['task_72428704']</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="319" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">41]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · 完成 A</text>
-<text x="42" y="351" font-size="12" fill="#64748b">Completed task_72428704 (写接口)</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="319" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">41]</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">操作 {} 04</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_1a2b3c41']</text>
+<rect x="782" y="389" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="389" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="401" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">can_start(B)=False → 拒绝 · B: status=pending owner</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">=None blockedBy=[task_1a2b3c41]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 3 步 · 再认领 B</text>
-<text x="42" y="351" font-size="12" fill="#64748b">Claimed task_1965df5f (写测试)</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="319" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">41]</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">操作 {} 04</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_1a2b3c41']</text>
+<rect x="782" y="389" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">can_start(B)=False → 拒绝 · B: status=pending owner</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=None blockedBy=[task_1a2b3c41]</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">操作 {} 05</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c41 (写接口)</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="483" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">A: status=in_progress owner=agent blockedBy=[]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<rect x="28" y="374" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="402.7" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="777.3" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="319" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">41]</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">操作 {} 04</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_1a2b3c41']</text>
+<rect x="782" y="389" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">can_start(B)=False → 拒绝 · B: status=pending owner</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=None blockedBy=[task_1a2b3c41]</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">操作 {} 05</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c41 (写接口)</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="483" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=in_progress owner=agent blockedBy=[]</text>
+<rect x="782" y="505" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="505" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="517" font-size="9.5" fill="#94a3b8">操作 {} 06</text>
+<text x="794" y="529" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Completed task_1a2b3c41 (写接口)</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Unblocked: 写测试</text>
+<rect x="782" y="553" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="553" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="565" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="577" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">A: status=completed · can_start(B): False → True</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="319" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">41]</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">操作 {} 04</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_1a2b3c41']</text>
+<rect x="782" y="389" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">can_start(B)=False → 拒绝 · B: status=pending owner</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=None blockedBy=[task_1a2b3c41]</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">操作 {} 05</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c41 (写接口)</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="483" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=in_progress owner=agent blockedBy=[]</text>
+<rect x="782" y="505" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="505" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="517" font-size="9.5" fill="#94a3b8">操作 {} 06</text>
+<text x="794" y="529" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Completed task_1a2b3c41 (写接口)</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Unblocked: 写测试</text>
+<rect x="782" y="553" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="553" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="565" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="577" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=completed · can_start(B): False → True</text>
+<rect x="782" y="587" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="587" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="599" font-size="9.5" fill="#94a3b8">操作 {} 07</text>
+<text x="794" y="611" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c42 (写测试)</text>
+<rect x="782" y="621" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="621" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="633" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="645" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">B: status=in_progress owner=agent blockedBy=[task_1</text>
+<text x="794" y="659" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">a2b3c41]</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">操作 {} 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c41: 写接口</text>
+<rect x="782" y="171" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="205" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="205" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="217" font-size="9.5" fill="#94a3b8">操作 {} 02</text>
+<text x="794" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Created task_1a2b3c42: 写测试</text>
+<rect x="782" y="239" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="239" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="251" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="263" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[]</text>
+<rect x="782" y="273" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="273" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="285" font-size="9.5" fill="#94a3b8">操作 {} 03</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Updated task_1a2b3c42 blockedBy: task_1a2b3c41</text>
+<rect x="782" y="307" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="307" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="319" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="331" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=pending owner=None blockedBy=[task_1a2b3c</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">41]</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">操作 {} 04</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Blocked by: ['task_1a2b3c41']</text>
+<rect x="782" y="389" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">can_start(B)=False → 拒绝 · B: status=pending owner</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=None blockedBy=[task_1a2b3c41]</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">操作 {} 05</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c41 (写接口)</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="483" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=in_progress owner=agent blockedBy=[]</text>
+<rect x="782" y="505" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="505" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="517" font-size="9.5" fill="#94a3b8">操作 {} 06</text>
+<text x="794" y="529" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Completed task_1a2b3c41 (写接口)</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Unblocked: 写测试</text>
+<rect x="782" y="553" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="553" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="565" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="577" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">A: status=completed · can_start(B): False → True</text>
+<rect x="782" y="587" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="587" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="599" font-size="9.5" fill="#94a3b8">操作 {} 07</text>
+<text x="794" y="611" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Claimed task_1a2b3c42 (写测试)</text>
+<rect x="782" y="621" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="621" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="633" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="645" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">B: status=in_progress owner=agent blockedBy=[task_1</text>
+<text x="794" y="659" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">a2b3c41]</text>
+<rect x="782" y="669" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="669" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="681" font-size="9.5" fill="#94a3b8">操作 {} 08</text>
+<text x="794" y="693" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[x] task_1a2b3c41: 写接口 [completed] [agent]</text>
+<text x="794" y="707" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[&gt;] task_1a2b3c42: 写测试 [in_progress] [agent] (blo</text>
+<text x="794" y="721" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ckedBy: task_1a2b3c41)</text>
+<rect x="782" y="731" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="731" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="743" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="755" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">新 TaskStore 读回 2 个任务 · task_1a2b3c41.json · ta</text>
+<text x="794" y="769" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sk_1a2b3c42.json</text>
+<line x1="782" y1="806" x2="1198" y2="806" stroke="#e2e8f0"/>
+<text x="782" y="826" font-size="11" fill="#64748b">任务实际个数</text>
+<text x="1198" y="826" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">空任务库</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">.tasks/ 目录为空 · 任务图尚未建立</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">建 A · 写接口</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">TaskStore.create 分配 id，写入 .tasks/{id}.json</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">建 B · 写测试</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">两阶段建图：先创建全部节点，再连边</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">设 blockedBy · B 依赖 A</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">update_task 用 create 返回的 id 加边，落盘</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">认领 B · 闸门拒绝</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">blockedBy 未全部 completed，claim_task 拒绝</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">认领 A · 无依赖</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">can_start(A)=True → pending → in_progress</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">完成 A · 解锁下游</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">complete_task 扫描刚刚被解锁的任务：B</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">再认领 B · 闸门放行</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">依赖全部 completed → pending → in_progress</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 09</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="462.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="475.0" font-size="13.5" font-weight="600" fill="#0f172a">持久化 · 跨会话可恢复</text>
+<text x="42" y="496.0" font-size="12" fill="#64748b">.tasks/ 文件还在，读文件即可恢复进度</text>
+<text x="730.0" y="434.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 09</text>
+</g>
+<rect x="24.0" y="511.0" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="104.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="184.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="264.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="344.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="424.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="504.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="584.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="664.0" y="511.0" width="78.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="18.00s" repeatCount="indefinite" keyTimes="0.0000;0.1111;0.2222;0.3333;0.4444;0.5556;0.6667;0.7778;0.8889;1.0000" values="0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 3;
+  var STEP = 2.0;
+  var n = 9;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 410.0;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -122,12 +454,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -138,23 +470,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

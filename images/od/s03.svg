@@ -1,124 +1,564 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 652" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="390" fill="#f8fafc"/>
+<rect width="1240" height="652" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s03 · 权限：执行前的三道闸门</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 3 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">闸门判定</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M126.7 142.7 L158.9 142.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M263.6 142.7 L295.8 142.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.5 142.7 L424.7 142.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.5 142.7 L424.7 142.7" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></path>
-<path d="M521.4 142.7 L553.6 142.7" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M263.6 142.7 L295.8 231.3" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M392.5 142.7 L295.8 231.3" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M473.0 161.3 L344.2 249.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="38.1" y="124.2" width="88.6" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="82.4" y="146.7" text-anchor="middle" font-size="12" fill="#334155">工具调用</text>
-<rect x="158.9" y="124.2" width="104.7" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="211.3" y="146.7" text-anchor="middle" font-size="12" fill="#334155">闸门1 拒绝表</text>
-<rect x="158.9" y="124.2" width="104.7" height="37.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="295.8" y="124.2" width="96.6" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="344.2" y="146.7" text-anchor="middle" font-size="12" fill="#334155">闸门2 规则</text>
-<rect x="295.8" y="124.2" width="96.6" height="37.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="424.7" y="124.2" width="96.6" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="473.0" y="146.7" text-anchor="middle" font-size="12" fill="#334155">闸门3 审批</text>
-<rect x="424.7" y="124.2" width="96.6" height="37.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="553.6" y="124.2" width="64.4" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="585.8" y="146.7" text-anchor="middle" font-size="12" fill="#334155">执行</text>
-<rect x="553.6" y="124.2" width="64.4" height="37.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
-<rect x="295.8" y="212.8" width="96.6" height="37.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="344.2" y="235.3" text-anchor="middle" font-size="12" fill="#334155">拒绝</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">命令 {} 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 12 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="540" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">闸门判定</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(1.0000)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/><stop offset="100%" stop-color="#7c8494"/>
+    </linearGradient>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="280" fill="#fbfbfb" rx="8"/>
+  <rect x="0" y="0" width="720" height="38" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="30" width="720" height="8" fill="url(#u_header)"/>
+  <text x="360" y="25" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Permission Pipeline — 三道闸门</text>
+
+  <!-- Tool call enters -->
+  <rect x="40" y="62" width="120" height="36" rx="6" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="100" y="84" fill="#5c6171" font-size="12" font-weight="600" text-anchor="middle">工具调用进入</text>
+
+  <line x1="160" y1="80" x2="210" y2="80" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- Gate 1: Deny list -->
+  <rect x="214" y="56" width="145" height="48" rx="6" fill="#f2eeee" stroke="#8e7474" stroke-width="2"/>
+  <text x="286" y="76" fill="#635151" font-size="11" font-weight="700" text-anchor="middle">闸门 1: 拒绝列表</text>
+  <text x="286" y="94" fill="#635151" font-size="9" text-anchor="middle">rm -rf /, sudo, shutdown</text>
+
+  <line x1="359" y1="80" x2="409" y2="80" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- Gate 2: Rule check -->
+  <rect x="413" y="56" width="145" height="48" rx="6" fill="#e5e4e0" stroke="#7b7064" stroke-width="2"/>
+  <text x="485" y="76" fill="#584e48" font-size="11" font-weight="700" text-anchor="middle">闸门 2: 规则匹配</text>
+  <text x="485" y="94" fill="#584e48" font-size="9" text-anchor="middle">写工作区外？读敏感路径？</text>
+  <text x="485" y="116" fill="#37443c" font-size="8" font-weight="600" text-anchor="middle">未命中 → allow</text>
+
+  <line x1="558" y1="80" x2="608" y2="80" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+  <text x="583" y="72" fill="#584e48" font-size="8" font-weight="600" text-anchor="middle">命中</text>
+
+  <!-- Gate 3: User approval -->
+  <rect x="612" y="56" width="90" height="48" rx="6" fill="#e5e4e0" stroke="#7b7064" stroke-width="2"/>
+  <text x="657" y="76" fill="#584e48" font-size="11" font-weight="700" text-anchor="middle">闸门 3</text>
+  <text x="657" y="94" fill="#584e48" font-size="9" text-anchor="middle">用户审批</text>
+  <text x="657" y="116" fill="#6c7583" font-size="8" font-weight="600" text-anchor="middle">允许 / 拒绝</text>
+
+  <!-- Results area -->
+  <rect x="40" y="130" width="662" height="130" rx="6" fill="#fafafb" stroke="#d2d6da" stroke-width="1"/>
+  <text x="60" y="152" fill="#383e45" font-size="12" font-weight="600">三种决策</text>
+
+  <rect x="60" y="166" width="200" height="42" rx="4" fill="#f2eeee" stroke="#d5cccc" stroke-width="0.5"/>
+  <text x="160" y="184" fill="#635151" font-size="11" font-weight="600" text-anchor="middle">阻止 (deny)</text>
+  <text x="160" y="200" fill="#635151" font-size="9" text-anchor="middle">闸门 1 命中，或用户拒绝</text>
+
+  <rect x="280" y="166" width="200" height="42" rx="4" fill="#e5e4e0" stroke="#9b9484" stroke-width="0.5"/>
+  <text x="380" y="184" fill="#584e48" font-size="11" font-weight="600" text-anchor="middle">询问 (ask)</text>
+  <text x="380" y="200" fill="#584e48" font-size="9" text-anchor="middle">闸门 2 命中，进入闸门 3</text>
+
+  <rect x="500" y="166" width="182" height="42" rx="4" fill="#eaeeeb" stroke="#b4c1b9" stroke-width="0.5"/>
+  <text x="591" y="184" fill="#37443c" font-size="11" font-weight="600" text-anchor="middle">允许 (allow)</text>
+  <text x="591" y="200" fill="#37443c" font-size="9" text-anchor="middle">规则未命中，或用户允许</text>
+
+  <text x="371" y="248" fill="#6c7583" font-size="10" text-anchor="middle">规则优先：闸门 1 硬拒绝 → 闸门 2 规则匹配 → 命中则用户审批，未命中默认允许</text>
+<rect x="40" y="62" width="120" height="36" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="1;0;0;1;0;0;0;0;1;0;0;0;0"/></rect><rect x="214" y="56" width="145" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;1;0;0;1;0;0;0;0;1;0;0;0"/></rect><rect x="413" y="56" width="145" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;1;0;0;0;0;1;0;0"/></rect><rect x="612" y="56" width="90" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect><rect x="500" y="166" width="182" height="42" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect><rect x="60" y="166" width="200" height="42" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;1;0;0;0;0;1;0;0;0;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="149" font-size="9.5" fill="#d97706">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">命令: sudo rm -rf /</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">命令 {} 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">命令 {} 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">rm test.txt → Potentially destructive command · 回答…</text>
-<text x="1128" y="182" text-anchor="end" font-size="9.5" fill="#94a3b8">+5 字符</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="183" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">t</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">命令 {} 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sudo rm -rf / → Blocked: 'rm -rf /' is on the deny list</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="183" font-size="9.5" fill="#94a3b8">命令 {} 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">rm test.txt → Potentially destructive command · 回答…</text>
-<text x="1128" y="182" text-anchor="end" font-size="9.5" fill="#94a3b8">+5 字符</text>
-<rect x="684" y="205" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="217" font-size="9.5" fill="#d97706">命令 {} 03</text>
-<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ls → 无命中</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已判定命令数</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="231" font-size="9.5" fill="#d97706">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">结果: 拒绝（deny list 命中，短路）</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="308" x2="1152" y2="308" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 闸门1 拒绝表命中</text>
-<text x="42" y="351" font-size="12" fill="#64748b">sudo rm -rf /</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="265" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">命令: rm test.txt</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门2 规则命中 → 闸门3 审批</text>
-<text x="42" y="351" font-size="12" fill="#64748b">rm test.txt</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="299" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门1 拒绝表: 未命中</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 三道全过 → 执行</text>
-<text x="42" y="351" font-size="12" fill="#64748b">ls</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="333" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门2 规则: Potentially destructive command</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<rect x="28" y="374" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="402.7" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="777.3" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="367" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门3 审批: 询问用户 → N（deny）</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门3 审批: 询问用户 → N（deny）</text>
+<rect x="782" y="389" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="389" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="401" font-size="9.5" fill="#d97706">message 04 · tool_result</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">结果: 拒绝（用户 deny）</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门3 审批: 询问用户 → N（deny）</text>
+<rect x="782" y="389" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">message 04 · tool_result</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（用户 deny）</text>
+<rect x="782" y="423" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="423" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="435" font-size="9.5" fill="#d97706">message 05 · tool_result</text>
+<text x="794" y="447" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">命令: ls</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门3 审批: 询问用户 → N（deny）</text>
+<rect x="782" y="389" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">message 04 · tool_result</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（用户 deny）</text>
+<rect x="782" y="423" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="423" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="435" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="447" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: ls</text>
+<rect x="782" y="457" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="457" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="469" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="481" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门1 拒绝表: 未命中</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门3 审批: 询问用户 → N（deny）</text>
+<rect x="782" y="389" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">message 04 · tool_result</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（用户 deny）</text>
+<rect x="782" y="423" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="423" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="435" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="447" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: ls</text>
+<rect x="782" y="457" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="457" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="469" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="481" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="491" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="491" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="503" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="515" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">闸门2 规则: 未命中</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · tool_result</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: sudo rm -rf /</text>
+<rect x="782" y="171" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="171" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="183" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: Blocked: 'rm -rf /' is on the deny lis</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">message 02 · tool_result</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（deny list 命中，短路）</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: rm test.txt</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="321" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: Potentially destructive command</text>
+<rect x="782" y="355" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="355" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="367" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="379" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门3 审批: 询问用户 → N（deny）</text>
+<rect x="782" y="389" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="389" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="401" font-size="9.5" fill="#94a3b8">message 04 · tool_result</text>
+<text x="794" y="413" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">结果: 拒绝（用户 deny）</text>
+<rect x="782" y="423" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="423" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="435" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="447" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">命令: ls</text>
+<rect x="782" y="457" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="457" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="469" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="481" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门1 拒绝表: 未命中</text>
+<rect x="782" y="491" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="491" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="503" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="515" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">闸门2 规则: 未命中</text>
+<rect x="782" y="525" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="525" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="537" font-size="9.5" fill="#d97706">message 06 · tool_result</text>
+<text x="794" y="549" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">结果: 执行（三道全过）</text>
+<line x1="782" y1="586" x2="1198" y2="586" stroke="#e2e8f0"/>
+<text x="782" y="606" font-size="11" fill="#64748b">已判定命令数</text>
+<text x="1198" y="606" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 进入</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">sudo rm -rf /</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 闸门1</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">Blocked: 'rm -rf /' is on the deny list</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 1 · 拒绝</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">deny list 命中 → 不执行</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 进入</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">rm test.txt</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门1</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">未命中</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门2</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">Potentially destructive command</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 闸门3</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">审批 → N（deny）</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 2 · 拒绝</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">用户 deny → 不执行</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 进入</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">ls</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 闸门1</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">未命中</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">10 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 闸门2</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">未命中</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">11 / 12</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="422.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="435.0" font-size="13.5" font-weight="600" fill="#0f172a">命令 3 · 执行</text>
+<text x="42" y="456.0" font-size="12" fill="#64748b">三道全过 → 执行</text>
+<text x="730.0" y="394.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">12 / 12</text>
+</g>
+<rect x="24.0" y="471.0" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="84.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="144.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="204.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="264.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="324.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="384.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="444.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="504.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="564.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="624.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="684.0" y="471.0" width="58.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="24.00s" repeatCount="indefinite" keyTimes="0.0000;0.0833;0.1667;0.2500;0.3333;0.4167;0.5000;0.5833;0.6667;0.7500;0.8333;0.9167;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 3;
+  var STEP = 2.0;
+  var n = 12;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 370.0;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -126,12 +566,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -142,23 +582,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

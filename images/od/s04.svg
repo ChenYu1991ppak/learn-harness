@@ -1,125 +1,842 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 390" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 790" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="390" fill="#f8fafc"/>
+<rect width="1240" height="790" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s04 · Hook：挂在循环上，不写进循环里</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 3 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="206" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">Hook 触发顺序</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M128.7 109.8 L155.4 109.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M288.9 109.8 L315.6 109.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M386.7 109.8 L413.4 109.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M520.1 109.8 L546.8 109.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M582.4 127.6 L471.2 216.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M582.4 127.6 L471.2 216.5" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></path>
-<path d="M471.2 216.5 L333.3 216.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M386.7 198.7 L315.6 109.8" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M351.1 127.6 L199.9 216.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="39.8" y="92.0" width="89.0" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="84.3" y="113.8" text-anchor="middle" font-size="12" fill="#334155">用户输入</text>
-<rect x="155.4" y="92.0" width="133.4" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="222.1" y="113.8" text-anchor="middle" font-size="12" fill="#334155">UserPromptSubmit</text>
-<rect x="315.6" y="92.0" width="71.2" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="351.1" y="113.8" text-anchor="middle" font-size="12" fill="#334155">LLM</text>
-<rect x="413.4" y="92.0" width="106.7" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="466.8" y="113.8" text-anchor="middle" font-size="12" fill="#334155">PreToolUse</text>
-<rect x="546.8" y="92.0" width="71.2" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="582.4" y="113.8" text-anchor="middle" font-size="12" fill="#334155">工具</text>
-<rect x="546.8" y="92.0" width="71.2" height="35.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<rect x="413.4" y="181.0" width="115.6" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="471.2" y="202.7" text-anchor="middle" font-size="12" fill="#334155">PostToolUse</text>
-<rect x="413.4" y="181.0" width="115.6" height="35.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;1;1;0"/></rect>
-<rect x="155.4" y="181.0" width="89.0" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="199.9" y="202.7" text-anchor="middle" font-size="12" fill="#334155">Stop</text>
-<rect x="280.0" y="181.0" width="106.7" height="35.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="333.3" y="202.7" text-anchor="middle" font-size="12" fill="#334155">tool_result</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">hook 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已触发 hook</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 16 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="678" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">messages + hook 事件</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9000)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+    <marker id="u_arrow-blue" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c8494"/>
+    </marker>
+    <marker id="u_arrow-green" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#53665a"/>
+    </marker>
+    <marker id="u_arrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e7474"/>
+    </marker>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/>
+      <stop offset="100%" stop-color="#7c8494"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="800" height="460" fill="#fbfbfb" rx="8"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="800" height="48" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="40" width="800" height="8" fill="url(#u_header)"/>
+  <text x="400" y="31" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">Hooks — 扩展逻辑挂在外面，循环本身一字不改</text>
+
+  <!-- ===== 主流程线（y=140 水平） ===== -->
+
+  <!-- ① messages[] -->
+  <rect x="40" y="112" width="110" height="56" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="95" y="138" fill="#383e45" font-size="12" font-weight="600" text-anchor="middle">messages[]</text>
+  <text x="95" y="156" fill="#6c7583" font-size="9" text-anchor="middle">(s01 保留)</text>
+
+  <!-- → LLM -->
+  <line x1="150" y1="140" x2="198" y2="140" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow-blue)"/>
+
+  <!-- ② LLM -->
+  <rect x="200" y="108" width="120" height="64" rx="8" fill="#ffffff" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="260" y="134" fill="#383e45" font-size="14" font-weight="700" text-anchor="middle">LLM</text>
+  <text x="260" y="154" fill="#6c7583" font-size="10" text-anchor="middle">tool_use block?</text>
+
+  <!-- LLM 否 → 返回 -->
+  <line x1="260" y1="172" x2="260" y2="200" stroke="#53665a" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <text x="275" y="192" fill="#53665a" font-size="10" font-weight="600">否</text>
+  <rect x="205" y="202" width="110" height="28" rx="14" fill="#eaeeeb" stroke="#53665a" stroke-width="1.5"/>
+  <text x="260" y="220" fill="#37443c" font-size="11" font-weight="600" text-anchor="middle">返回结果</text>
+
+  <!-- LLM 是 → PreToolUse -->
+  <line x1="320" y1="140" x2="378" y2="140" stroke="#555555" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <text x="345" y="132" fill="#7b7064" font-size="10" font-weight="600">是</text>
+
+  <!-- ③ PreToolUse hook（s04 新增） -->
+  <rect x="380" y="96" width="160" height="88" rx="10" fill="#f6f7f6" stroke="#53665a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="460" y="116" fill="#37443c" font-size="11" font-weight="700" text-anchor="middle">trigger_hooks()</text>
+  <text x="460" y="132" fill="#37443c" font-size="9" font-weight="600" text-anchor="middle">PreToolUse</text>
+  <rect x="396" y="140" width="128" height="18" rx="3" fill="#eaeeeb" stroke="#53665a" stroke-width="0.8"/>
+  <text x="460" y="153" fill="#37443c" font-size="8" text-anchor="middle">permission_hook · log_hook</text>
+  <text x="460" y="176" fill="#6c7583" font-size="8" text-anchor="middle">非 None → 阻止</text>
+
+  <!-- PreToolUse 阻止 → 向下引出 -->
+  <line x1="460" y1="184" x2="460" y2="218" stroke="#8e7474" stroke-width="2" marker-end="url(#u_arrow-red)"/>
+  <rect x="405" y="220" width="110" height="24" rx="12" fill="#f9f7f7" stroke="#8e7474" stroke-width="1.5"/>
+  <text x="460" y="236" fill="#635151" font-size="10" font-weight="600" text-anchor="middle">写入 tool_result</text>
+
+  <!-- PreToolUse 通过 → TOOL_HANDLERS -->
+  <line x1="540" y1="140" x2="588" y2="140" stroke="#53665a" stroke-width="2" marker-end="url(#u_arrow-green)"/>
+  <text x="558" y="132" fill="#53665a" font-size="9" font-weight="600">通过</text>
+
+  <!-- ④ TOOL_HANDLERS (s02 保留) -->
+  <rect x="590" y="108" width="100" height="64" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="640" y="134" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">TOOL_</text>
+  <text x="640" y="148" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">HANDLERS</text>
+  <text x="640" y="164" fill="#6c7583" font-size="8" text-anchor="middle">bash/read/...</text>
+
+  <!-- TOOL_HANDLERS → PostToolUse (向下) -->
+  <line x1="640" y1="172" x2="640" y2="268" stroke="#53665a" stroke-width="2"/>
+  <text x="648" y="224" fill="#53665a" font-size="9" font-weight="600">执行后</text>
+
+  <!-- ⑤ PostToolUse hook（s04 新增） -->
+  <rect x="560" y="270" width="160" height="56" rx="10" fill="#f6f7f6" stroke="#53665a" stroke-width="2" stroke-dasharray="6,3"/>
+  <text x="640" y="290" fill="#37443c" font-size="11" font-weight="700" text-anchor="middle">trigger_hooks()</text>
+  <text x="640" y="306" fill="#37443c" font-size="9" font-weight="600" text-anchor="middle">PostToolUse</text>
+  <rect x="576" y="310" width="128" height="12" rx="3" fill="#eaeeeb" stroke="#53665a" stroke-width="0.8"/>
+  <text x="640" y="320" fill="#37443c" font-size="7" text-anchor="middle">large_output_hook</text>
+
+  <!-- ===== 回环：结果回到 messages ===== -->
+  <path d="M 720 298 L 760 298 L 760 350 L 95 350 L 95 168" fill="none" stroke="#555555" stroke-width="2" marker-end="url(#u_arrow)" stroke-dasharray="6,3"/>
+  <text x="400" y="370" fill="#6c7583" font-size="10" text-anchor="middle">结果追加到 messages[]，循环继续</text>
+
+  <!-- ===== 底部对比 ===== -->
+  <rect x="60" y="396" width="680" height="48" rx="6" fill="#fafafb" stroke="#e7e9eb" stroke-width="1"/>
+  <text x="100" y="416" fill="#9da5af" font-size="10" font-weight="600">s03:</text>
+  <text x="130" y="416" fill="#6c7583" font-size="10" font-family="monospace">if not check_permission(block): ...</text>
+  <text x="400" y="416" fill="#9da5af" font-size="10">← 每加一个检查就要改循环</text>
+  <text x="100" y="436" fill="#53665a" font-size="10" font-weight="600">s04:</text>
+  <text x="130" y="436" fill="#53665a" font-size="10" font-family="monospace">blocked = trigger_hooks("PreToolUse", block)</text>
+  <text x="520" y="436" fill="#53665a" font-size="10">← 加检查 = register_hook()，循环不改</text>
+<rect x="40" y="112" width="110" height="56" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect><rect x="200" y="108" width="120" height="64" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;1;0;0;0;0;1;0;0;1;0;0"/></rect><rect x="396" y="140" width="128" height="18" rx="3" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;1;0;0;0;0;1;0;0;0;0"/></rect><rect x="590" y="108" width="100" height="64" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect><rect x="576" y="310" width="128" height="12" rx="3" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;1;0;0;0;0;0;0;0"/></rect><rect x="205" y="202" width="110" height="28" rx="14" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect><rect x="405" y="220" width="110" height="24" rx="12" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;1;0;0;1;0;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="149" font-size="9.5" fill="#d97706">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">后告诉我结果。</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">hook 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">hook 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已触发 hook</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="197" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bash {"command": "ls"}</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">hook 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="183" font-size="9.5" fill="#94a3b8">hook 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file</text>
-<rect x="684" y="205" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="205" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="217" font-size="9.5" fill="#d97706">hook 03</text>
-<text x="696" y="229" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4 条消息</text>
-<line x1="684" y1="252" x2="1134" y2="252" stroke="#e2e8f0"/>
-<text x="684" y="272" font-size="11" fill="#64748b">已触发 hook</text>
-<text x="1134" y="272" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="231" font-size="9.5" fill="#2563eb">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] bash(['ls'])</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="308" x2="1152" y2="308" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · PreToolUse 触发</text>
-<text x="42" y="351" font-size="12" fill="#64748b">read_file</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="231" font-size="9.5" fill="#2563eb">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] bash(['ls'])</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · PostToolUse 触发</text>
-<text x="42" y="351" font-size="12" fill="#64748b">read_file</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="265" font-size="9.5" fill="#2563eb">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/>
-<rect x="28" y="317" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="330" font-size="13.5" font-weight="600" fill="#0f172a">第 3 步 · Stop 触发</text>
-<text x="42" y="351" font-size="12" fill="#64748b">4 条消息</text>
-<text x="1152" y="330" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">03 / 03</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#fffbeb"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#d97706"/>
+<text x="794" y="299" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">build</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<rect x="28" y="374" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="1;0;0;0"/></rect>
-<rect x="402.7" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;1;0;0"/></rect>
-<rect x="777.3" y="374" width="372.7" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="6.00s" repeatCount="indefinite" keyTimes="0.0000;0.3333;0.6667;1.0000" values="0;0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="361" font-size="9.5" fill="#d97706">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file {"path": "big.log"}</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="395" font-size="9.5" fill="#2563eb">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] read_file(['big.log'])</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="395" font-size="9.5" fill="#2563eb">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] read_file(['big.log'])</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="429" font-size="9.5" fill="#2563eb">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] Large output from read_file: 124799 chars</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="463" font-size="9.5" fill="#d97706">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">5<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="463" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<rect x="782" y="485" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="485" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="497" font-size="9.5" fill="#d97706">message 06 · tool_use</text>
+<text x="794" y="509" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bash {"command": "rm -rf build"}</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="463" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<rect x="782" y="485" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="485" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="497" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="509" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "rm -rf build"}</text>
+<rect x="782" y="519" width="416" height="56" rx="6" fill="#dbeafe"/>
+<rect x="782" y="519" width="3" height="56" rx="1.5" fill="#2563eb"/>
+<text x="794" y="531" font-size="9.5" fill="#2563eb">hook · PreToolUse</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[permission] Potentially destructive command</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Tool: bash({'command': 'rm -rf build'})</text>
+<text x="794" y="571" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Allow? [y/N] N</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="463" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<rect x="782" y="485" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="485" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="497" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="509" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "rm -rf build"}</text>
+<rect x="782" y="519" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="519" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="531" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[permission] Potentially destructive command</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Tool: bash({'command': 'rm -rf build'})</text>
+<text x="794" y="571" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Allow? [y/N] N</text>
+<rect x="782" y="581" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="581" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="593" font-size="9.5" fill="#d97706">message 07 · tool_result</text>
+<text x="794" y="605" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Permission denied by user</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">7<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="463" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<rect x="782" y="485" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="485" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="497" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="509" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "rm -rf build"}</text>
+<rect x="782" y="519" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="519" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="531" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[permission] Potentially destructive command</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Tool: bash({'command': 'rm -rf build'})</text>
+<text x="794" y="571" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Allow? [y/N] N</text>
+<rect x="782" y="581" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="581" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="593" font-size="9.5" fill="#94a3b8">message 07 · tool_result</text>
+<text x="794" y="605" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Permission denied by user</text>
+<rect x="782" y="615" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="615" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="627" font-size="9.5" fill="#d97706">message 08 · text</text>
+<text x="794" y="639" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">目录里有 big.log 和 build；big.log 约 12 万字符；rm 被</text>
+<text x="794" y="653" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">权限 hook 拦下，build 还在。</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">8<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">看看目录里有什么，读一下 big.log，再清理 build 目录，最</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "ls"}</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] bash(['ls'])</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（无 stdout：23 字符 ≤ 100000，未触发警告）</text>
+<rect x="782" y="287" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">README.md</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">big.log</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">build</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "big.log"}</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<rect x="782" y="417" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">hook · PostToolUse</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<rect x="782" y="451" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="451" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="463" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="475" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">line 00000: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…</text>
+<text x="1192" y="462" text-anchor="end" font-size="9.5" fill="#94a3b8">+124752 字符</text>
+<rect x="782" y="485" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="485" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="497" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="509" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "rm -rf build"}</text>
+<rect x="782" y="519" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="519" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="531" font-size="9.5" fill="#94a3b8">hook · PreToolUse</text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[permission] Potentially destructive command</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Tool: bash({'command': 'rm -rf build'})</text>
+<text x="794" y="571" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Allow? [y/N] N</text>
+<rect x="782" y="581" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="581" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="593" font-size="9.5" fill="#94a3b8">message 07 · tool_result</text>
+<text x="794" y="605" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Permission denied by user</text>
+<rect x="782" y="615" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="615" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="627" font-size="9.5" fill="#94a3b8">message 08 · text</text>
+<text x="794" y="639" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">目录里有 big.log 和 build；big.log 约 12 万字符；rm 被</text>
+<text x="794" y="653" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">权限 hook 拦下，build 还在。</text>
+<rect x="782" y="663" width="416" height="28" rx="6" fill="#dbeafe"/>
+<rect x="782" y="663" width="3" height="28" rx="1.5" fill="#2563eb"/>
+<text x="794" y="675" font-size="9.5" fill="#2563eb">hook · Stop</text>
+<text x="794" y="687" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[HOOK] Stop: session used 3 tool calls</text>
+<line x1="782" y1="724" x2="1198" y2="724" stroke="#e2e8f0"/>
+<text x="782" y="744" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="744" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">8<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">messages 里只有这一条</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · LLM 生成</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">提出一次工具调用</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">PreToolUse hook · 放行</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">[HOOK] bash(['ls'])</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">执行 bash</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">{"command": "ls"}</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">PostToolUse hook</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">23 字符，未过阈值</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">作为 user 消息追加</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · LLM 生成</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">提出一次工具调用</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">PreToolUse hook · 放行</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">[HOOK] read_file(['big.log'])</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">执行 read_file</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">{"path": "big.log"}</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">PostToolUse hook · 大输出警告</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">[HOOK] Large output from read_file: 124799 chars</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">10 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">作为 user 消息追加</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">11 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · LLM 生成</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">提出一次工具调用</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">12 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">PreToolUse hook · 拦截</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">Permission denied by user → 不执行</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">13 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">拒绝写回 messages</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">tool_result 就是拒绝文本，回到循环顶部</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">14 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">第 4 轮 · LLM 生成</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">这次没有工具调用</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">15 / 16</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="556.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="569.0" font-size="13.5" font-weight="600" fill="#0f172a">Stop hook · 收尾</text>
+<text x="42" y="590.0" font-size="12" fill="#64748b">[HOOK] Stop: session used 3 tool calls</text>
+<text x="730.0" y="528.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">16 / 16</text>
+</g>
+<rect x="24.0" y="605.0" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="69.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="114.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="159.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="204.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="249.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="294.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="339.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="384.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="429.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="474.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="519.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="564.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="609.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="654.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="699.0" y="605.0" width="43.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="32.00s" repeatCount="indefinite" keyTimes="0.0000;0.0625;0.1250;0.1875;0.2500;0.3125;0.3750;0.4375;0.5000;0.5625;0.6250;0.6875;0.7500;0.8125;0.8750;0.9375;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 3;
+  var STEP = 2.0;
+  var n = 16;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 504.0;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -127,12 +844,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -143,23 +860,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

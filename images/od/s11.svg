@@ -1,95 +1,1203 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 388" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1108" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="388" fill="#f8fafc"/>
+<rect width="1240" height="1108" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s11 · 后台：慢操作不阻塞主循环</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="204" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">后台任务</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M172.0 124.0 L222.0 124.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M352.0 124.0 L402.0 124.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M352.0 124.0 L222.0 234.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M352.0 234.0 L402.0 234.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M352.0 234.0 L402.0 234.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M522.0 124.0 L402.0 234.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M522.0 124.0 L402.0 234.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M462.0 256.0 L117.0 146.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="62.0" y="102.0" width="110.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="117.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">主循环</text>
-<rect x="222.0" y="102.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="287.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">bash(后台)</text>
-<rect x="402.0" y="102.0" width="120.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="462.0" y="128.0" text-anchor="middle" font-size="12" fill="#334155">后台线程</text>
-<rect x="402.0" y="102.0" width="120.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="222.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="287.0" y="238.0" text-anchor="middle" font-size="12" fill="#334155">继续干别的</text>
-<rect x="222.0" y="212.0" width="130.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="402.0" y="212.0" width="120.0" height="44.0" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="462.0" y="238.0" text-anchor="middle" font-size="12" fill="#334155">收集通知</text>
-<rect x="402.0" y="212.0" width="120.0" height="44.0" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sleep 1 交给线程 · 主循环立刻继续</text>
-<line x1="684" y1="250" x2="1134" y2="250" stroke="#e2e8f0"/>
-<text x="684" y="270" font-size="11" fill="#64748b">后台任务数</text>
-<text x="1134" y="270" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 18 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="996" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">messages + 后台机制</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9474)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/><stop offset="100%" stop-color="#87776f"/>
+    </linearGradient>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+    <marker id="u_arrow-orange" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#87776f"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="440" fill="#fbfbfb" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="760" height="44" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="36" width="760" height="8" fill="url(#u_header)"/>
+  <text x="380" y="28" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Background Tasks — 慢操作放后台，Agent Loop 继续运行</text>
+
+  <!-- Legend -->
+  <rect x="40" y="56" width="12" height="10" rx="2" fill="#f7f7f8" stroke="#7c8494" stroke-width="1"/>
+  <text x="58" y="66" fill="#7c8494" font-size="10" font-weight="600">s04 Kernel</text>
+  <rect x="140" y="56" width="12" height="10" rx="2" fill="#f7f6f5" stroke="#87776f" stroke-width="1"/>
+  <text x="158" y="66" fill="#87776f" font-size="10" font-weight="600">s11 新增</text>
+
+  <!-- ===== Top: s04 loop (compact) ===== -->
+  <rect x="30" y="86" width="80" height="40" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="70" y="110" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">messages</text>
+
+  <line x1="110" y1="106" x2="128" y2="106" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="131" y="80" width="120" height="52" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="191" y="102" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">system prompt</text>
+  <text x="191" y="116" fill="#9da5af" font-size="8" text-anchor="middle">fixed instructions</text>
+
+  <line x1="251" y1="106" x2="269" y2="106" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="272" y="80" width="100" height="52" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="322" y="102" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">LLM call</text>
+  <text x="322" y="116" fill="#9da5af" font-size="8" text-anchor="middle">model request</text>
+
+  <line x1="372" y1="106" x2="390" y2="106" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <!-- TOOL DISPATCH (expanded) -->
+  <rect x="393" y="76" width="210" height="60" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="498" y="94" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">TOOL DISPATCH</text>
+  <text x="408" y="110" fill="#7c8494" font-size="9">background=false → 同步执行</text>
+  <text x="408" y="124" fill="#87776f" font-size="9" font-weight="600">background=true → 后台线程</text>
+
+  <!-- Loop back -->
+  <path d="M 603 106 L 640 106 L 640 148 L 70 148 L 70 126" fill="none" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)" stroke-dasharray="6,3"/>
+
+  <!-- ===== Background execution (orange) ===== -->
+  <rect x="40" y="172" width="310" height="80" rx="8" fill="#f7f6f5" stroke="#87776f" stroke-width="2"/>
+  <text x="195" y="194" fill="#5f524d" font-size="11" font-weight="700" text-anchor="middle">后台线程执行</text>
+  <text x="60" y="212" fill="#87776f" font-size="9">BackgroundManager.start(block)</text>
+  <text x="60" y="226" fill="#6b7280" font-size="8">threading.Thread(target=worker, daemon=True)</text>
+  <text x="60" y="240" fill="#6b7280" font-size="8">结果 → background_results[id] (threading.Lock 保护)</text>
+
+  <!-- Arrow: dispatch → background -->
+  <path d="M 440 136 L 440 158 L 250 158 L 250 172" fill="none" stroke="#87776f" stroke-width="1.5" marker-end="url(#u_arrow-orange)"/>
+  <text x="320" y="170" fill="#87776f" font-size="9">slow op</text>
+
+  <!-- ===== Notification injection (orange) ===== -->
+  <rect x="390" y="172" width="330" height="80" rx="8" fill="#f7f6f5" stroke="#87776f" stroke-width="2"/>
+  <text x="555" y="194" fill="#5f524d" font-size="11" font-weight="700" text-anchor="middle">后续轮次收集</text>
+  <text x="408" y="212" fill="#87776f" font-size="9">LLM 调用前 collect_background_results()</text>
+  <text x="408" y="226" fill="#6b7280" font-size="8">已完成 → task_notification 加入 messages</text>
+  <text x="408" y="240" fill="#6b7280" font-size="8">运行中 → 保留任务状态</text>
+
+  <!-- Arrow: background → notification -->
+  <path d="M 350 220 L 390 220" fill="none" stroke="#87776f" stroke-width="1.5" marker-end="url(#u_arrow-orange)"/>
+
+  <!-- ===== Explicit execution choice ===== -->
+  <rect x="40" y="274" width="680" height="48" rx="6" fill="#fafafb" stroke="#e7e9eb" stroke-width="1"/>
+  <text x="60" y="296" fill="#383e45" font-size="11" font-weight="600">显式参数:</text>
+  <rect x="155" y="284" width="56" height="18" rx="4" fill="#f4f5f6" stroke="#9da5af" stroke-width="1"/>
+  <text x="183" y="297" fill="#53665a" font-size="9" text-anchor="middle">false</text>
+  <text x="218" y="297" fill="#4f5661" font-size="9">run_in_background=false · 同步执行</text>
+  <rect x="360" y="284" width="56" height="18" rx="4" fill="#f7f6f5" stroke="#87776f" stroke-width="1"/>
+  <text x="388" y="297" fill="#87776f" font-size="9" text-anchor="middle">true</text>
+  <text x="423" y="297" fill="#4f5661" font-size="9">run_in_background=true · 后台执行</text>
+
+  <!-- ===== Timeline comparison ===== -->
+  <rect x="40" y="340" width="330" height="84" rx="6" fill="#f9f7f7" stroke="#8e7474" stroke-width="1"/>
+  <text x="205" y="360" fill="#635151" font-size="10" font-weight="700" text-anchor="middle">s04 同步执行</text>
+  <rect x="60" y="370" width="80" height="14" rx="3" fill="#ebecee" stroke="#7c8494" stroke-width="1"/>
+  <text x="100" y="381" fill="#5c6171" font-size="8" text-anchor="middle">LLM 调用</text>
+  <rect x="145" y="370" width="160" height="14" rx="3" fill="#e7e1e1" stroke="#8e7474" stroke-width="1"/>
+  <text x="225" y="381" fill="#635151" font-size="8" text-anchor="middle">等待 bash 返回</text>
+  <rect x="310" y="370" width="40" height="14" rx="3" fill="#ebecee" stroke="#7c8494" stroke-width="1"/>
+  <text x="330" y="381" fill="#5c6171" font-size="7" text-anchor="middle">下一轮</text>
+  <text x="60" y="410" fill="#635151" font-size="9">命令结束后才能继续</text>
+
+  <rect x="390" y="340" width="330" height="84" rx="6" fill="#f6f7f6" stroke="#53665a" stroke-width="1"/>
+  <text x="555" y="360" fill="#37443c" font-size="10" font-weight="700" text-anchor="middle">s11 后台执行</text>
+  <rect x="410" y="370" width="80" height="14" rx="3" fill="#ebecee" stroke="#7c8494" stroke-width="1"/>
+  <text x="450" y="381" fill="#5c6171" font-size="8" text-anchor="middle">LLM 调用</text>
+  <rect x="495" y="370" width="100" height="14" rx="3" fill="#eaeeeb" stroke="#53665a" stroke-width="1"/>
+  <text x="545" y="381" fill="#37443c" font-size="8" text-anchor="middle">继续其他工具</text>
+  <rect x="600" y="370" width="100" height="14" rx="3" fill="#f7f6f5" stroke="#87776f" stroke-width="1"/>
+  <text x="650" y="381" fill="#87776f" font-size="8" text-anchor="middle">后续轮次收集</text>
+  <text x="410" y="410" fill="#37443c" font-size="9">bash 在后台线程运行</text>
+<rect x="30" y="86" width="80" height="40" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="1;0;0;0;1;0;0;0;1;0;0;0;0;0;1;1;0;0;0"/></rect><rect x="272" y="80" width="100" height="52" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;1;0;0;0;1;0;0;0;0;0;1;0;0;0;0;1;0;0"/></rect><rect x="393" y="76" width="210" height="60" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;1;0;0;0;1;0;0;0;0;0;1;0;0;0;0;1;0"/></rect><rect x="40" y="172" width="310" height="80" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;1;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect><rect x="495" y="370" width="100" height="14" rx="3" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;1;0;0;0;0;0"/></rect><rect x="390" y="172" width="330" height="80" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;1;0;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="149" font-size="9.5" fill="#d97706">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">的，完成后告诉我结果。</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sleep 1 交给线程 · 主循环立刻继续</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1 条完成通知</text>
-<line x1="684" y1="250" x2="1134" y2="250" stroke="#e2e8f0"/>
-<text x="684" y="270" font-size="11" fill="#64748b">后台任务数</text>
-<text x="1134" y="270" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="197" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">n_background": true}</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="306" x2="1152" y2="306" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="28" y="315" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="328" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · 后台启动</text>
-<text x="42" y="349" font-size="12" fill="#64748b">sleep 1 交给线程</text>
-<text x="1152" y="328" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="245" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">e) → True</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="28" y="315" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="328" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · 稍后收集</text>
-<text x="42" y="349" font-size="12" fill="#64748b">1 条完成通知</text>
-<text x="1152" y="328" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="293" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">=running</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<rect x="28" y="372" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="372" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
-<rect x="590.0" y="372" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="341" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">e collected on a later turn.</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="389" font-size="9.5" fill="#d97706">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bash {"command": "echo main-continues"}</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="423" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">False → 同步</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="471" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">· bg_0001 仍 running</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="519" font-size="9.5" fill="#d97706">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">main-continues</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="553" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">g，保留任务状态）</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="601" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">程耗时 ~1.0s</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="649" font-size="9.5" fill="#d97706">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">read_file {"path": "package.json"}</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="683" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">步</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="683" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">步</text>
+<rect x="782" y="719" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="719" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="731" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="743" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">run_read('package.json') → 47 字符 · bg_0001 comple</text>
+<text x="794" y="757" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ted</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="683" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">步</text>
+<rect x="782" y="719" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="719" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="731" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="743" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_read('package.json') → 47 字符 · bg_0001 comple</text>
+<text x="794" y="757" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ted</text>
+<rect x="782" y="767" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="767" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="779" font-size="9.5" fill="#d97706">message 07 · tool_result</text>
+<text x="794" y="791" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">{"name": "demo", "scripts": {"test": "pytest"}}</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="683" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">步</text>
+<rect x="782" y="719" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="719" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="731" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="743" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_read('package.json') → 47 字符 · bg_0001 comple</text>
+<text x="794" y="757" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ted</text>
+<rect x="782" y="767" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="767" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="779" font-size="9.5" fill="#94a3b8">message 07 · tool_result</text>
+<text x="794" y="791" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">{"name": "demo", "scripts": {"test": "pytest"}}</text>
+<rect x="782" y="801" width="416" height="98" rx="6" fill="#f8fafc"/>
+<rect x="782" y="801" width="3" height="98" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="813" font-size="9.5" fill="#94a3b8">message 08 · text</text>
+<text x="794" y="825" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_notification&gt;</text>
+<text x="794" y="839" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_id&gt;bg_0001&lt;/task_id&gt;</text>
+<text x="794" y="853" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;status&gt;completed&lt;/status&gt;</text>
+<text x="794" y="867" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;command&gt;sleep 1 &amp;&amp; echo build-ok&lt;/command&gt;</text>
+<text x="794" y="881" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;summary&gt;build-ok&lt;/summary&gt;</text>
+<text x="794" y="895" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;/task_notification&gt;</text>
+<rect x="782" y="905" width="416" height="56" rx="6" fill="#fffbeb"/>
+<rect x="782" y="905" width="3" height="56" rx="1.5" fill="#d97706"/>
+<text x="794" y="917" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="929" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">通知 extend 进上一条 user 消息（message 07）的 conten</text>
+<text x="794" y="943" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">t，不是新 message；一个 tool_use 仍只对应一个 tool_res</text>
+<text x="794" y="957" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ult</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11">  -1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="683" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">步</text>
+<rect x="782" y="719" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="719" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="731" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="743" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_read('package.json') → 47 字符 · bg_0001 comple</text>
+<text x="794" y="757" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ted</text>
+<rect x="782" y="767" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="767" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="779" font-size="9.5" fill="#94a3b8">message 07 · tool_result</text>
+<text x="794" y="791" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">{"name": "demo", "scripts": {"test": "pytest"}}</text>
+<rect x="782" y="801" width="416" height="98" rx="6" fill="#f8fafc"/>
+<rect x="782" y="801" width="3" height="98" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="813" font-size="9.5" fill="#94a3b8">message 08 · text</text>
+<text x="794" y="825" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_notification&gt;</text>
+<text x="794" y="839" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_id&gt;bg_0001&lt;/task_id&gt;</text>
+<text x="794" y="853" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;status&gt;completed&lt;/status&gt;</text>
+<text x="794" y="867" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;command&gt;sleep 1 &amp;&amp; echo build-ok&lt;/command&gt;</text>
+<text x="794" y="881" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;summary&gt;build-ok&lt;/summary&gt;</text>
+<text x="794" y="895" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;/task_notification&gt;</text>
+<rect x="782" y="905" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="905" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="917" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="929" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">通知 extend 进上一条 user 消息（message 07）的 conten</text>
+<text x="794" y="943" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t，不是新 message；一个 tool_use 仍只对应一个 tool_res</text>
+<text x="794" y="957" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ult</text>
+<rect x="782" y="967" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="967" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="979" font-size="9.5" fill="#d97706">message 09 · text</text>
+<text x="794" y="991" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">后台任务 bg_0001 已完成（build-ok）；等待期间跑了 echo</text>
+<text x="794" y="1005" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">、读了 package.json；主循环没有被 sleep 阻塞。</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">把 sleep 1 &amp;&amp; echo build-ok 放到后台跑，等待期间做点别</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">的，完成后告诉我结果。</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "sleep 1 &amp;&amp; echo build-ok", "run_i</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">n_background": true}</text>
+<rect x="782" y="233" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', run_in_background=Tru</text>
+<text x="794" y="271" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e) → True</text>
+<rect x="782" y="281" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="281" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="293" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="305" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">BACKGROUND.start → 'bg_0001' · 0.000s 返回 · status</text>
+<text x="794" y="319" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">=running</text>
+<rect x="782" y="329" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="329" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="341" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="353" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Background task bg_0001 started] The result will b</text>
+<text x="794" y="367" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">e collected on a later turn.</text>
+<rect x="782" y="377" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="377" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="389" font-size="9.5" fill="#94a3b8">message 04 · tool_use</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash {"command": "echo main-continues"}</text>
+<rect x="782" y="411" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="411" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="423" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="435" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('bash', {command: echo …}) → </text>
+<text x="794" y="449" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">False → 同步</text>
+<rect x="782" y="459" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="459" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="471" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="483" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_bash('echo main-continues') → 'main-continues' </text>
+<text x="794" y="497" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">· bg_0001 仍 running</text>
+<rect x="782" y="507" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="507" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="519" font-size="9.5" fill="#94a3b8">message 05 · tool_result</text>
+<text x="794" y="531" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">main-continues</text>
+<rect x="782" y="541" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="541" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="553" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="565" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">inject_background_results → 0 条通知（bg_0001 runnin</text>
+<text x="794" y="579" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">g，保留任务状态）</text>
+<rect x="782" y="589" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="589" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="601" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="613" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bg_0001 status=completed · results='build-ok' · 线</text>
+<text x="794" y="627" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">程耗时 ~1.0s</text>
+<rect x="782" y="637" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="637" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="649" font-size="9.5" fill="#94a3b8">message 06 · tool_use</text>
+<text x="794" y="661" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">read_file {"path": "package.json"}</text>
+<rect x="782" y="671" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="671" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="683" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="695" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">should_run_background('read_file', …) → False → 同</text>
+<text x="794" y="709" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">步</text>
+<rect x="782" y="719" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="719" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="731" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="743" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">run_read('package.json') → 47 字符 · bg_0001 comple</text>
+<text x="794" y="757" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ted</text>
+<rect x="782" y="767" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="767" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="779" font-size="9.5" fill="#94a3b8">message 07 · tool_result</text>
+<text x="794" y="791" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">{"name": "demo", "scripts": {"test": "pytest"}}</text>
+<rect x="782" y="801" width="416" height="98" rx="6" fill="#f8fafc"/>
+<rect x="782" y="801" width="3" height="98" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="813" font-size="9.5" fill="#94a3b8">message 08 · text</text>
+<text x="794" y="825" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_notification&gt;</text>
+<text x="794" y="839" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;task_id&gt;bg_0001&lt;/task_id&gt;</text>
+<text x="794" y="853" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;status&gt;completed&lt;/status&gt;</text>
+<text x="794" y="867" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;command&gt;sleep 1 &amp;&amp; echo build-ok&lt;/command&gt;</text>
+<text x="794" y="881" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;summary&gt;build-ok&lt;/summary&gt;</text>
+<text x="794" y="895" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">&lt;/task_notification&gt;</text>
+<rect x="782" y="905" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="905" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="917" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="929" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">通知 extend 进上一条 user 消息（message 07）的 conten</text>
+<text x="794" y="943" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t，不是新 message；一个 tool_use 仍只对应一个 tool_res</text>
+<text x="794" y="957" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ult</text>
+<rect x="782" y="967" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="967" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="979" font-size="9.5" fill="#d97706">message 09 · text</text>
+<text x="794" y="991" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">后台任务 bg_0001 已完成（build-ok）；等待期间跑了 echo</text>
+<text x="794" y="1005" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">、读了 package.json；主循环没有被 sleep 阻塞。</text>
+<line x1="782" y1="1042" x2="1198" y2="1042" stroke="#e2e8f0"/>
+<text x="782" y="1062" font-size="11" fill="#64748b">后台任务数</text>
+<text x="1198" y="1062" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">messages 里只有这一条；后台任务数 0</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · LLM 生成</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">提出带 run_in_background=true 的 bash</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">判定：要后台执行吗？</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">bash 且 run_in_background 为 True → 走后台分支</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">start 立即返回</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">登记任务 + 起 daemon 线程，立刻返回 bg_id，不等命令跑完</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">占位结果写回 messages</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">tool_result 是占位文本，主循环得以继续</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · LLM 生成</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">bg_0001 仍在跑，主循环提出 echo</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">判定：要后台执行吗？</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">没有 run_in_background → 走同步分支</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">主循环继续其他工具</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">等待期间同步执行 echo，没有被 sleep 阻塞</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">echo 结果作为 user 消息追加</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮顶部 · 收集检查</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">LLM 调用前 collect：未完成 → 0 条通知</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">10 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">线程完成，结果就绪</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">模型调用等待期间，线程把结果写回 results / _ready</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">11 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 3 轮 · LLM 生成</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">提出 read_file（模型调用延迟覆盖线程完成）</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">12 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">判定：要后台执行吗？</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">非 bash 工具 → 一律同步</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">13 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">主循环继续其他工具</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">同步读取 package.json</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">14 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">结果写回 messages</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">文件内容作为 user 消息追加</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">15 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 4 轮顶部 · 收集注入通知</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">collect 弹出已完成任务，渲染 &lt;task_notification&gt; 注入 messages</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">16 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">第 4 轮 · LLM 作答</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">模型看到通知，给出最终回复</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">17 / 18</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="558.9" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="571.9" font-size="13.5" font-weight="600" fill="#0f172a">判定：无 tool_use</text>
+<text x="42" y="592.9" font-size="12" fill="#64748b">没有工具调用 → 退出循环</text>
+<text x="730.0" y="530.9" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">18 / 18</text>
+</g>
+<rect x="24.0" y="607.9" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="64.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="104.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="144.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="184.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="224.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="264.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="304.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="344.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="384.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="424.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="464.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="504.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="544.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="584.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="624.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="664.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="704.0" y="607.9" width="38.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="36.00s" repeatCount="indefinite" keyTimes="0.0000;0.0556;0.1111;0.1667;0.2222;0.2778;0.3333;0.3889;0.4444;0.5000;0.5556;0.6111;0.6667;0.7222;0.7778;0.8333;0.8889;0.9444;1.0000" values="0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 2;
+  var STEP = 2.0;
+  var n = 18;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 506.9;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -97,12 +1205,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -113,23 +1221,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

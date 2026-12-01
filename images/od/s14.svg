@@ -1,94 +1,447 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 357" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 756" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="357" fill="#f8fafc"/>
+<rect width="1240" height="756" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s14 · MCP：连接后才发现工具</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="173" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">工具池</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M160.8 118.1 L201.6 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M315.9 118.1 L356.7 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M479.2 118.1 L511.9 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M479.2 118.1 L511.9 118.1" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M564.9 136.1 L418.0 225.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M564.9 136.1 L418.0 225.9" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M418.0 225.9 L107.7 136.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="54.7" y="100.2" width="106.1" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="107.7" y="122.1" text-anchor="middle" font-size="12" fill="#334155">基础工具池</text>
-<rect x="201.6" y="100.2" width="114.3" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="258.8" y="122.1" text-anchor="middle" font-size="12" fill="#334155">connect_mcp</text>
-<rect x="356.7" y="100.2" width="122.5" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="418.0" y="122.1" text-anchor="middle" font-size="12" fill="#334155">server 工具列表</text>
-<rect x="356.7" y="100.2" width="122.5" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="511.9" y="100.2" width="106.1" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="564.9" y="122.1" text-anchor="middle" font-size="12" fill="#334155">加前缀合并</text>
-<rect x="511.9" y="100.2" width="106.1" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="356.7" y="190.0" width="122.5" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="418.0" y="211.9" text-anchor="middle" font-size="12" fill="#334155">宿主权限策略</text>
-<rect x="356.7" y="190.0" width="122.5" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">工具池 6 个</text>
-<line x1="684" y1="219" x2="1134" y2="219" stroke="#e2e8f0"/>
-<text x="684" y="239" font-size="11" fill="#64748b">并入工具数</text>
-<text x="1134" y="239" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 7 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="644" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">工具池 · 发现管线</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9474)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/><stop offset="100%" stop-color="#8e7474"/>
+    </linearGradient>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#555555"/>
+    </marker>
+    <marker id="u_arrow-rose" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8e7474"/>
+    </marker>
+    <marker id="u_arrow-rose-left" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 10 0 L 0 5 L 10 10 z" fill="#8e7474"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="460" fill="#fbfbfb" rx="8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="760" height="44" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="36" width="760" height="8" fill="url(#u_header)"/>
+  <text x="380" y="28" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">MCP Tools — 工具发现 + 动态工具池</text>
+
+  <!-- Legend -->
+  <rect x="40" y="56" width="12" height="10" rx="2" fill="#f7f7f8" stroke="#7c8494" stroke-width="1"/>
+  <text x="58" y="66" fill="#7c8494" font-size="10" font-weight="600">s04 基础循环</text>
+  <rect x="140" y="56" width="12" height="10" rx="2" fill="#f9f7f7" stroke="#8e7474" stroke-width="1"/>
+  <text x="158" y="66" fill="#8e7474" font-size="10" font-weight="600">s14 新增</text>
+
+  <!-- ===== Row 1: Lead Loop (s13 preserved) ===== -->
+  <rect x="20" y="90" width="70" height="40" rx="8" fill="#f6f6f7" stroke="#8c8ba0" stroke-width="1.5"/>
+  <text x="55" y="114" fill="#8c8ba0" font-size="8" font-weight="600" text-anchor="middle">turn</text>
+
+  <line x1="90" y1="110" x2="104" y2="110" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="107" y="90" width="70" height="40" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="142" y="114" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">messages</text>
+
+  <line x1="177" y1="110" x2="191" y2="110" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="194" y="86" width="80" height="48" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="234" y="114" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">prompt</text>
+
+  <line x1="274" y1="110" x2="288" y2="110" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="291" y="86" width="70" height="48" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="326" y="114" fill="#383e45" font-size="9" font-weight="600" text-anchor="middle">LLM</text>
+
+  <line x1="361" y1="110" x2="375" y2="110" stroke="#555555" stroke-width="1.5" marker-end="url(#u_arrow)"/>
+
+  <rect x="378" y="76" width="356" height="72" rx="8" fill="#f7f7f8" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="556" y="94" fill="#383e45" font-size="10" font-weight="600" text-anchor="middle">TOOL DISPATCH（动态工具池）</text>
+  <text x="394" y="109" fill="#7c8494" font-size="7.5">bash · read · write · edit · glob</text>
+  <text x="394" y="121" fill="#91899e" font-size="7.5" font-weight="700">connect_mcp</text>
+  <text x="394" y="133" fill="#685d55" font-size="7.5" font-weight="700">已连接 server 的 mcp__server__tool</text>
+  <text x="394" y="145" fill="#8e7474" font-size="7.5" font-weight="700">★ connect_mcp + 动态 mcp__server__tool 工具</text>
+
+  <!-- Loop back -->
+  <path d="M 734 110 L 748 110 L 748 150 L 55 150 L 55 130" fill="none" stroke="#9da5af" stroke-width="1" marker-end="url(#u_arrow)" stroke-dasharray="5,4"/>
+
+  <!-- ===== Row 2: MCP Architecture (s14 new) ===== -->
+  <rect x="30" y="172" width="700" height="215" rx="8" fill="#f9f7f7" stroke="#8e7474" stroke-width="2"/>
+  <text x="380" y="194" fill="#635151" font-size="11" font-weight="700" text-anchor="middle">MCP 架构（s14 新增：标准协议 + 外部工具动态接入）</text>
+
+  <!-- Agent Side -->
+  <rect x="50" y="210" width="255" height="140" rx="6" fill="#ffffff" stroke="#8e7474" stroke-width="1.5"/>
+  <text x="177" y="230" fill="#635151" font-size="10" font-weight="700" text-anchor="middle">Agent Side (MCPClient)</text>
+
+  <rect x="65" y="240" width="225" height="24" rx="4" fill="#f9f7f7" stroke="#d5cccc" stroke-width="0.5"/>
+  <text x="177" y="256" fill="#4f5661" font-size="8" text-anchor="middle">connect_mcp → discover → 注册工具</text>
+
+  <rect x="65" y="272" width="225" height="24" rx="4" fill="#f9f7f7" stroke="#d5cccc" stroke-width="0.5"/>
+  <text x="177" y="288" fill="#4f5661" font-size="8" text-anchor="middle">assemble_tool_pool 组装 builtin + mcp</text>
+
+  <rect x="65" y="304" width="225" height="24" rx="4" fill="#f9f7f7" stroke="#d5cccc" stroke-width="0.5"/>
+  <text x="177" y="320" fill="#4f5661" font-size="8" text-anchor="middle">handler → call_tool("search", args)</text>
+
+  <!-- Communication arrows -->
+  <line x1="305" y1="262" x2="435" y2="262" stroke="#8e7474" stroke-width="1.5" marker-end="url(#u_arrow-rose)"/>
+  <text x="370" y="256" fill="#8e7474" font-size="7" font-weight="600" text-anchor="middle">tools/list</text>
+
+  <line x1="435" y1="296" x2="305" y2="296" stroke="#8e7474" stroke-width="1.5" marker-end="url(#u_arrow-rose)"/>
+  <text x="370" y="312" fill="#8e7474" font-size="7" font-weight="600" text-anchor="middle">tools/call + response</text>
+
+  <!-- MCP Servers -->
+  <rect x="438" y="210" width="275" height="140" rx="6" fill="#ffffff" stroke="#716b5d" stroke-width="1.5"/>
+  <text x="575" y="230" fill="#514a42" font-size="10" font-weight="700" text-anchor="middle">MCP Servers (外部服务)</text>
+
+  <rect x="453" y="240" width="245" height="28" rx="4" fill="#f4f4f2" stroke="#938f7c" stroke-width="0.5"/>
+  <text x="575" y="258" fill="#514a42" font-size="9" font-weight="600" text-anchor="middle">docs server: search · get_version</text>
+
+  <rect x="453" y="276" width="245" height="28" rx="4" fill="#f4f4f2" stroke="#938f7c" stroke-width="0.5"/>
+  <text x="575" y="294" fill="#514a42" font-size="9" font-weight="600" text-anchor="middle">deploy server: trigger · status</text>
+
+  <rect x="453" y="312" width="245" height="28" rx="4" fill="#f4f4f2" stroke="#938f7c" stroke-width="0.5"/>
+  <text x="575" y="330" fill="#514a42" font-size="9" font-weight="600" text-anchor="middle">本章使用进程内模拟 server</text>
+
+  <!-- Naming convention -->
+  <rect x="50" y="360" width="660" height="20" rx="4" fill="#e5e4e0" stroke="#7b7064" stroke-width="1"/>
+  <text x="380" y="374" fill="#584e48" font-size="8" text-anchor="middle">工具命名: mcp__{server}__{tool} → 例: mcp__docs__search · mcp__deploy__trigger · 避免不同 server 的工具名冲突</text>
+
+  <!-- ===== Row 3: Bottom notes ===== -->
+  <rect x="30" y="400" width="700" height="22" rx="4" fill="#fafafb" stroke="#e7e9eb" stroke-width="1"/>
+  <rect x="50" y="408" width="12" height="10" rx="2" fill="#f7f7f8" stroke="#7c8494" stroke-width="1"/>
+  <text x="70" y="418" fill="#4f5661" font-size="10">s04: 基础工具 + Hooks + Permission</text>
+  <rect x="420" y="408" width="12" height="10" rx="2" fill="#f9f7f7" stroke="#8e7474" stroke-width="1"/>
+  <text x="440" y="418" fill="#4f5661" font-size="10">s14: MCP + dynamic tool pool</text>
+
+  <!-- ===== Final note ===== -->
+  <rect x="30" y="430" width="700" height="22" rx="4" fill="#f9f7f7" stroke="#8e7474" stroke-width="1"/>
+  <text x="380" y="444" fill="#635151" font-size="9" font-weight="600" text-anchor="middle">下一章 s15：把工具、权限、团队、worktree、MCP 等机制合回同一个 while True 循环。</text>
+<rect x="378" y="76" width="356" height="72" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;1;0;0"/></rect><rect x="65" y="240" width="225" height="24" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/></rect><rect x="453" y="240" width="245" height="28" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></rect><line x1="305" y1="262" x2="435" y2="262" fill="none" stroke="#2563eb" stroke-width="2.9" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></line><rect x="50" y="360" width="660" height="20" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;1;0;0;0"/></rect><rect x="65" y="272" width="225" height="24" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/></rect><rect x="378" y="76" width="356" height="72" rx="8" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="149" font-size="9.5" fill="#d97706">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">connect_mcp</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">工具池 6 个</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">mcp__docs__search · mcp__docs__get_version</text>
-<line x1="684" y1="219" x2="1134" y2="219" stroke="#e2e8f0"/>
-<text x="684" y="239" font-size="11" fill="#64748b">并入工具数</text>
-<text x="1134" y="239" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="245" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">握手建立 · server 实例已注册，尚未并入工具池</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="275" x2="1152" y2="275" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="28" y="284" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="297" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · 未连接</text>
-<text x="42" y="318" font-size="12" fill="#64748b">工具池 6 个</text>
-<text x="1152" y="297" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">握手建立 · server 实例已注册，尚未并入工具池</text>
+<rect x="782" y="267" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="267" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="279" font-size="9.5" fill="#94a3b8">步 03</text>
+<text x="794" y="291" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">tools/list 自报 → search · get_version</text>
+<rect x="782" y="301" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="301" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="313" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">search: Search the documentation. · get_version: Ge</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">t the documentation API version.</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="28" y="284" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="297" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · connect_mcp(docs)</text>
-<text x="42" y="318" font-size="12" fill="#64748b">mcp__docs__search</text>
-<text x="1152" y="297" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">握手建立 · server 实例已注册，尚未并入工具池</text>
+<rect x="782" y="267" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="267" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="279" font-size="9.5" fill="#94a3b8">步 03</text>
+<text x="794" y="291" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">tools/list 自报 → search · get_version</text>
+<rect x="782" y="301" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="301" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="313" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search: Search the documentation. · get_version: Ge</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t the documentation API version.</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">步 04</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search → normalize → search → mcp__docs__search</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="395" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">前缀 mcp__{server}__{tool} · 防跨 server 撞名</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<rect x="28" y="341" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="341" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
-<rect x="590.0" y="341" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">握手建立 · server 实例已注册，尚未并入工具池</text>
+<rect x="782" y="267" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="267" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="279" font-size="9.5" fill="#94a3b8">步 03</text>
+<text x="794" y="291" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">tools/list 自报 → search · get_version</text>
+<rect x="782" y="301" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="301" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="313" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search: Search the documentation. · get_version: Ge</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t the documentation API version.</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">步 04</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search → normalize → search → mcp__docs__search</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">前缀 mcp__{server}__{tool} · 防跨 server 撞名</text>
+<rect x="782" y="417" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="417" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="429" font-size="9.5" fill="#d97706">步 05</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">get_version → normalize → get_version → mcp__docs__</text>
+<text x="794" y="455" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">get_version</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">6<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">握手建立 · server 实例已注册，尚未并入工具池</text>
+<rect x="782" y="267" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="267" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="279" font-size="9.5" fill="#94a3b8">步 03</text>
+<text x="794" y="291" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">tools/list 自报 → search · get_version</text>
+<rect x="782" y="301" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="301" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="313" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search: Search the documentation. · get_version: Ge</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t the documentation API version.</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">步 04</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search → normalize → search → mcp__docs__search</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">前缀 mcp__{server}__{tool} · 防跨 server 撞名</text>
+<rect x="782" y="417" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">步 05</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">get_version → normalize → get_version → mcp__docs__</text>
+<text x="794" y="455" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">get_version</text>
+<rect x="782" y="465" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="465" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="477" font-size="9.5" fill="#94a3b8">步 06</text>
+<text x="794" y="489" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assemble_tool_pool → 6 → 8</text>
+<rect x="782" y="499" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="499" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="511" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="523" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">并入 mcp__docs__search · mcp__docs__get_version</text>
+<rect x="782" y="533" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="533" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="545" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">每轮循环重新组装 · handler 闭包绑定 call_tool(原始名)</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">8<tspan fill="#d97706" font-size="11">  +2</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">bash · read_file · write_file · edit_file · glob · </text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp</text>
+<rect x="782" y="185" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">步 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">connect_mcp('docs') → mcp_clients['docs'] ← MCPClie</text>
+<text x="794" y="223" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nt('docs')</text>
+<rect x="782" y="233" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="233" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="245" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="257" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">握手建立 · server 实例已注册，尚未并入工具池</text>
+<rect x="782" y="267" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="267" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="279" font-size="9.5" fill="#94a3b8">步 03</text>
+<text x="794" y="291" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">tools/list 自报 → search · get_version</text>
+<rect x="782" y="301" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="301" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="313" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search: Search the documentation. · get_version: Ge</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t the documentation API version.</text>
+<rect x="782" y="349" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">步 04</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">search → normalize → search → mcp__docs__search</text>
+<rect x="782" y="383" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="383" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="395" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="407" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">前缀 mcp__{server}__{tool} · 防跨 server 撞名</text>
+<rect x="782" y="417" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="417" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="429" font-size="9.5" fill="#94a3b8">步 05</text>
+<text x="794" y="441" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">get_version → normalize → get_version → mcp__docs__</text>
+<text x="794" y="455" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">get_version</text>
+<rect x="782" y="465" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="465" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="477" font-size="9.5" fill="#94a3b8">步 06</text>
+<text x="794" y="489" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assemble_tool_pool → 6 → 8</text>
+<rect x="782" y="499" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="499" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="511" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="523" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">并入 mcp__docs__search · mcp__docs__get_version</text>
+<rect x="782" y="533" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="533" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="545" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">每轮循环重新组装 · handler 闭包绑定 call_tool(原始名)</text>
+<rect x="782" y="567" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="567" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="579" font-size="9.5" fill="#94a3b8">步 07</text>
+<text x="794" y="591" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">mcp__docs__search=allow · mcp__docs__get_version=al</text>
+<text x="794" y="605" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">low</text>
+<rect x="782" y="615" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="615" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="627" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="639" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">MCP_HOST_POLICY 宿主查表 · 未配置默认 confirm · 授权不</text>
+<text x="794" y="653" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">来自 server annotations</text>
+<line x1="782" y1="690" x2="1198" y2="690" stroke="#e2e8f0"/>
+<text x="782" y="710" font-size="11" fill="#64748b">工具池实际大小</text>
+<text x="1198" y="710" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">8<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">未连接 · 内置工具池</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">模型只看到内置 6 个工具，没有任何 MCP 工具</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">connect_mcp · 握手</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">docs client 建立并注册进 mcp_clients（进程内模拟 server）</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">discover · server 自报工具</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">server 自报 2 个工具定义（含 inputSchema）· 尚未入池</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">规范化 · search</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">normalize_mcp_name 替换非法字符，assemble 加前缀 → mcp__docs__search</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">规范化 · get_version</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">normalize_mcp_name 替换非法字符，assemble 加前缀 → mcp__docs__get_version</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">assemble · 并入工具池</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">内置 6 + MCP 2 = 8 · 下一轮模型才看得到新工具</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 07</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/>
+<rect x="28" y="577.8" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="590.8" font-size="13.5" font-weight="600" fill="#0f172a">权限留在宿主</text>
+<text x="42" y="611.8" font-size="12" fill="#64748b">dispatch 前查 mcp_tool_policies：docs 两工具 allow，其余默认 confirm</text>
+<text x="730.0" y="549.8" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 07</text>
+</g>
+<rect x="24.0" y="626.8" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="1;0;0;0;0;0;0;0"/></rect>
+<rect x="126.8" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;1;0;0;0;0;0;0"/></rect>
+<rect x="229.7" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;1;0;0;0;0;0"/></rect>
+<rect x="332.6" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;1;0;0;0;0"/></rect>
+<rect x="435.4" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;1;0;0;0"/></rect>
+<rect x="538.3" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;1;0;0"/></rect>
+<rect x="641.2" y="626.8" width="101.6" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="14.00s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.2857;0.4286;0.5714;0.7143;0.8571;1.0000" values="0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 2;
+  var STEP = 2.0;
+  var n = 7;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 525.8;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -96,12 +449,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -112,23 +465,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

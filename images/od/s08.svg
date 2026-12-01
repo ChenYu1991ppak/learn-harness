@@ -1,97 +1,616 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 367" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 777" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="367" fill="#f8fafc"/>
+<rect width="1240" height="777" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s08 · 压缩：先整理，再总结</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="183" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">上下文条目</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M135.9 120.0 L162.2 120.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M267.4 120.0 L293.7 120.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M381.4 120.0 L407.6 120.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M381.4 120.0 L407.6 120.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M504.1 120.0 L530.4 120.0" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M504.1 120.0 L530.4 120.0" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M618.0 120.0 L530.4 216.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M504.1 120.0 L530.4 216.5" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="39.5" y="100.8" width="96.4" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="87.7" y="124.0" text-anchor="middle" font-size="12" fill="#334155">messages</text>
-<rect x="162.2" y="100.8" width="105.2" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="214.8" y="124.0" text-anchor="middle" font-size="12" fill="#334155">1 结果预算</text>
-<rect x="293.7" y="100.8" width="87.6" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="337.5" y="124.0" text-anchor="middle" font-size="12" fill="#334155">2 裁剪</text>
-<rect x="293.7" y="100.8" width="87.6" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="407.6" y="100.8" width="96.4" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="455.9" y="124.0" text-anchor="middle" font-size="12" fill="#334155">3 微压缩</text>
-<rect x="407.6" y="100.8" width="96.4" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="530.4" y="100.8" width="87.6" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="574.2" y="124.0" text-anchor="middle" font-size="12" fill="#334155">4 摘要</text>
-<rect x="530.4" y="100.8" width="87.6" height="38.6" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="530.4" y="197.2" width="87.6" height="38.6" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="574.2" y="220.5" text-anchor="middle" font-size="12" fill="#334155">可发送</text>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4 条 tool_result · 160,877 字符</text>
-<line x1="684" y1="229" x2="1134" y2="229" stroke="#e2e8f0"/>
-<text x="684" y="249" font-size="11" fill="#64748b">压缩步骤</text>
-<text x="1134" y="249" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 10 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="604" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">当前上下文 · 逐层快照 · 0 API×4 → 1 API</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9474)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="u_header" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383e45"/><stop offset="100%" stop-color="#7c8494"/>
+    </linearGradient>
+    <linearGradient id="u_pre" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebecee"/><stop offset="100%" stop-color="#dbdee2"/>
+    </linearGradient>
+    <linearGradient id="u_auto" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7e1e1"/><stop offset="100%" stop-color="#d5cccc"/>
+    </linearGradient>
+    <linearGradient id="u_emergency" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8d4d0"/><stop offset="100%" stop-color="#c0b9b1"/>
+    </linearGradient>
+    <marker id="u_arrow-d" viewBox="0 0 10 10" refX="5" refY="10" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 5 10 L 10 0 z" fill="#9da5af"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="590" fill="#fbfbfb" rx="8"/>
+
+  <!-- 标题栏 -->
+  <rect x="0" y="0" width="760" height="44" fill="url(#u_header)" rx="8"/>
+  <rect x="0" y="36" width="760" height="8" fill="url(#u_header)"/>
+  <text x="380" y="28" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">上下文压缩：四步管线与 API 拒绝后的补救</text>
+
+  <!-- 左侧说明 -->
+  <rect x="20" y="62" width="220" height="80" rx="6" fill="#fafafb" stroke="#d2d6da" stroke-width="1"/>
+  <text x="130" y="82" fill="#383e45" font-size="12" font-weight="700" text-anchor="middle">设计原则</text>
+  <text x="130" y="100" fill="#4f5661" font-size="10" text-anchor="middle">低成本的处理优先执行</text>
+  <text x="130" y="116" fill="#4f5661" font-size="10" text-anchor="middle">可恢复的信息优先保留</text>
+  <text x="130" y="132" fill="#4f5661" font-size="10" text-anchor="middle">整理后仍超限才生成摘要</text>
+
+  <!-- 右侧代价箭头 -->
+  <rect x="530" y="62" width="210" height="80" rx="6" fill="#fafafb" stroke="#d2d6da" stroke-width="1"/>
+  <text x="635" y="82" fill="#383e45" font-size="12" font-weight="700" text-anchor="middle">代价递增</text>
+  <text x="635" y="104" fill="#4f5661" font-size="10" text-anchor="middle">结构整理 → 历史摘要 → 错误后补救</text>
+  <text x="635" y="124" fill="#9da5af" font-size="9" text-anchor="middle">0 API × 3 · 1 API · 最多再 1 API</text>
+
+  <!-- ===== 预处理管线标题 ===== -->
+  <rect x="20" y="146" width="720" height="24" rx="4" fill="#f4f5f6"/>
+  <text x="55" y="163" fill="#6c7583" font-size="11" font-weight="600">预处理管线（Step 1 → Step 2 每轮执行；超限时执行 Step 3，0 API）</text>
+
+  <!-- Step 1: tool_result_budget -->
+  <rect x="80" y="180" width="600" height="46" rx="7" fill="url(#u_pre)" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="100" y="200" fill="#5c6171" font-size="12" font-weight="600">Step 1</text>
+  <text x="155" y="200" fill="#5c6171" font-size="13" font-weight="700">tool_result_budget</text>
+  <text x="315" y="200" fill="#5c6171" font-size="11">总和 &gt; 200,000 字符 → 最大项落盘</text>
+  <text x="650" y="200" fill="#5c6171" font-size="10" text-anchor="end">保留完整内容</text>
+  <text x="155" y="218" fill="#7c8494" font-size="9">每轮执行，在 micro_compact 前保留超大结果</text>
+
+  <!-- Step 1 to Step 2 -->
+  <line x1="380" y1="226" x2="380" y2="238" stroke="#9da5af" stroke-width="1" marker-end="url(#u_arrow-d)"/>
+
+  <!-- Step 2: snip_compact -->
+  <rect x="80" y="240" width="600" height="46" rx="7" fill="url(#u_pre)" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="100" y="260" fill="#5c6171" font-size="12" font-weight="600">Step 2</text>
+  <text x="155" y="260" fill="#5c6171" font-size="13" font-weight="700">snip_compact</text>
+  <text x="260" y="260" fill="#5c6171" font-size="11">消息 ≥ 50 条 → 目标 30 条</text>
+  <text x="650" y="260" fill="#5c6171" font-size="10" text-anchor="end">保留头尾</text>
+  <text x="155" y="278" fill="#7c8494" font-size="9">留出新增消息的空间；保护工具配对时可略超目标</text>
+
+  <!-- Step 2 to Step 3 -->
+  <line x1="380" y1="286" x2="380" y2="298" stroke="#9da5af" stroke-width="1" marker-end="url(#u_arrow-d)"/>
+
+  <!-- Step 3: micro_compact -->
+  <rect x="80" y="300" width="600" height="46" rx="7" fill="url(#u_pre)" stroke="#7c8494" stroke-width="1.5"/>
+  <text x="100" y="320" fill="#5c6171" font-size="12" font-weight="600">Step 3</text>
+  <text x="155" y="320" fill="#5c6171" font-size="13" font-weight="700">micro_compact</text>
+  <text x="260" y="320" fill="#5c6171" font-size="11">旧 tool_result → 恢复路径（保留最近 3 条）</text>
+  <text x="650" y="320" fill="#5c6171" font-size="10" text-anchor="end">压旧结果</text>
+  <text x="155" y="338" fill="#7c8494" font-size="9">超限时保存旧结果，并将上下文压到阈值约 80%</text>
+
+  <!-- ===== 自动压缩标题 ===== -->
+  <rect x="20" y="358" width="720" height="24" rx="4" fill="#f4f5f6"/>
+  <text x="70" y="375" fill="#6c7583" font-size="11" font-weight="600">自动压缩决策（Step 3 后仍超限时触发，1 API 调用）</text>
+
+  <!-- Step 4: compact_history -->
+  <rect x="80" y="390" width="600" height="58" rx="7" fill="url(#u_auto)" stroke="#8e7474" stroke-width="2"/>
+  <text x="100" y="412" fill="#635151" font-size="12" font-weight="600">Step 4</text>
+  <text x="155" y="412" fill="#635151" font-size="13" font-weight="700">compact_history</text>
+  <text x="305" y="412" fill="#635151" font-size="11">size 超过 50,000 → LLM 摘要</text>
+  <text x="590" y="412" fill="#635151" font-size="10" text-anchor="end">1 API 调用</text>
+  <text x="155" y="428" fill="#8e7474" font-size="9">条件：estimate_chars(messages) &gt; CONTEXT_CHAR_LIMIT</text>
+  <text x="155" y="442" fill="#8e7474" font-size="9">先保存 transcript，再用一条摘要替换当前历史</text>
+
+  <!-- ===== 应急兜底标题 ===== -->
+  <rect x="20" y="460" width="720" height="24" rx="4" fill="#f4f5f6"/>
+  <text x="55" y="477" fill="#6c7583" font-size="11" font-weight="600">错误后补救（API 返回 prompt_too_long 时触发，最多一次）</text>
+
+  <!-- Fallback: reactive_compact -->
+  <rect x="80" y="492" width="600" height="62" rx="7" fill="url(#u_emergency)" stroke="#71635d" stroke-width="1.5"/>
+  <text x="100" y="512" fill="#5f524d" font-size="12" font-weight="600">补救</text>
+  <text x="155" y="512" fill="#5f524d" font-size="13" font-weight="700">reactive_compact</text>
+  <text x="155" y="528" fill="#5f524d" font-size="10">总结较早历史，保留最近 5 条消息</text>
+  <text x="155" y="544" fill="#71635d" font-size="9">保持工具调用与结果配对，随后重试一次</text>
+
+<rect x="20" y="146" width="720" height="24" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="1;0;0;1;0;0;0;0;0;1;0"/></rect><rect x="80" y="180" width="600" height="46" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;1;0;0;0;0;0;0;0;0;0"/></rect><rect x="80" y="240" width="600" height="46" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;1;0;0;0;0;0;0;0;0"/></rect><rect x="80" y="300" width="600" height="46" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;1;1;1;0;0;0;0"/></rect><rect x="80" y="390" width="600" height="58" rx="7" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;1;0;0"/></rect><rect x="20" y="358" width="720" height="24" rx="4" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;1;0;0;0"/></rect></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="1;0;0;0;0;0;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 61 条消息 · 1,286,689 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">29 轮 × (assistant tool_use bash ＋ user tool_resul</text>
+<text x="794" y="233" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t xxxx… · 40,000 字符)</text>
+<rect x="782" y="243" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="243" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="255" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="277" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="277" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="289" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 40,000 字符 · xxxx…</text>
+<rect x="782" y="311" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="311" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="323" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="335" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">历史＝29 轮 cat f0…f28（各 40,000 字符）＋末批 3×40,00</text>
+<text x="794" y="349" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">0 结果</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1,286,689<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">4 条 tool_result · 160,877 字符</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">大结果转存到磁盘 · 123,018 字符</text>
-<line x1="684" y1="229" x2="1134" y2="229" stroke="#e2e8f0"/>
-<text x="684" y="249" font-size="11" fill="#64748b">压缩步骤</text>
-<text x="1134" y="249" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;1;0;0;0;0;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 61 条消息 · 1,173,115 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">29 轮 × (assistant tool_use bash ＋ user tool_resul</text>
+<text x="794" y="233" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t xxxx… · 40,000 字符)</text>
+<rect x="782" y="243" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="243" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="255" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="277" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="277" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="289" font-size="9.5" fill="#d97706">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">user · tool_result ×3 · 各 2,138 字符 · &lt;persisted-o</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">utput&gt; 落盘＋2,000 字符预览</text>
+<rect x="782" y="325" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="325" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="337" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="349" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">本层：t29, t30, t31 落盘 .task_outputs/tool-results/</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> · 上下文保留路径＋2,000 字符预览</text>
+<rect x="782" y="373" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="373" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="385" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="397" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">末批 120,000 → 6,414 字符 · 总量 1,286,689 → 1,173,1</text>
+<text x="794" y="411" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">15 · 消息 61 → 61</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1,173,115<tspan fill="#d97706" font-size="11">  -113574</tspan></text>
 </g>
-<line x1="28" y1="285" x2="1152" y2="285" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="28" y="294" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · 压缩前</text>
-<text x="42" y="328" font-size="12" fill="#64748b">4 条 tool_result</text>
-<text x="1152" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;1;0;0;0;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 529,897 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="207" font-size="9.5" fill="#d97706">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="229" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="241" font-size="9.5" fill="#d97706">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">user · tool_result t0 · 40,000 字符 · xxxx…</text>
+<rect x="782" y="263" width="416" height="56" rx="6" fill="#fffbeb"/>
+<rect x="782" y="263" width="3" height="56" rx="1.5" fill="#d97706"/>
+<text x="794" y="275" font-size="9.5" fill="#d97706">04</text>
+<text x="794" y="287" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">nl]</text>
+<rect x="782" y="325" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="325" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="337" font-size="9.5" fill="#d97706">05</text>
+<text x="794" y="349" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">12 轮 × (assistant tool_use bash ＋ user tool_resul</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">t xxxx… · 40,000 字符)</text>
+<rect x="782" y="373" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="373" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="385" font-size="9.5" fill="#94a3b8">06</text>
+<text x="794" y="397" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="407" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="407" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="419" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="431" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 2,138 字符 · &lt;persisted-o</text>
+<text x="794" y="445" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">utput&gt; 落盘＋2,000 字符预览</text>
+<rect x="782" y="455" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="455" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="467" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="479" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">本层：中间 32 条归档 → .transcripts/transcript_000000</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">00000000000000000000000001.jsonl · 保留头 3＋标记 1</text>
+<text x="794" y="507" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">＋尾 26</text>
+<rect x="782" y="517" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="517" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="529" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="541" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">总量 1,173,115 → 529,897 字符 · 消息 61 → 30</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">529,897<tspan fill="#d97706" font-size="11">  -643218</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="28" y="294" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="307" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · 第一步：结果预算</text>
-<text x="42" y="328" font-size="12" fill="#64748b">大结果转存到磁盘</text>
-<text x="1152" y="307" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;1;0;0;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 529,897 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="229" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="241" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result t0 · 40,000 字符 · xxxx…</text>
+<rect x="782" y="263" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="263" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="275" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="287" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nl]</text>
+<rect x="782" y="325" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="325" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="337" font-size="9.5" fill="#94a3b8">05</text>
+<text x="794" y="349" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">12 轮 × (assistant tool_use bash ＋ user tool_resul</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">t xxxx… · 40,000 字符)</text>
+<rect x="782" y="373" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="373" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="385" font-size="9.5" fill="#94a3b8">06</text>
+<text x="794" y="397" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="407" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="407" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="419" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="431" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 2,138 字符 · &lt;persisted-o</text>
+<text x="794" y="445" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">utput&gt; 落盘＋2,000 字符预览</text>
+<rect x="782" y="455" width="416" height="42" rx="6" fill="#dbeafe"/>
+<rect x="782" y="455" width="3" height="42" rx="1.5" fill="#2563eb"/>
+<text x="794" y="467" font-size="9.5" fill="#2563eb">└</text>
+<text x="794" y="479" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">判定：529,897 &gt; 2,000（CONTEXT_CHAR_LIMIT）→ 进入 mi</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">cro_compact</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">529,897<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<rect x="28" y="351" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="351" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
-<rect x="590.0" y="351" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;1;0;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 130,966 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="229" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="241" font-size="9.5" fill="#d97706">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">user · tool_result t0 · 106 字符 · [Earlier tool re</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">sult saved at .task_outputs/tool-results/t0.txt]</text>
+<rect x="782" y="277" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="277" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="289" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="329" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nl]</text>
+<rect x="782" y="339" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="339" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="351" font-size="9.5" fill="#d97706">05</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">9 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="377" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> 磁盘指针 · 107 字符)</text>
+<rect x="782" y="387" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="387" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="399" font-size="9.5" fill="#d97706">06</text>
+<text x="794" y="411" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="425" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> xxxx… · 40,000 字符)</text>
+<rect x="782" y="435" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="435" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="447" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="459" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="469" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="469" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="481" font-size="9.5" fill="#94a3b8">08</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 2,138 字符 · &lt;persisted-o</text>
+<text x="794" y="507" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">utput&gt; 落盘＋2,000 字符预览</text>
+<rect x="782" y="517" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="517" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="529" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="541" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">本层：t0, t17, t18, t19, t20, t21, t22, t23, t24, t2</text>
+<text x="794" y="555" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">5 → [Earlier tool result saved at …] · 保留最近 3 条</text>
+<text x="794" y="569" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">（t26, t27, t28）</text>
+<rect x="782" y="579" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="579" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="591" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="603" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">总量 529,897 → 130,966 字符 · 消息 30 → 30</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">130,966<tspan fill="#d97706" font-size="11">  -398931</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;1;0;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 130,966 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="229" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="241" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result t0 · 106 字符 · [Earlier tool re</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sult saved at .task_outputs/tool-results/t0.txt]</text>
+<rect x="782" y="277" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="277" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="289" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="329" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nl]</text>
+<rect x="782" y="339" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="339" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="351" font-size="9.5" fill="#94a3b8">05</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">9 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="377" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 磁盘指针 · 107 字符)</text>
+<rect x="782" y="387" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="387" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="399" font-size="9.5" fill="#94a3b8">06</text>
+<text x="794" y="411" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">3 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="425" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> xxxx… · 40,000 字符)</text>
+<rect x="782" y="435" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="435" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="447" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="459" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="469" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="469" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="481" font-size="9.5" fill="#94a3b8">08</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 2,138 字符 · &lt;persisted-o</text>
+<text x="794" y="507" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">utput&gt; 落盘＋2,000 字符预览</text>
+<rect x="782" y="517" width="416" height="42" rx="6" fill="#dbeafe"/>
+<rect x="782" y="517" width="3" height="42" rx="1.5" fill="#2563eb"/>
+<text x="794" y="529" font-size="9.5" fill="#2563eb">└</text>
+<text x="794" y="541" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">判定：130,966 &gt; 2,000（CONTEXT_CHAR_LIMIT）→ 仍超限 →</text>
+<text x="794" y="555" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> fit_tool_results（Step 3b）</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">130,966<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;1;0;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 11,392 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="229" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="241" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result t0 · 106 字符 · [Earlier tool re</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sult saved at .task_outputs/tool-results/t0.txt]</text>
+<rect x="782" y="277" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="277" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="289" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="329" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nl]</text>
+<rect x="782" y="339" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="339" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="351" font-size="9.5" fill="#94a3b8">05</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">9 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="377" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 磁盘指针 · 107 字符)</text>
+<rect x="782" y="387" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="387" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="399" font-size="9.5" fill="#d97706">06</text>
+<text x="794" y="411" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="425" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"> 落盘预览 · 1,138 字符)</text>
+<rect x="782" y="435" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="435" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="447" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="459" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="469" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="469" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="481" font-size="9.5" fill="#d97706">08</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">user · tool_result ×3 · 各 1,138 字符 · &lt;persisted-o</text>
+<text x="794" y="507" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">utput&gt; 落盘＋1,000 字符预览</text>
+<rect x="782" y="517" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="517" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="529" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="541" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">本层：t26（40,000→1,138） · t27（40,000→1,138） · t2</text>
+<text x="794" y="555" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">8（40,000→1,138） · t29（2,138→1,138） · t30（2,138→</text>
+<text x="794" y="569" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">1,138） · t31（2,138→1,138） → 1,000 字符预览</text>
+<rect x="782" y="579" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="579" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="591" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="603" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">总量 130,966 → 11,392 字符 · 消息 30 → 30</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">11,392<tspan fill="#d97706" font-size="11">  -119574</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;1;0;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 30 条消息 · 11,392 字符</text>
+<rect x="782" y="161" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · text · 4 字符 · “整理输出”</text>
+<rect x="782" y="195" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="195" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="207" font-size="9.5" fill="#94a3b8">02</text>
+<text x="794" y="219" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use t0 · bash cat f0</text>
+<rect x="782" y="229" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="229" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="241" font-size="9.5" fill="#94a3b8">03</text>
+<text x="794" y="253" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result t0 · 106 字符 · [Earlier tool re</text>
+<text x="794" y="267" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">sult saved at .task_outputs/tool-results/t0.txt]</text>
+<rect x="782" y="277" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="277" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="289" font-size="9.5" fill="#94a3b8">04</text>
+<text x="794" y="301" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · 归档标记 · [32 messages archived at .transcri</text>
+<text x="794" y="315" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">pts/transcript_00000000000000000000000000000001.jso</text>
+<text x="794" y="329" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">nl]</text>
+<rect x="782" y="339" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="339" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="351" font-size="9.5" fill="#94a3b8">05</text>
+<text x="794" y="363" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">9 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="377" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 磁盘指针 · 107 字符)</text>
+<rect x="782" y="387" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="387" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="399" font-size="9.5" fill="#94a3b8">06</text>
+<text x="794" y="411" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">3 轮 × (assistant tool_use bash ＋ user tool_result</text>
+<text x="794" y="425" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 落盘预览 · 1,138 字符)</text>
+<rect x="782" y="435" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="435" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="447" font-size="9.5" fill="#94a3b8">07</text>
+<text x="794" y="459" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">assistant · tool_use ×3 · bash cat f29, f30, f31</text>
+<rect x="782" y="469" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="469" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="481" font-size="9.5" fill="#94a3b8">08</text>
+<text x="794" y="493" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">user · tool_result ×3 · 各 1,138 字符 · &lt;persisted-o</text>
+<text x="794" y="507" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">utput&gt; 落盘＋1,000 字符预览</text>
+<rect x="782" y="517" width="416" height="42" rx="6" fill="#dbeafe"/>
+<rect x="782" y="517" width="3" height="42" rx="1.5" fill="#2563eb"/>
+<text x="794" y="529" font-size="9.5" fill="#2563eb">└</text>
+<text x="794" y="541" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">判定：11,392 &gt; 2,000（CONTEXT_CHAR_LIMIT）→ 仍超限 → </text>
+<text x="794" y="555" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">compact_history（1 API）</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">11,392<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;1;0;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 1 条消息 · 290 字符</text>
+<rect x="782" y="161" width="416" height="182" rx="6" fill="#fffbeb"/>
+<rect x="782" y="161" width="3" height="182" rx="1.5" fill="#d97706"/>
+<text x="794" y="173" font-size="9.5" fill="#d97706">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">[Compacted]</text>
+<text x="794" y="199" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"></text>
+<text x="794" y="213" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Current user request:</text>
+<text x="794" y="227" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">整理输出</text>
+<text x="794" y="241" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"></text>
+<text x="794" y="255" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Conversation summary (reference only):</text>
+<text x="794" y="269" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">"历史摘要：已读 f0–f31 共 32 个文件，输出均已落盘可恢复</text>
+<text x="794" y="283" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">；结论与待办保留。"</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a"></text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">Full transcript: /root/notebooks/learn_harness/sand</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">box/s08/.transcripts/transcript_0000000000000000000</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0000000000002.jsonl</text>
+<rect x="782" y="349" width="416" height="56" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="56" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">本层：先存 transcript → .transcripts/transcript_0000</text>
+<text x="794" y="387" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">0000000000000000000000000002.jsonl · 摘要输入 11,392</text>
+<text x="794" y="401" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"> 字符 · 1 API（受控模型），摘要全文见上方快照</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">290<tspan fill="#d97706" font-size="11">  -11102</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;0;1;0"/>
+<text x="782" y="152" font-size="11" fill="#64748b">当前上下文 · 1 条消息 · 290 字符</text>
+<rect x="782" y="161" width="416" height="182" rx="6" fill="#f8fafc"/>
+<rect x="782" y="161" width="3" height="182" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="173" font-size="9.5" fill="#94a3b8">01</text>
+<text x="794" y="185" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Compacted]</text>
+<text x="794" y="199" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"></text>
+<text x="794" y="213" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Current user request:</text>
+<text x="794" y="227" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">整理输出</text>
+<text x="794" y="241" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"></text>
+<text x="794" y="255" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Conversation summary (reference only):</text>
+<text x="794" y="269" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">"历史摘要：已读 f0–f31 共 32 个文件，输出均已落盘可恢复</text>
+<text x="794" y="283" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">；结论与待办保留。"</text>
+<text x="794" y="297" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b"></text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">Full transcript: /root/notebooks/learn_harness/sand</text>
+<text x="794" y="325" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">box/s08/.transcripts/transcript_0000000000000000000</text>
+<text x="794" y="339" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">0000000000002.jsonl</text>
+<rect x="782" y="349" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="349" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="361" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="373" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">[Compacted]＝Current user request＋Conversation sum</text>
+<text x="794" y="387" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">mary＋transcript 路径 · 压缩 99.98%</text>
+<line x1="782" y1="650" x2="1198" y2="650" stroke="#e2e8f0"/>
+<text x="782" y="670" font-size="11" fill="#64748b">上下文 estimate_chars</text>
+<text x="1198" y="670" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">290<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">压缩前 · 进入管线</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">61 条消息 · 1,286,689 字符，四层按成本从低到高执行</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">层 1 · tool_result_budget</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">只处理末批：超大结果落盘，保留预览 · 0 API</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">层 2 · snip_compact</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">头尾保留，中间归档到磁盘 · 0 API</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">闸门 · 仍超限？</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">进入 micro_compact</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">层 3 · micro_compact</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">旧结果转可恢复磁盘指针，压向阈值 80% · 0 API</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">闸门 · 仍超限？</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">仍超限 → fit_tool_results（Step 3b）</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">层 3b · fit_tool_results</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">仍超限：最大结果落盘换 1,000 字符预览 · 0 API</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">闸门 · 仍超限？</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">仍超限 → compact_history（1 API）</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">层 4 · compact_history</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">最后手段：一条摘要替换全部历史 · 1 API</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 10</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="701.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="714.0" font-size="13.5" font-weight="600" fill="#0f172a">管线后 · 可发送</text>
+<text x="42" y="735.0" font-size="12" fill="#64748b">1 条消息 · 290 字符，请求与摘要保留</text>
+<text x="730.0" y="673.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">10 / 10</text>
+</g>
+<rect x="24.0" y="750.0" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="96.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="168.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="240.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="312.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="384.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="456.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="528.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="600.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="672.0" y="750.0" width="70.8" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="20.00s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.2000;0.3000;0.4000;0.5000;0.6000;0.7000;0.8000;0.9000;1.0000" values="0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 2;
+  var STEP = 2.0;
+  var n = 10;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 649.0;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -99,12 +618,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -115,23 +634,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>

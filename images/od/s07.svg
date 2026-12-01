@@ -1,94 +1,648 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 357" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 660" font-family="system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif">
 <defs>
 <filter id="sh" x="-14%" y="-14%" width="128%" height="136%"><feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#0f172a" flood-opacity="0.09"/></filter>
-<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker>
+<marker id="ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker>
 <linearGradient id="pg" x1="0" x2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
 </defs>
-<rect width="1180" height="357" fill="#f8fafc"/>
+<rect width="1240" height="660" fill="#f8fafc"/>
 <text x="28" y="36" font-size="17.5" font-weight="650" fill="#0f172a">s07 · 技能：用到时再加载</text>
-<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 2 步</text>
-<line x1="28" y1="72" x2="1152" y2="72" stroke="#e2e8f0"/>
-<rect x="666" y="88" width="486" height="173" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<text x="684" y="114" font-size="12" font-weight="600" fill="#0f172a">技能加载</text>
-<line x1="684" y1="126" x2="1134" y2="126" stroke="#e2e8f0"/>
-<path d="M201.6 118.1 L234.3 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M307.8 118.1 L340.4 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M471.0 118.1 L503.7 118.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M560.8 136.1 L405.7 225.9" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<path d="M560.8 136.1 L405.7 225.9" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#ab)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></path>
-<path d="M405.7 225.9 L271.0 136.1" stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<rect x="46.5" y="100.2" width="155.1" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="124.1" y="122.1" text-anchor="middle" font-size="12" fill="#334155">system prompt（目录）</text>
-<rect x="234.3" y="100.2" width="73.5" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="271.0" y="122.1" text-anchor="middle" font-size="12" fill="#334155">LLM</text>
-<rect x="340.4" y="100.2" width="130.6" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="405.7" y="122.1" text-anchor="middle" font-size="12" fill="#334155">load_skill(name)</text>
-<rect x="503.7" y="100.2" width="114.3" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="560.8" y="122.1" text-anchor="middle" font-size="12" fill="#334155">SKILL.md 全文</text>
-<rect x="503.7" y="100.2" width="114.3" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<rect x="340.4" y="190.0" width="130.6" height="35.9" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4" filter="url(#sh)"/>
-<text x="405.7" y="211.9" text-anchor="middle" font-size="12" fill="#334155">回到对话</text>
-<rect x="340.4" y="190.0" width="130.6" height="35.9" rx="9" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;1;0"/></rect>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="149" font-size="9.5" fill="#d97706">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">- agent-builder: Design and build AI agents for any …</text>
-<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+850 字符</text>
-<line x1="684" y1="219" x2="1134" y2="219" stroke="#e2e8f0"/>
-<text x="684" y="239" font-size="11" fill="#64748b">已加载技能数</text>
-<text x="1134" y="239" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11"></tspan></text>
+<text x="28" y="57" font-size="11.5" fill="#64748b">受控模型 · 真实上游循环 · 每帧一步 · 共 11 步</text>
+<line x1="28" y1="72" x2="1212" y2="72" stroke="#e2e8f0"/>
+<rect x="764" y="88" width="452" height="548" rx="12" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<text x="782" y="114" font-size="12" font-weight="600" fill="#0f172a">技能目录 + messages</text>
+<line x1="782" y1="126" x2="1198" y2="126" stroke="#e2e8f0"/>
+<g transform="translate(24,88.0) scale(0.9000)" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="u_arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7c8494"/>
+    </marker>
+  </defs>
+  <rect width="800" height="380" rx="8" fill="#fbfbfb"/>
+  <rect width="800" height="48" rx="8" fill="#383e45"/>
+  <rect y="40" width="800" height="8" fill="#383e45"/>
+  <text x="400" y="31" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">Skill Loading — 目录进入 system prompt，完整内容进入 tool_result</text>
+
+  <text x="32" y="78" fill="#4f5661" font-size="11" font-weight="700">启动时</text>
+  <rect x="32" y="90" width="120" height="54" rx="6" fill="#ffffff" stroke="#6c7583"/>
+  <text x="92" y="112" fill="#282b31" font-size="11" font-weight="700" text-anchor="middle">skills/</text>
+  <text x="92" y="130" fill="#6c7583" font-size="9" text-anchor="middle">*/SKILL.md</text>
+  <line x1="152" y1="117" x2="195" y2="117" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="198" y="90" width="130" height="54" rx="6" fill="#f6f7f8" stroke="#7c8494"/>
+  <text x="263" y="112" fill="#383e45" font-size="11" font-weight="700" text-anchor="middle">SkillLoader.scan</text>
+  <text x="263" y="130" fill="#6c7583" font-size="9" text-anchor="middle">解析 frontmatter</text>
+  <line x1="328" y1="117" x2="371" y2="117" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="374" y="90" width="130" height="54" rx="6" fill="#f6f7f8" stroke="#7c8494"/>
+  <text x="439" y="112" fill="#383e45" font-size="11" font-weight="700" text-anchor="middle">技能目录</text>
+  <text x="439" y="130" fill="#6c7583" font-size="9" text-anchor="middle">name + description</text>
+  <line x1="504" y1="117" x2="547" y2="117" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="550" y="90" width="218" height="54" rx="6" fill="#f3f6f5" stroke="#465550"/>
+  <text x="659" y="112" fill="#2d3835" font-size="11" font-weight="700" text-anchor="middle">system prompt</text>
+  <text x="659" y="130" fill="#6c7583" font-size="9" text-anchor="middle">基础指令 + 技能目录</text>
+
+  <text x="32" y="190" fill="#4f5661" font-size="11" font-weight="700">运行时</text>
+  <rect x="32" y="204" width="90" height="48" rx="6" fill="#ffffff" stroke="#7c8494"/>
+  <text x="77" y="233" fill="#282b31" font-size="11" font-weight="700" text-anchor="middle">LLM</text>
+  <line x1="122" y1="228" x2="149" y2="228" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="152" y="204" width="110" height="48" rx="6" fill="#f6f7f8" stroke="#7c8494"/>
+  <text x="207" y="224" fill="#383e45" font-size="10" font-weight="700" text-anchor="middle">load_skill</text>
+  <text x="207" y="240" fill="#6c7583" font-size="9" text-anchor="middle">name</text>
+  <line x1="262" y1="228" x2="289" y2="228" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="292" y="204" width="100" height="48" rx="6" fill="#ffffff" stroke="#6c7583"/>
+  <text x="342" y="224" fill="#282b31" font-size="10" font-weight="700" text-anchor="middle">注册表查询</text>
+  <text x="342" y="240" fill="#6c7583" font-size="9" text-anchor="middle">按名称</text>
+  <line x1="392" y1="228" x2="419" y2="228" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="422" y="204" width="110" height="48" rx="6" fill="#ffffff" stroke="#6c7583"/>
+  <text x="477" y="224" fill="#282b31" font-size="10" font-weight="700" text-anchor="middle">完整内容</text>
+  <text x="477" y="240" fill="#6c7583" font-size="9" text-anchor="middle">SKILL.md</text>
+  <line x1="532" y1="228" x2="559" y2="228" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="562" y="204" width="100" height="48" rx="6" fill="#f3f6f5" stroke="#465550"/>
+  <text x="612" y="224" fill="#2d3835" font-size="10" font-weight="700" text-anchor="middle">tool_result</text>
+  <text x="612" y="240" fill="#6c7583" font-size="9" text-anchor="middle">返回模型</text>
+  <line x1="662" y1="228" x2="689" y2="228" stroke="#7c8494" stroke-width="2" marker-end="url(#u_arrow)"/>
+  <rect x="692" y="204" width="76" height="48" rx="6" fill="#ffffff" stroke="#7c8494"/>
+  <text x="730" y="224" fill="#282b31" font-size="10" font-weight="700" text-anchor="middle">messages[]</text>
+  <text x="730" y="240" fill="#6c7583" font-size="9" text-anchor="middle">追加</text>
+
+  <path d="M730 252 V316 H77 V252" fill="none" stroke="#7c8494" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#u_arrow)"/>
+  <text x="403" y="309" fill="#4f5661" font-size="10" text-anchor="middle">下一次 LLM 调用继续使用更新后的 messages[]</text>
+<rect x="32" y="90" width="120" height="54" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/></rect><rect x="198" y="90" width="130" height="54" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/></rect><rect x="374" y="90" width="130" height="54" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/></rect><rect x="550" y="90" width="218" height="54" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/></rect><rect x="32" y="204" width="90" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;1;0;0"/></rect><rect x="152" y="204" width="110" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;1;0"/></rect><rect x="292" y="204" width="100" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/></rect><rect x="422" y="204" width="110" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/></rect><rect x="562" y="204" width="100" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/></rect><rect x="692" y="204" width="76" height="48" rx="6" fill="#2563eb" fill-opacity="0.10" stroke="#2563eb" stroke-width="2" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;1;0;0;0;0"/></rect><path d="M730 252 V316 H77 V252" fill="none" stroke="#2563eb" stroke-width="3.4" stroke-dasharray="6 4" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/></path></g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="149" font-size="9.5" fill="#d97706">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">ode-review · mcp-builder · pdf</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="684" y="137" width="450" height="28" rx="6" fill="#f8fafc"/>
-<rect x="684" y="137" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
-<text x="696" y="149" font-size="9.5" fill="#94a3b8">步 01</text>
-<text x="696" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for any …</text>
-<text x="1128" y="148" text-anchor="end" font-size="9.5" fill="#94a3b8">+850 字符</text>
-<rect x="684" y="171" width="450" height="28" rx="6" fill="#fffbeb"/>
-<rect x="684" y="171" width="3" height="28" rx="1.5" fill="#d97706"/>
-<text x="696" y="183" font-size="9.5" fill="#d97706">步 02</text>
-<text x="696" y="195" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">--- · name: agent-builder · description: |</text>
-<line x1="684" y1="219" x2="1134" y2="219" stroke="#e2e8f0"/>
-<text x="684" y="239" font-size="11" fill="#64748b">已加载技能数</text>
-<text x="1134" y="239" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#fffbeb"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#d97706"/>
+<text x="794" y="333" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">全部内联则 16741 字符</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">0<tspan fill="#d97706" font-size="11"></tspan></text>
 </g>
-<line x1="28" y1="275" x2="1152" y2="275" stroke="#e2e8f0"/>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/>
-<rect x="28" y="284" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="297" font-size="13.5" font-weight="600" fill="#0f172a">第 1 步 · system 里的目录</text>
-<text x="42" y="318" font-size="12" fill="#64748b">- agent-builder: Design and build AI agents for any domain. Use when u</text>
-<text x="1152" y="297" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">01 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="381" font-size="9.5" fill="#d97706">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">1<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/>
-<rect x="28" y="284" width="3" height="17" rx="1.5" fill="#2563eb"/>
-<text x="42" y="297" font-size="13.5" font-weight="600" fill="#0f172a">第 2 步 · load_skill(agent-builder)</text>
-<text x="42" y="318" font-size="12" fill="#64748b">---</text>
-<text x="1152" y="297" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8">02 / 02</text>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="415" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">load_skill {"name": "agent-builder"}</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11">  +1</tspan></text>
 </g>
-<rect x="28" y="341" width="1124" height="3" rx="1.5" fill="#e2e8f0"/>
-<rect x="28.0" y="341" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="1;0;0"/></rect>
-<rect x="590.0" y="341" width="560.0" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="4.00s" repeatCount="indefinite" keyTimes="0.0000;0.5000;1.0000" values="0;1;0"/></rect>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="415" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">load_skill {"name": "agent-builder"}</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="415" font-size="9.5" fill="#d97706">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">load_skill {"name": "agent-builder"}</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="415" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">load_skill {"name": "agent-builder"}</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="449" font-size="9.5" fill="#d97706">└</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">取回 SKILL.md 全文 4713 字符 · 用到时才离开磁盘</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">2<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="415" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">load_skill {"name": "agent-builder"}</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">取回 SKILL.md 全文 4713 字符 · 用到时才离开磁盘</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="483" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">--- name: agent-builder description: | Design a…</text>
+<text x="1192" y="482" text-anchor="end" font-size="9.5" fill="#94a3b8">+4602 字符</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="415" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">load_skill {"name": "agent-builder"}</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">取回 SKILL.md 全文 4713 字符 · 用到时才离开磁盘</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#fffbeb"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#d97706"/>
+<text x="794" y="483" font-size="9.5" fill="#d97706">message 03 · tool_result</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">--- name: agent-builder description: | Design a…</text>
+<text x="1192" y="482" text-anchor="end" font-size="9.5" fill="#94a3b8">+4602 字符</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">3<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="415" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">load_skill {"name": "agent-builder"}</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">取回 SKILL.md 全文 4713 字符 · 用到时才离开磁盘</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="483" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">--- name: agent-builder description: | Design a…</text>
+<text x="1192" y="482" text-anchor="end" font-size="9.5" fill="#94a3b8">+4602 字符</text>
+<rect x="782" y="505" width="416" height="56" rx="6" fill="#fffbeb"/>
+<rect x="782" y="505" width="3" height="56" rx="1.5" fill="#d97706"/>
+<text x="794" y="517" font-size="9.5" fill="#d97706">message 04 · text</text>
+<text x="794" y="529" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">技能正文第一句：The model already knows how to be an </text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">agent. Your job is to get out of the way. —— 模型本</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">就会当 agent，代码只提供机会、让出位置。</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11">  +1</tspan></text>
+</g>
+<g opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="782" y="137" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="137" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="149" font-size="9.5" fill="#94a3b8">启动 01</text>
+<text x="794" y="161" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">SkillLoader.scan：4 个 SKILL.md → agent-builder · c</text>
+<text x="794" y="175" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">ode-review · mcp-builder · pdf</text>
+<rect x="782" y="185" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="185" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="197" font-size="9.5" fill="#94a3b8">启动 02</text>
+<text x="794" y="209" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- agent-builder: Design and build AI agents for…</text>
+<text x="1192" y="196" text-anchor="end" font-size="9.5" fill="#94a3b8">+485 字符</text>
+<rect x="782" y="219" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="219" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="231" font-size="9.5" fill="#94a3b8">启动 03</text>
+<text x="794" y="243" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- code-review: Perform thorough code reviews wi…</text>
+<text x="1192" y="230" text-anchor="end" font-size="9.5" fill="#94a3b8">+127 字符</text>
+<rect x="782" y="253" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="253" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="265" font-size="9.5" fill="#94a3b8">启动 04</text>
+<text x="794" y="277" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- mcp-builder: Build MCP (Model Context Protoco…</text>
+<text x="1192" y="264" text-anchor="end" font-size="9.5" fill="#94a3b8">+143 字符</text>
+<rect x="782" y="287" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="287" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="299" font-size="9.5" fill="#94a3b8">启动 05</text>
+<text x="794" y="311" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">- pdf: Process PDF files - extract text, create…</text>
+<text x="1192" y="298" text-anchor="end" font-size="9.5" fill="#94a3b8">+91 字符</text>
+<rect x="782" y="321" width="416" height="42" rx="6" fill="#f8fafc"/>
+<rect x="782" y="321" width="3" height="42" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="333" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="345" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">system prompt 1300 字符 = 基础指令 + 目录 1037 字符；</text>
+<text x="794" y="359" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">全部内联则 16741 字符</text>
+<rect x="782" y="369" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="369" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="381" font-size="9.5" fill="#94a3b8">message 01 · text</text>
+<text x="794" y="393" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">我想设计一个 AI agent。加载适用的技能，按它的流程回答。</text>
+<rect x="782" y="403" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="403" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="415" font-size="9.5" fill="#94a3b8">message 02 · tool_use</text>
+<text x="794" y="427" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">load_skill {"name": "agent-builder"}</text>
+<rect x="782" y="437" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="437" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="449" font-size="9.5" fill="#94a3b8">└</text>
+<text x="794" y="461" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">取回 SKILL.md 全文 4713 字符 · 用到时才离开磁盘</text>
+<rect x="782" y="471" width="416" height="28" rx="6" fill="#f8fafc"/>
+<rect x="782" y="471" width="3" height="28" rx="1.5" fill="#e2e8f0"/>
+<text x="794" y="483" font-size="9.5" fill="#94a3b8">message 03 · tool_result</text>
+<text x="794" y="495" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#64748b">--- name: agent-builder description: | Design a…</text>
+<text x="1192" y="482" text-anchor="end" font-size="9.5" fill="#94a3b8">+4602 字符</text>
+<rect x="782" y="505" width="416" height="56" rx="6" fill="#fffbeb"/>
+<rect x="782" y="505" width="3" height="56" rx="1.5" fill="#d97706"/>
+<text x="794" y="517" font-size="9.5" fill="#d97706">message 04 · text</text>
+<text x="794" y="529" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">技能正文第一句：The model already knows how to be an </text>
+<text x="794" y="543" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">agent. Your job is to get out of the way. —— 模型本</text>
+<text x="794" y="557" font-size="11" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">就会当 agent，代码只提供机会、让出位置。</text>
+<line x1="782" y1="594" x2="1198" y2="594" stroke="#e2e8f0"/>
+<text x="782" y="614" font-size="11" fill="#64748b">messages 实际条数</text>
+<text x="1198" y="614" text-anchor="end" font-size="14" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#0f172a">4<tspan fill="#d97706" font-size="11"></tspan></text>
+</g>
+
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">启动 · 扫描技能目录</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">解析 frontmatter，只取 name + description</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">01 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">启动 · 目录进 system prompt</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">正文不进 system，留在磁盘</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">02 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">用户提问</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">messages 里只有这一条</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">03 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">第 1 轮 · 模型生成</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">按目录提议 load_skill</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">04 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">判断 / 分发</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">有 tool_use → TOOL_HANDLERS['load_skill']</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">05 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">执行 · 注册表查询</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">self.skills.get("agent-builder") 命中</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">06 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">取回完整内容</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">正文 4713 字符，尚未进 messages</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">07 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">正文作 tool_result 写回</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">作为 user 消息追加，知识此时才进对话</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">08 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">回到循环顶部</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">下一次 LLM 调用带着更新后的 messages[]</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">09 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">第 2 轮 · 用技能作答</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">引用正文第一句，这次没有工具调用</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">10 / 11</text>
+</g>
+<g opacity="0" data-od="caption"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/>
+<rect x="28" y="484.0" width="3" height="17" rx="1.5" fill="#2563eb"/>
+<text x="42" y="497.0" font-size="13.5" font-weight="600" fill="#0f172a">判断：无 tool_use</text>
+<text x="42" y="518.0" font-size="12" fill="#64748b">退出循环，给出回复</text>
+<text x="730.0" y="456.0" text-anchor="end" font-size="11.5" font-family="'SF Mono','JetBrains Mono',ui-monospace,monospace" fill="#94a3b8" data-od="pagenum">11 / 11</text>
+</g>
+<rect x="24.0" y="533.0" width="720.0" height="3" rx="1.5" fill="#e2e8f0"/>
+<rect x="24.0" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="1;0;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="89.4" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;1;0;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="154.9" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;1;0;0;0;0;0;0;0;0;0"/></rect>
+<rect x="220.4" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;1;0;0;0;0;0;0;0;0"/></rect>
+<rect x="285.8" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;1;0;0;0;0;0;0;0"/></rect>
+<rect x="351.3" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;1;0;0;0;0;0;0"/></rect>
+<rect x="416.7" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;1;0;0;0;0;0"/></rect>
+<rect x="482.2" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;1;0;0;0;0"/></rect>
+<rect x="547.6" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;1;0;0;0"/></rect>
+<rect x="613.1" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;1;0;0"/></rect>
+<rect x="678.6" y="533.0" width="64.2" height="3" rx="1.5" fill="url(#pg)" opacity="0"><animate attributeName="opacity" calcMode="discrete" dur="22.00s" repeatCount="indefinite" keyTimes="0.0000;0.0909;0.1818;0.2727;0.3636;0.4545;0.5455;0.6364;0.7273;0.8182;0.9091;1.0000" values="0;0;0;0;0;0;0;0;0;0;1;0"/></rect>
 <script type="text/javascript">
 (function(){
   // srcdoc 按 HTML 解析，documentElement 是 html 元素而非 svg
   var svg = document.querySelector('svg');
   if (!svg || !svg.getCurrentTime) { return; }
-  var STEP = 1.7;
-  var n = 2;
+  var STEP = 2.0;
+  var n = 11;
   var total = n * STEP;
   var playing = true;
   var ns = "http://www.w3.org/2000/svg";
+  // 控件条位置由注入期静态算好（左图顶对齐 + 底卡高度），与字幕/进度条同源
+  var ctrlX = 24.0, ctrlW = 720.0, ctrlY = 432.0;
 
   var bar = document.createElementNS(ns, "g");
   bar.setAttribute("id", "od-controls");
-  var vb = (svg.getAttribute("viewBox") || "0 0 760 320").split(/\s+/).map(Number);
-  var W = vb[2], H = vb[3];
-  svg.setAttribute("viewBox", "0 0 " + W + " " + (H + 40));
   var bg = document.createElementNS(ns, "rect");
-  bg.setAttribute("x", 0); bg.setAttribute("y", H);
-  bg.setAttribute("width", W); bg.setAttribute("height", 40);
+  bg.setAttribute("x", ctrlX); bg.setAttribute("y", ctrlY);
+  bg.setAttribute("width", ctrlW); bg.setAttribute("height", 40);
   bg.setAttribute("fill", "#f8fafc");
   bar.appendChild(bg);
 
@@ -96,12 +650,12 @@
     var g = document.createElementNS(ns, "g");
     g.setAttribute("style", "cursor:pointer");
     var r = document.createElementNS(ns, "rect");
-    r.setAttribute("x", x); r.setAttribute("y", H + 8);
+    r.setAttribute("x", x); r.setAttribute("y", ctrlY + 8);
     r.setAttribute("width", 62); r.setAttribute("height", 24);
     r.setAttribute("rx", 6); r.setAttribute("fill", "#ffffff");
     r.setAttribute("stroke", "#cbd5e1");
     var t = document.createElementNS(ns, "text");
-    t.setAttribute("x", x + 31); t.setAttribute("y", H + 24);
+    t.setAttribute("x", x + 31); t.setAttribute("y", ctrlY + 24);
     t.setAttribute("text-anchor", "middle");
     t.setAttribute("font-size", "12"); t.setAttribute("fill", "#334155");
     t.textContent = label;
@@ -112,23 +666,36 @@
   }
 
   function idx(){ return Math.floor((svg.getCurrentTime() % total) / STEP); }
-  function jump(d){
-    var i = (idx() + d + n) % n;
-    svg.setCurrentTime(i * STEP + 0.01);
+  function jump(d){ var i = (idx() + d + n) % n; svg.setCurrentTime(i * STEP + 0.01); }
+  var playBtn;
+  function step(d){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; jump(d); }
+  function toggle(){
+    if (playing){ svg.pauseAnimations(); playing = false; playBtn.textContent = "▶ 播放"; }
+    else { svg.unpauseAnimations(); playing = true; playBtn.textContent = "⏸ 暂停"; }
   }
-  mk(12, "\u25C0 \u4E0A\u4E00\u6B65", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(-1); });
-  mk(82, "\u4E0B\u4E00\u6B65 \u25B6", function(){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; jump(1); });
-  var playBtn = mk(152, "\u23F8 \u6682\u505C", function(){
-    if (playing){ svg.pauseAnimations(); playing=false; playBtn.textContent="\u25B6 \u64AD\u653E"; }
-    else { svg.unpauseAnimations(); playing=true; playBtn.textContent="\u23F8 \u6682\u505C"; }
+  mk(ctrlX + 12, "◀ 上一步", function(){ step(-1); });
+  mk(ctrlX + 82, "下一步 ▶", function(){ step(1); });
+  playBtn = mk(ctrlX + 152, "⏸ 暂停", toggle);
+  // 插在字幕帧组之前：页码（随帧动画）留在字幕组里，绘制在控件条背景之上
+  var capG = svg.querySelector('g[data-od="caption"]');
+  if (capG) { svg.insertBefore(bar, capG); } else { svg.appendChild(bar); }
+
+  // 兜底：图没有页码时用脚本计数（正常情况页码已静态搬进控件条右侧）
+  if (!svg.querySelector('text[data-od="pagenum"]')) {
+    var pos = document.createElementNS(ns, "text");
+    pos.setAttribute("x", ctrlX + ctrlW - 14); pos.setAttribute("y", ctrlY + 24);
+    pos.setAttribute("text-anchor", "end");
+    pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
+    bar.appendChild(pos);
+    setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
+  }
+
+  // 键盘翻页：← / → 单步，空格 暂停/播放（先点击图使其获得焦点）
+  document.addEventListener("keydown", function(e){
+    if (e.key === "ArrowLeft"){ step(-1); e.preventDefault(); }
+    else if (e.key === "ArrowRight"){ step(1); e.preventDefault(); }
+    else if (e.key === " " || e.code === "Space"){ toggle(); e.preventDefault(); }
   });
-  var pos = document.createElementNS(ns, "text");
-  pos.setAttribute("x", W - 14); pos.setAttribute("y", H + 24);
-  pos.setAttribute("text-anchor", "end");
-  pos.setAttribute("font-size", "12"); pos.setAttribute("fill", "#94a3b8");
-  bar.appendChild(pos);
-  svg.appendChild(bar);
-  setInterval(function(){ pos.textContent = (idx() + 1) + " / " + n; }, 200);
 })();
 </script>
 </svg>
