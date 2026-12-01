@@ -60,7 +60,6 @@ runtime.py           运行时脚手架（不是 harness 原理，故不进 note
 experiments.py       各单元的演示与消融实验体（同上）
 prerun/results.json  预跑结果
 sandbox/             每单元运行目录（gitignore）
-out/                 导出的 HTML
 ```
 
 ## 准备
@@ -141,8 +140,8 @@ python3 tools/figure_content.py   # 渲染 17 张统一图（含控件注入）
 顺序错了，notebook 里会嵌着上一轮的图：
 
 ```bash
-./tools/refresh.sh          # 1 真跑 → 2 重画 → 3 执行 prerun → 4 导出
+./tools/refresh.sh          # 1 真跑 → 2 重画 → 3 执行 prerun
 ```
 
 真跑版 notebook 嵌的是**本次运行之前**的图；对外分发的 `tutorial-prerun.ipynb`
-与 `out/*.html` 始终与图一致（它们不产生新轨迹）。
+始终与图一致（它不产生新轨迹）。
