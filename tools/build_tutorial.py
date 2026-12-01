@@ -1195,21 +1195,21 @@ import ast, builtins, contextlib, difflib, html, importlib.util, inspect, io, js
 import pathlib, shutil, sys, threading, time, types
 from datetime import datetime
 
-ROOT = pathlib.Path.cwd()
-while ROOT.name != "learn_harness" and ROOT != ROOT.parent:
+ROOT = pathlib.Path(os.environ["HARNESS_ROOT"]).resolve() if os.environ.get("HARNESS_ROOT") else pathlib.Path.cwd()
+while not (ROOT / "vendor" / "learn-claude-code").is_dir() and ROOT != ROOT.parent:
     ROOT = ROOT.parent
 VENDOR = ROOT / "vendor" / "learn-claude-code"
 PRERUN = __PRERUN__            # 真跑版 False；预跑版 True
 STORE = ROOT / "prerun" / "results.json"
 
-# 凭据：.env 优先，回落到 codebuddy models.json
+# 凭据：.env 优先；缺失时回落到 CODEBUDDY_MODELS_JSON 指向的 models.json（路径在 .env 配置）
 if (ROOT / ".env").exists():
     for line in (ROOT / ".env").read_text().splitlines():
         if "=" in line and not line.strip().startswith("#"):
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip())
-else:
-    _m = json.loads(pathlib.Path("/root/.codebuddy/models.json").read_text())["models"][0]
+if "MODEL_ID" not in os.environ and os.environ.get("CODEBUDDY_MODELS_JSON"):
+    _m = json.loads(pathlib.Path(os.environ["CODEBUDDY_MODELS_JSON"]).read_text())["models"][0]
     os.environ.setdefault("ANTHROPIC_API_KEY", _m["apiKey"])
     os.environ.setdefault("ANTHROPIC_BASE_URL", _m["url"].removesuffix("/v1"))
     os.environ.setdefault("MODEL_ID", _m["id"])

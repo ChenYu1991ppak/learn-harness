@@ -1,17 +1,26 @@
 """Minimal OpenDesign MCP client (Streamable HTTP + Bearer).
 
-桥接由 systemd 的 open-design-companion.service 管；重连前删掉 /tmp/od_sid.txt。
+桥接由 systemd 的 open-design-companion.service 管；重连前删掉会话文件（默认 /tmp/od_sid.txt）。
+连接参数可在仓库 .env 配置：OD_MCP_URL / OD_ENV_FILE / OD_SID_FILE。
 """
 import json
+import os
 import pathlib
 import re
 import urllib.request
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+if (ROOT / ".env").exists():
+    for _line in (ROOT / ".env").read_text().splitlines():
+        if "=" in _line and not _line.strip().startswith("#"):
+            _k, _v = _line.split("=", 1)
+            os.environ.setdefault(_k.strip(), _v.strip())
+
 TOK = [l.split("=", 1)[1].strip().strip("\"'")
-       for l in pathlib.Path("/app/open-design-mcp/.env").read_text().splitlines()
+       for l in pathlib.Path(os.environ.get("OD_ENV_FILE", "/app/open-design-mcp/.env")).read_text().splitlines()
        if l.startswith("MCP_AUTH_TOKEN")][0]
-URL = "http://127.0.0.1:3335/mcp"
-SID_FILE = pathlib.Path("/tmp/od_sid.txt")
+URL = os.environ.get("OD_MCP_URL", "http://127.0.0.1:3335/mcp")
+SID_FILE = pathlib.Path(os.environ.get("OD_SID_FILE", "/tmp/od_sid.txt"))
 
 
 def _post(payload, sid=None):
