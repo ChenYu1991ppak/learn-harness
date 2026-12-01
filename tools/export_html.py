@@ -1,27 +1,38 @@
 #!/usr/bin/env python3
-"""导出两份 HTML：放映版（隐藏代码）与讲义版（带代码）。
+"""导出两份 HTML：放映版与讲义版。
 
-用预跑版导出，这样 HTML 里带着真实输出，离线也能看。
+用真跑版导出，HTML 里带着真实运行输出。
+放映版不再全局隐藏 input：机制代码格（tag=mechanism）要直接可见，
+只隐藏实验格（tag=experiment）与纯调用格（tag=hide-input）的 input。
 """
 import pathlib
-import subprocess
 import sys
+
+from nbconvert import HTMLExporter
+from nbconvert.preprocessors import TagRemovePreprocessor
+from traitlets.config import Config
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
 OUT.mkdir(exist_ok=True)
-SRC = ROOT / "tutorial-prerun.ipynb"
+SRC = ROOT / "tutorial.ipynb"
 
-jobs = [
-    (["--TemplateExporter.exclude_input=True"], "tutorial.html", "放映版：隐藏代码，只看图与输出"),
-    ([], "tutorial-full.html", "讲义版：带代码，课后对照上游"),
-]
-for extra, name, desc in jobs:
-    cmd = [sys.executable, "-m", "nbconvert", "--to", "html", "--embed-images", *extra,
-           "--output", name, "--output-dir", str(OUT), str(SRC)]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode:
-        print(r.stderr[-800:])
-        sys.exit(r.returncode)
+HIDE = {"experiment", "hide-input"}
+
+
+def export(name, desc, hide):
+    c = Config()
+    c.HTMLExporter.embed_images = True
+    if hide:
+        c.TagRemovePreprocessor.remove_input_tags = set(HIDE)
+    exporter = HTMLExporter(config=c)
+    if hide:
+        exporter.register_preprocessor(TagRemovePreprocessor, enabled=True)
+    body, _ = exporter.from_filename(str(SRC))
+    (OUT / name).write_text(body)
     print(f"{name:22} {desc}")
+
+
+export("tutorial.html", "放映版：机制代码可见，隐藏实验格 input", hide=True)
+export("tutorial-full.html", "讲义版：带全部代码，课后对照上游", hide=False)
 print("导出完成:", OUT)

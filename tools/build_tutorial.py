@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""从同一份源生成 tutorial.ipynb（真跑）与 tutorial-prerun.ipynb（预跑）。
+"""从同一份源生成 tutorial.ipynb（全真跑，单一份）。
 
 显示的代码片段逐字取自 vendor/learn-claude-code（ast 抽取 + 子串断言）；
 运行的是 vendored 上游模块本体。见 docs/adr/0001。
@@ -8,6 +8,7 @@ import ast
 import json
 import pathlib
 import re
+import textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VENDOR = ROOT / "vendor" / "learn-claude-code"
@@ -1390,9 +1391,63 @@ def show_code(tag, *names):
 
 
 # ---------------------------------------------------------------- 组装
+# 机制代码格 ↔ 机制图高亮节点 的对应旁注（代码保持逐字，对应关系放代码外）。
+CODE_FIG = {
+    "s01": "LLM↔agent_loop 的 client.messages.create · 执行 bash↔run_bash · 工具池↔TOOLS",
+    "s02": "分发↔TOOL_HANDLERS · read_file↔run_read · write/edit↔run_edit · 守卫↔safe_path",
+    "s03": "闸门1↔DENY_LIST+check_deny_list · 闸门2↔PERMISSION_RULES · 闸门3/执行↔check_permission",
+    "s04": "Pre/PostToolUse↔trigger_hooks · 挂接↔register_hook+HOOKS · 日志↔log_hook",
+    "s05": "TODO 清单↔TodoManager · todo_write↔run_todo_write",
+    "s06": "task↔TASK_TOOL+run_subagent · 子循环↔run_subagent · 父回填↔execute_tool",
+    "s07": "目录↔SkillLoader.catalog+build_system_prompt · SKILL.md↔SkillLoader.load",
+    "s08": "四层管线↔ContextCompactor.prepare · Step1 结果预算↔ContextCompactor.tool_result_budget",
+    "s09": ".memory/↔write_memory_file · 选择↔keyword_memory_selection · 召回↔load_memories",
+    "s10": "节点↔Task · 依赖闸门↔can_start · 认领↔claim_task · 解锁↔complete_task",
+    "s11": "后台线程↔BackgroundManager.start · 收集↔BackgroundManager.collect · 判定↔should_run_background",
+    "s12": "CronJob↔CronJob · 到点↔cron_matches+poll_due_jobs · 队列/交付↔consume_cron_queue",
+    "s13": "原子认领↔task_store_lock+claim_task · MessageBus↔MessageBus.send",
+    "s14": "权限↔MCP_HOST_POLICY · 前缀↔normalize_mcp_name · 连接↔connect_mcp",
+    "s15": "LLM 前处理↔prepare_context+update_context · 记忆提取↔remember_after_turn",
+    "s16": "agent()↔ExecutionState.agent · journal key↔WorkflowJournal.key · 缓存↔WorkflowJournal.cached+record",
+    "s17": "判断器↔PromptGoalEvaluator.evaluate · 想停/闸门↔GoalController.evaluate_after_turn",
+}
+
+
+def load_chapter(tag):
+    """读 tools/chapters/<tag>.py（SOURCE/DEMO/ABLATION）；缺失返回 None 回退旧路径。"""
+    p = ROOT / "tools" / "chapters" / f"{tag}.py"
+    if not p.exists():
+        return None
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(f"ch_{tag}", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def mechanism_source(u):
+    """机制代码格的源码：逐字选段；类方法去缩进成顶层 def（可安全执行、易读）。"""
+    parts = []
+    for start, end, code in excerpt(u["tag"], *u["names"]):
+        rel = f"vendor/learn-claude-code/{CHAPTERS[u['tag']].name}/code.py"
+        parts.append(f"# {rel}:{start}-{end}\n{textwrap.dedent(code)}")
+    return "\n\n".join(parts)
+
+
+def mechanism_note(u):
+    classes = sorted({n.split(".")[0] for n in u["names"] if "." in n})
+    note = f"**代码↔图**：{CODE_FIG[u['tag']]}"
+    if classes:
+        note += f"。（方法已去缩进为顶层 def，原属 {'、'.join(classes)}）"
+    return note
+
+
 def build(prerun: bool):
     import nbformat as nbf
     from nbformat.v4 import new_notebook, new_markdown_cell, new_code_cell
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from figure_view import figure_html   # 纯函数：预烘焙动图输出，无需模型连接
     cells = []
     md = lambda s: cells.append(new_markdown_cell(s.strip("\n")))
     code = lambda s: cells.append(new_code_cell(s.strip("\n")))
@@ -1406,7 +1461,7 @@ def build(prerun: bool):
 固定在 commit `{(VENDOR / 'PINNED_COMMIT').read_text().strip()[:7]}`。
 
 **这是{'预跑版：所有演示读 `prerun/results.json`，不联网' if prerun else '真跑版：每个演示现场调模型'}。**
-另一份在 `{'tutorial.ipynb' if prerun else 'tutorial-prerun.ipynb'}`。
+全部真跑，只此一份 `tutorial.ipynb`。
 
 - 全讲 **{total} 分钟**；只讲主线 **{main} 分钟**
 - 每单元：机制一句话 → 机制动画 → 关键代码（逐字上游）→ 现场演示 → 消融实验 → 一行结论
@@ -1414,9 +1469,24 @@ def build(prerun: bool):
 - 消融表下方标注「零 API」的单元不调模型，可现场重复任意次
 - 术语见 `GLOSSARY.md`，架构决定见 `docs/adr/0001`
 """)
-    code(f"""import runtime\nruntime.PRERUN = {prerun!r}   # 真跑版 False / 预跑版 True\nfrom runtime import *\nimport experiments""")
+    code("""import importlib
+import runtime
+importlib.reload(runtime)   # 交互重跑时确保拿到最新脚手架
+from runtime import *   # client / MODEL / ROOT / record / plain / show_message""")
 
     md("""
+## 读前须知 · 脚手架与代码来源（讲解时只展示本 notebook）
+
+- `from runtime import *` 只提供**脚手架**，不是 harness 机制：
+  `client`/`MODEL`（模型连接）、`ROOT`（仓库根）、`record(...)`（包一层录轨迹）、机制本身都在后面的代码格里。
+- 全部**真跑**：示例/消融格在顶层直接调用机制入口（如 `agent_loop(msgs)`），用可见的 `contextlib.chdir(沙箱)` 切换工作目录。
+- `vendor/learn-claude-code/` 是**只读参照**（固定 commit，见 `PINNED_COMMIT`）。
+  每章机制格是上游的**增量精简可执行版**：只写本章新增/改动的符号，复用前面 cell 已跑过的定义；
+  首行注释给出上游文件与行号，可对照原文。
+- 章末示例/消融**真正调用前面机制格定义的入口**；`record(sys.modules["__main__"])`
+  录的就是本 notebook 全局对象，看到的就是跑到的。
+- 不使用 `load(...)` 隐式加载隐藏模块；开场调用直接用可见的 `client`/`MODEL`。
+
 ## 开场 · 模型 ≠ Agent
 
 **智能来自模型，工程来自 harness。**
@@ -1425,23 +1495,17 @@ def build(prerun: bool):
 
 模型只会输出文本。下面这次调用**不给任何工具**，看它怎么"假装"在干活。
 """)
-    code(r'''
-def _run():
-    m = load("s01")
-    r = m.client.messages.create(
-        model=m.MODEL, system="You are a coding agent.", max_tokens=600,
-        messages=[{"role": "user", "content": "列出当前目录的文件，并读出第一个文件的内容。"}])
-    text = "".join(getattr(b, "text", "") for b in r.content
-                   if getattr(b, "type", None) == "text")
-    listed = sorted(x.name for x in (ROOT / "sandbox" / "s01").iterdir())
-    return {"stop_reason": r.stop_reason, "text": text[:400],
-            "really_listed": any(n in text for n in listed)}
-R = demo("s00", _run)
-print("stop_reason:", R["stop_reason"], "（模型认为自己干完了）")
-print("它说的话:", R["text"].split("\n")[0][:80], "…")
-print("目录真的被读出来了吗:", R["really_listed"])
-''')
-    md("**它产出的只是文本，没有任何东西被执行。** 接下来的 17 个单元，就是把这层文本变成动作的全过程。")
+    opening = new_code_cell(r'''
+r = client.messages.create(
+    model=MODEL, system="You are a coding agent. 始终用中文文本回复。", max_tokens=600,
+    messages=[{"role": "user", "content": "列出当前目录的文件，并读出第一个文件的内容。"}])
+text = "".join(getattr(b, "text", "") for b in r.content
+               if getattr(b, "type", None) == "text")
+show_message("assistant", text)
+'''.strip("\n"))
+    opening.metadata["tags"] = ["experiment"]
+    cells.append(opening)
+    md("""模型并没有真读目录——没有工具，它只能产文本，给出的命令没人执行。""")
 
     for u in UNITS:
         tag = u["tag"]
@@ -1452,19 +1516,43 @@ print("目录真的被读出来了吗:", R["really_listed"])
 
 {u['mechanism']}
 
-**上游原图**
-
-![{tag} 上游原图](images/{u['image']})
-
 **机制动画**（单步帧，右侧状态面板随帧变化；可暂停后单步）
 {u['extra_md']}
 """)
         # 一张图：左＝机制在循环中的位置，右＝该机制真正改变的内容，同帧同步。
-        # 不再拆成「流程图 + messages 图」两张。
-        code(f"show_figure({tag!r})")
-        code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
-        code(cell_call(u["demo"], tag, "demo"))
-        code(cell_call(u["ablation"], tag, "ab"))
+        # show_figure 把 SVG 包进 iframe srcdoc（控件脚本生效，可单步/暂停）；
+        # 输出预烘焙：打开即见，无需运行该格（重跑仍得相同输出）。
+        fig = new_code_cell(f"show_figure({tag!r})")
+        fig.metadata["tags"] = ["hide-input"]
+        if (ROOT / "images" / "od" / f"{tag}.svg").exists():
+            fig.outputs = [nbf.v4.new_output(
+                "execute_result",
+                data={"text/html": figure_html(tag, root=ROOT),
+                      "text/plain": "<IPython.core.display.HTML object>"},
+                execution_count=None)]
+        cells.append(fig)
+        ch = load_chapter(tag)
+        if ch is not None:
+            # 机制代码格：可执行精简版，真 code cell；demo/消融真调用它。
+            mc = new_code_cell(ch.SOURCE)
+            mc.metadata["tags"] = ["mechanism"]
+            cells.append(mc)
+            md(mechanism_note(u))
+            dc = new_code_cell(ch.DEMO)
+            dc.metadata["tags"] = ["experiment"]
+            cells.append(dc)
+            if getattr(ch, "DEMO_NOTE", ""):
+                md(ch.DEMO_NOTE)
+            if getattr(ch, "ABLATION", ""):
+                ac = new_code_cell(ch.ABLATION)
+                ac.metadata["tags"] = ["experiment"]
+                cells.append(ac)
+                if getattr(ch, "AB_NOTE", ""):
+                    md(ch.AB_NOTE)
+        else:
+            code(f"show_code({tag!r}, {', '.join(repr(n) for n in u['names'])})")
+            code(cell_call(u["demo"], tag, "demo"))
+            code(cell_call(u["ablation"], tag, "ab"))
         md(f"**{u['takeaway']}**")
 
     md("""
@@ -1558,7 +1646,7 @@ def build_script():
         "3. **[跑 60–120s]** 执行演示格，让听众看输出，不要念代码。",
         "4. **[消融 60s]** 执行消融格，只念表格里的两个数字，问一句：差别从哪来？",
         "5. **[收 15s]** 念一行结论。", "",
-        "代码格正常显示，讲不讲由你决定。网关抖动时切到 `tutorial-prerun.ipynb`。", "",
+        "代码格正常显示，讲不讲由你决定。全真跑，只此一份。", "",
         "## 时间轴", "",
         "| 单元 | 主题 | 分钟 | 线 | 演示 | 消融 |",
         "|---|---|---|---|---|---|",
@@ -1586,4 +1674,3 @@ def build_script():
 if __name__ == "__main__":
     write_experiments()
     build(False)
-    build(True)

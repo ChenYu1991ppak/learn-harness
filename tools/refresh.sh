@@ -1,30 +1,20 @@
 #!/usr/bin/env bash
-# 正确的刷新顺序。顺序错了会导致 notebook 里嵌着上一轮的图。
-#
-#   1. 真跑一遍 tutorial.ipynb        —— 记录轨迹到 prerun/results.json
-#   2. 用这份轨迹重画所有机制图        —— 图与轨迹对齐
-#   3. 执行 tutorial-prerun.ipynb     —— 读存好的结果，不产生新轨迹，嵌入新图
-#   4. 导出 HTML
-#
-# 注意：真跑版 notebook 里嵌的是**它自己那次运行之前**的图。
-# 现场演示时图会和本次运行的轮数略有出入（调模型的单元轮数本就不固定）；
-# 对外分发用的 prerun 版与 HTML 始终一致。
+# 刷新顺序（全真跑，只有一份 tutorial.ipynb）：
+#   1. 重新生成 notebook 结构（机制格/示例/消融/旁注）
+#   2. 受控微例 + 机制图（图先于真跑，notebook 才嵌到新图）
+#   3. 真跑 tutorial.ipynb（直接 _run()，可见 chdir 沙箱）
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "[1/4] 真跑 tutorial.ipynb ..."
+echo "[1/3] 生成 notebook ..."
+python3 -I tools/build_tutorial.py
+
+echo "[2/3] 受控微例 + 机制图 ..."
+python3 -I tools/micro.py
+python3 -I tools/figure_content.py
+
+echo "[3/3] 真跑 tutorial.ipynb ..."
 python3 -I -m nbconvert --to notebook --execute --inplace \
   --ExecutePreprocessor.timeout=1800 tutorial.ipynb
-
-echo "[2/4] 重画机制图 ..."
-python3 -I tools/make_figures.py
-python3 -I tools/make_loop_figure.py
-
-echo "[3/4] 执行 prerun 版 ..."
-python3 -I -m nbconvert --to notebook --execute --inplace \
-  --ExecutePreprocessor.timeout=600 tutorial-prerun.ipynb
-
-echo "[4/4] 导出 HTML ..."
-python3 -I tools/export_html.py
 
 echo "完成。"
